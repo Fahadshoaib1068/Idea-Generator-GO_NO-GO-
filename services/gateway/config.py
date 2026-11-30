@@ -9,7 +9,9 @@ from services.common.config import Environment, ServiceSettings
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_DATABASE_URL = "sqlite+aiosqlite:///:memory:"
+# A local SQLite file: zero infrastructure, real separate connections (background
+# runs and requests use the database at the same time). Production: PostgreSQL.
+DEFAULT_DATABASE_URL = "sqlite+aiosqlite:///./local-dev.db"
 
 
 class GatewaySettings(ServiceSettings):
@@ -21,8 +23,9 @@ class GatewaySettings(ServiceSettings):
 
     # --- M2 storage ----------------------------------------------------------
     # Production: postgresql+asyncpg://user:pass@host:5432/db (from a Secret).
-    # Default is an in-memory SQLite database so the gateway starts with no
-    # infrastructure; it is lost on restart.
+    # Default is a local SQLite file (git-ignored) so the gateway starts with no
+    # infrastructure. In-memory SQLite is NOT supported for the gateway: it has a
+    # single shared connection, which breaks concurrent runs.
     database_url: SecretStr = SecretStr(DEFAULT_DATABASE_URL)
     # Create tables at startup. Only for SQLite development; PostgreSQL uses Alembic.
     db_auto_create: bool = True
@@ -30,6 +33,13 @@ class GatewaySettings(ServiceSettings):
     redis_url: SecretStr | None = None
     verdict_cache_ttl_seconds: int = Field(default=86_400, ge=1)
     retrieval_cache_ttl_seconds: int = Field(default=3_600, ge=1)
+
+    # --- M3 orchestrator (runs in the gateway process for now) -------------------
+    run_budget_usd: float = Field(default=0.05, gt=0)
+    run_budget_tokens: int = Field(default=50_000, ge=1)
+    agent_timeout_seconds: float = Field(default=10.0, gt=0)
+    agent_max_attempts: int = Field(default=3, ge=1, le=10)
+    agent_retry_backoff_seconds: float = Field(default=0.2, ge=0)
 
     # --- Auth ------------------------------------------------------------------
     jwt_secret: SecretStr | None = None

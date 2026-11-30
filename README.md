@@ -7,12 +7,15 @@ This is the FAST-NUCES CS4032 Software Construction and Development semester pro
 
 The language model never decides the verdict. Models produce evidence-backed scores, and a deterministic, unit-tested engine (M11) turns them into the verdict.
 
-> **Status (Phase 2):**
+> **Status (Phase 3):**
 >
 > - **Phase 1** set up the foundation: shared contracts, the service kit, the gateway skeleton and CI.
 > - **Phase 2** adds **M2**: PostgreSQL models and Alembic migrations, repositories, registration and login (Argon2id + JWT), the profile, history, run and compare endpoints with per-user isolation, and the Redis verdict and retrieval cache. See **[docs/m2-storage.md](docs/m2-storage.md)**.
 >
-> **No infrastructure is started on the development laptop.** The gateway runs with plain Python on in-memory SQLite and an in-memory cache. The PostgreSQL and Redis code paths have integration tests and a `docker-compose.yml`, but they **have not yet been run against real PostgreSQL or Redis**.
+> - **Phase 3** adds **M3, the orchestrator**: Discover and Validate as state machines, with parallel scorers, retries and timeouts, a budget with approval and resume, selective reruns, traces, and SSE live events. The other agents (M6–M12) are **mocks** for now. See **[docs/m3-orchestrator.md](docs/m3-orchestrator.md)**.
+> - **No web UI yet:** `services/ui` is a placeholder. Use the gateway's `/docs` page to try the API.
+>
+> **No infrastructure is started on the development laptop.** The gateway runs with plain Python on a local SQLite file and an in-memory cache. The PostgreSQL and Redis code paths have integration tests and a `docker-compose.yml`, but they **have not yet been run against real PostgreSQL or Redis**.
 
 ## Architecture
 
@@ -46,12 +49,13 @@ The decision records are in [docs/decisions/](docs/decisions/).
 README.md  pyproject.toml  requirements.txt  requirements-dev.txt  .env.example  Jenkinsfile
 alembic.ini          migrations config (URL comes from DATABASE_URL)
 docker-compose.yml   PostgreSQL + Redis for integration tests (not run on the dev laptop)
-docs/                architecture.md, api-contracts.md, m2-storage.md, decisions/, ai-usage-log.md, contribution-table.md
+docs/                architecture.md, api-contracts.md, m2-storage.md, m3-orchestrator.md, decisions/, ai-usage-log.md, contribution-table.md
 schemas/             shared Pydantic contracts: profile, cards, scoring, verdict, trace, api
 services/
   common/            service kit: settings, JSON logging, error format, /health /ready /metrics, app factory
   gateway/           M1 API gateway: routes → services (auth, profile, ideas) → M2 repositories
   storage/           M2: SQLAlchemy models, Alembic migrations, repositories, Redis cache
+  orchestrator/      M3: agent interfaces, mocks, state machines, runtime, Discover/Validate workflows
   ui/                M1 web UI (later phase)
   orchestrator/ scouts/ tools/ kb/ analyst/ ideation/ validators/ scorer/ verdict/ critic/ agentops/
                      M3–M13: one service each (health-only in Phase 1, README lists its must-haves)
@@ -59,7 +63,7 @@ jobs/                ingestion/ (M6i), finetune/ (M10t), evaluation/ (M13)
 rubrics/             versioned rubric files, one per dimension
 config/              verdict.yaml: weights, thresholds, gates (becomes a ConfigMap)
 eval/                retrieval/, verdict/ (labelled set), datasets/
-tests/               contracts/ (schemas), service_tests/ (gateway API, auth, health), storage_tests/ (M2)
+tests/               contracts/ (schemas), service_tests/ (gateway API, auth, runs, health), storage_tests/ (M2), orchestrator_tests/ (M3)
 scripts/             create-test-db.sql (Compose init)
 k8s/                 manifests (platform phase)
 .github/workflows/   ci.yml (CI: lint, types, tests)
@@ -79,8 +83,8 @@ python -m venv .venv
 pip install -r requirements-dev.txt
 cp .env.example .env                    # optional; empty values mean "use the default"
 
-# Default: in-memory SQLite (tables created at startup), in-memory cache,
-# random JWT secret. All data and tokens reset when the server restarts.
+# Default: SQLite file ./local-dev.db (tables created at startup), in-memory
+# cache, random JWT secret (tokens reset on restart). Agents are mocks.
 uvicorn services.gateway.main:app --reload --port 8001
 # open http://localhost:8001/docs   (all API contracts)
 # curl http://localhost:8001/health  /ready  /metrics
@@ -95,7 +99,7 @@ $t = (Invoke-RestMethod -Method Post http://localhost:8001/api/v1/auth/register 
 Invoke-RestMethod -Method Put http://localhost:8001/api/v1/profile -Headers @{Authorization="Bearer $t"} -ContentType application/json -Body '{"hours_per_week":10,"weeks_available":12,"goal":"portfolio"}'
 ```
 
-To keep data between restarts, set `DATABASE_URL=sqlite+aiosqlite:///./local-dev.db`.
+Then start a run: `POST /api/v1/validate` with `{"title": ..., "text": ...}`, poll `GET /api/v1/runs/{id}`, or follow `GET /api/v1/runs/{id}/events` (Server-Sent Events). Delete `local-dev.db` to start from scratch.
 
 ### With PostgreSQL and Redis
 
@@ -138,14 +142,15 @@ All settings come from environment variables. Kubernetes will supply the same na
 | `LOG_LEVEL`, `LOG_JSON` | log level, and JSON-lines output on stdout |
 | `API_PREFIX` | public API version prefix (`/api/v1`) |
 | `*_URL` | addresses of internal services, set at runtime and never hard-coded |
-| `DATABASE_URL` | `postgresql+asyncpg://…` in production. Unset means in-memory SQLite |
+| `DATABASE_URL` | `postgresql+asyncpg://…` in production. Unset means the SQLite file `./local-dev.db` |
 | `DB_AUTO_CREATE` | create tables at startup (SQLite dev only). Must be `false` in production, where Alembic owns the schema |
 | `REDIS_URL` | `redis://…`. Unset means a process-local in-memory cache |
 | `VERDICT_CACHE_TTL_SECONDS`, `RETRIEVAL_CACHE_TTL_SECONDS` | cache entry lifetimes (24 h and 1 h) |
 | `JWT_SECRET` | token signing key, 32+ characters. Required in production; random per process in development |
 | `JWT_EXPIRES_MINUTES`, `JWT_ISSUER` | token lifetime (60) and issuer |
 | `TEST_POSTGRES_URL`, `TEST_REDIS_URL` | integration tests only (throwaway database, Redis DB 15) |
-| `RUN_BUDGET_*` | per-run limits enforced by M3, M5 and M13 |
+| `RUN_BUDGET_USD`, `RUN_BUDGET_TOKENS` | per-run budget. Above it, a run pauses and asks for approval |
+| `AGENT_TIMEOUT_SECONDS`, `AGENT_MAX_ATTEMPTS`, `AGENT_RETRY_BACKOFF_SECONDS` | M3 agent-call timeout and retries |
 
 With `ENVIRONMENT=production`, the gateway refuses to start unless PostgreSQL, Redis and `JWT_SECRET` are set and `DB_AUTO_CREATE=false`.
 

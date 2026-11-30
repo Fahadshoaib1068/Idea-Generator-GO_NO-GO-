@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 from gateway_helpers import gateway_settings
 from pydantic import SecretStr, ValidationError
 
-from services.gateway.config import GatewaySettings
+from services.gateway.config import DEFAULT_DATABASE_URL, GatewaySettings
 from services.gateway.main import create_gateway_app
 from services.gateway.security import InvalidTokenError, PasswordHasher, TokenService
 
@@ -74,7 +74,7 @@ class TestSettings:
         for name in ("DATABASE_URL", "REDIS_URL", "JWT_SECRET"):
             monkeypatch.setenv(name, "")
         settings = GatewaySettings(_env_file=None)
-        assert settings.database_url.get_secret_value() == "sqlite+aiosqlite:///:memory:"
+        assert settings.database_url.get_secret_value() == DEFAULT_DATABASE_URL
         assert settings.redis_url is None
         assert settings.jwt_secret is None
         assert len(settings.resolved_jwt_secret()) >= 32

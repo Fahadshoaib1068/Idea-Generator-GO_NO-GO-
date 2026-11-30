@@ -16,6 +16,7 @@ from services.common.errors import NotImplementedYetError, UnauthorizedError
 from services.gateway.services.auth_service import AuthService
 from services.gateway.services.ideas_service import IdeasService
 from services.gateway.services.profile_service import ProfileService
+from services.gateway.services.runs_service import RunsService
 from services.storage.database import session_scope
 from services.storage.repositories import (
     IdeaRepository,
@@ -57,6 +58,14 @@ def get_profile_service(
 
 def get_ideas_service(session: AsyncSession = Depends(get_session)) -> IdeasService:
     return IdeasService(IdeaRepository(session), VerdictRepository(session), RunRepository(session))
+
+
+def get_runs_service(request: Request, session: AsyncSession = Depends(get_session)) -> RunsService:
+    return RunsService(
+        request.app.state.orchestrator,
+        ProfileRepository(session),
+        get_ideas_service(session),
+    )
 
 
 def pending(feature: str) -> NotImplementedYetError:
