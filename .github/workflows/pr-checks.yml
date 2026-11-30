@@ -1,0 +1,39 @@
+# Runs on every pull request into dev or main, and on pushes to dev.
+# Job `lint-type-test` is a required status check on main.
+# Later phases add: UI component tests, retrieval quality gate, docker build,
+# Trivy image scan and Kubernetes manifest validation (Guide Section 8.1).
+name: pr-checks
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-type-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Ruff (lint)
+        run: ruff check .
+      - name: Ruff (format check)
+        run: ruff format --check .
+      - name: Mypy (types)
+        run: mypy
+      - name: Pytest
+        run: pytest

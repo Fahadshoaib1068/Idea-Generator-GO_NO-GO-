@@ -1,0 +1,70 @@
+# API contracts
+
+All bodies are JSON and are defined once in [`schemas/`](../schemas). The model names below are the Python classes.
+
+- **Versioning:** public endpoints are under `/api/v1`. A breaking change gets `/api/v2`, and v1 is kept until clients move. `/health`, `/ready` and `/metrics` are unversioned on every service.
+- **Errors:** every service returns `ErrorResponse`:
+  `{"error": {"code": "validation_error", "message": "...", "details": ..., "request_id": "..."}}`.
+  Codes: `bad_request`, `unauthorized`, `forbidden`, `not_found`, `conflict`, `validation_error` (422), `rate_limited` (429), `not_implemented` (501), `unavailable` (503), `internal_error` (500).
+- **Request id:** clients may send `X-Request-ID`. Otherwise one is generated. It is echoed in the response header, the error body and every log line.
+- **Auth:** public endpoints except `/auth/*` and `/health` need `Authorization: Bearer <token>`. The user id always comes from the token, never from the body.
+- **Live OpenAPI:** run the gateway and open `/docs`. Every endpoint below is there with its schema.
+
+Status legend: **501** means the route exists with its full schema and returns `not_implemented` until its phase. **Planned** means the route is not in code yet; the schema exists.
+
+## Shared
+
+| Endpoint | Response | Status |
+|---|---|---|
+| `GET /health` | `HealthResponse` (process alive) | Done, all services |
+| `GET /ready` | `HealthResponse`. 503 when a readiness check fails | Done, all services |
+| `GET /metrics` | Prometheus text (`http_requests_total`, latency) | Done (basic), all services |
+
+## Public API (M1 Gateway)
+
+| Endpoint | Request | Response | Phase 1 |
+|---|---|---|---|
+| `POST /auth/register` | `RegisterRequest {email, password(≥8)}` | 201 `TokenResponse` | 501 |
+| `POST /auth/login` | `LoginRequest {email, password}` | `TokenResponse {access_token, token_type, expires_in, user_id}` | 501 |
+| `GET /profile` | — | `StudentProfile` | 501 (service + repository implemented, waits on auth) |
+| `PUT /profile` | `ProfileUpdate` (profile without `user_id`) | `StudentProfile` | 501 (same) |
+| `POST /discover` | `DiscoverRequest {niche?, max_ideas}` | 202 `RunCreated {run_id, kind, state}` | 501 |
+| `POST /validate` | `ValidateRequest {title, text, idea_id?}` | 202 `RunCreated` | 501 |
+| `GET /runs/{id}` | — | `RunStatus {state, cost_usd, pending_question?, pending_approval?, verdict?, ideas[]}` | 501 |
+| `GET /runs/{id}/events` | — | SSE stream of `RunEvent {seq, type, agent?, tool?, cost_usd, data, ts}` | 501 |
+| `POST /runs/{id}/answer` | `AnswerRequest {question_id, answer}` | `RunStatus` | 501 |
+| `POST /runs/{id}/approve` | `ApproveRequest {approval_id, decision: approve\|decline}` | `RunStatus` | 501 |
+| `POST /ideas/{id}/challenge` | `ChallengeRequest {version, dimension, claim, evidence_ids[]}` | `ChallengeResponse {outcome: defended\|removed, explanation, updated_score?, verdict}` | 501 |
+| `POST /ideas/{id}/whatif` | `WhatIfRequest {version, change}` | 202 `RunCreated` (new version) | 501 |
+| `GET /ideas` | — | `IdeaSummary[]` | 501 |
+| `GET /ideas/{id}/versions` | — | `IdeaVersion[]` | 501 |
+| `GET /compare?a={id}&b={id}` | — | `CompareResponse {rows: CompareRow[6], verdict_a, verdict_b}` | 501 |
+| `GET /metrics` | — | Prometheus text | Done (basic) |
+
+`RunEvent.type` values: `agent_started`, `agent_finished`, `tool_call`, `cost_update`, `question`, `approval_required`, `result`, `error`.
+
+## Internal APIs (cluster-only, not exposed by the Ingress)
+
+| Module | Endpoint | Request | Response | Phase 1 |
+|---|---|---|---|---|
+| M5 Tool Layer | `POST /fetch` | `FetchRequest {url, source, run_id?, use_cache}` | `FetchResponse {status_code, text (sanitised), from_cache, blocked_reason?, fetched_at}` | Planned |
+| M6 Knowledge Base | `POST /search` | `SearchRequest {query, filters {sources, niches, published_after/before}, top_k}` | `SearchResponse {hits: [{evidence: EvidenceItem, score}], cache_hit}` | Planned |
+| M10 Scoring Model | `POST /score` | `ScoreRequest {rubric_version, dimension, idea_text, profile, evidence[], features}` | `DimensionScore` | Planned |
+| M11 Verdict Engine | `POST /verdict` | `VerdictRequest {idea_id, version, run_id, profile, scores[], n_sources, n_platforms, estimated_effort_hours, risk_blocker?, duplicate_product?, weights?, thresholds?}` | `Verdict` | Planned |
+| M11 Verdict Engine | `POST /whatif` | `EngineWhatIfRequest {base: VerdictRequest, target}` | `Verdict` (with `what_would_make_go`) | Planned |
+| M12 Critic | `POST /check` | `CheckRequest {claims: [{claim_id, text, evidence_ids}], evidence[]}` | `CheckResponse {results: [{claim_id, supported, reason}], injection_detected}` | Planned |
+| M13 AgenticOps | `POST /trace` | `TraceRecord` | `TraceAccepted {run_id, step_id, stored}` | Planned |
+| M13 AgenticOps | `GET /runs/{id}/trace` | — | `TraceRecord[]` (ordered by `step_id`) | Planned |
+
+## Core records (Guide Section 2)
+
+| Model | Fields | Validation beyond types |
+|---|---|---|
+| `StudentProfile` | user_id, skills, hours_per_week, weeks_available, team_size, compute, goal, interests | hours 0–168, weeks 1–52, team 1–10. `compute` ∈ laptop/free_gpu/paid, `goal` ∈ startup/portfolio/course_project. Tags lower-cased and deduped |
+| `IdeaCard` | id, name, summary, problem, customer, niche_tags, stage, funding_usd, source, url, published_at, fetched_at, text | `card_…` id, http(s) URL, funding ≥ 0, `published_at ≤ fetched_at` |
+| `EvidenceItem` | evidence_id, card_id, quote, source, url, retrieved_at | `card_x#cN` id must belong to `card_id` |
+| `DimensionScore` | dimension, score, confidence, evidence_ids, features, reason, rubric_version, model (+ `abstained`) | score 0–5, confidence 0–1. **Evidence ids required unless abstained.** An abstention has confidence 0. The rubric must match the dimension |
+| `Verdict` | idea_id, version, run_id, verdict, stability, score, confidence, gates, weights, thresholds, scores, weakest_dimension, what_would_make_go, sensitivity, versions (+ `reasons`) | weights sum to 100, T_no ≤ T_go, flipped > 0 ⇒ BORDERLINE, no GO with a failed gate, PIVOT names the weakest dimension, unique dimensions |
+| `TraceRecord` | run_id, step_id, parent_step, agent, kind, tool, input, output, tokens_in, tokens_out, cost_usd, latency_ms, retries, model, cache_hit, error, timestamp | JSON name `ts` (as in the guide). `parent_step < step_id`. A tool_call names its tool, an llm_call names its model |
+
+Fields marked `+` are additions to the guide's minimum lists. The guide allows these ("field lists are minimums"), and no guide field was renamed or removed.
