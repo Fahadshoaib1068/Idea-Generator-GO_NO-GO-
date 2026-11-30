@@ -279,7 +279,18 @@ class FetchResponse(ContractModel):
     blocked_reason: str | None = Field(
         default=None, description="Set when allow-list, robots.txt or rate limit refused it"
     )
+    error: str | None = Field(
+        default=None,
+        description="Set when the fetch was allowed but failed (network, HTTP 5xx, too large)",
+    )
+    injections_removed: int = Field(
+        default=0, ge=0, description="Model-targeted instructions neutralised by the sanitiser"
+    )
     fetched_at: datetime
+
+    @property
+    def ok(self) -> bool:
+        return self.blocked_reason is None and self.error is None and 200 <= self.status_code < 300
 
 
 class SearchFilters(ContractModel):
