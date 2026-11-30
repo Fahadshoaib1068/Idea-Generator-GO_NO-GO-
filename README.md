@@ -1,4 +1,4 @@
-﻿# Idea Generator with GO / NO-GO
+# Idea Generator with GO / NO-GO
 
 This is the FAST-NUCES CS4032 Software Construction and Development semester project. It is an interactive multi-agent system that helps a student choose a project:
 
@@ -32,7 +32,7 @@ There are 14 modules. Each is an independently deployable service, with its own 
 |---|---|
 | Language / API | Python 3.12, FastAPI, Pydantic v2, pydantic-settings, uvicorn |
 | Quality | Ruff (lint + format), Mypy (strict, Pydantic plugin), Pytest |
-| CI / CD | GitHub Actions on every PR (`pr-checks`). Jenkins for delivery (platform phase) |
+| CI / CD | GitHub Actions `CI` workflow on every PR. Jenkins for delivery (platform phase) |
 | Storage (M2) | PostgreSQL (SQLAlchemy 2 async + asyncpg, Alembic migrations), Redis (redis-py asyncio). SQLite and an in-memory cache for lightweight runs |
 | Auth | Argon2id password hashing (argon2-cffi), HS256 JWT access tokens (PyJWT) |
 | Runtime (later phases) | Docker (one image per module), Kubernetes, a vector store |
@@ -62,7 +62,7 @@ eval/                retrieval/, verdict/ (labelled set), datasets/
 tests/               contracts/ (schemas), service_tests/ (gateway API, auth, health), storage_tests/ (M2)
 scripts/             create-test-db.sql (Compose init)
 k8s/                 manifests (platform phase)
-.github/workflows/   pr-checks.yml
+.github/workflows/   ci.yml (CI: lint, types, tests)
 ```
 
 ## Prerequisites
@@ -158,7 +158,7 @@ feature/<task> ──PR──▶ dev ──PR (release)──▶ main
 ```
 
 - Work on a `feature/*` branch with one purpose and conventional commits (`feat(verdict): add duplicate gate`).
-- Open the PR into **`dev`**. The other member reviews it, and `pr-checks` must be green.
+- Open the PR into **`dev`**. The other member reviews it, and the `CI` workflow must be green.
 - When a complete version is ready, open a release PR from `dev` into **`main`**.
 - `main` is protected: PR required, 1 approving review, the `lint-type-test` check must pass, no force pushes or deletions, and this also applies to admins.
 

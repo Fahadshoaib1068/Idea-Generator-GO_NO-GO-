@@ -114,4 +114,4 @@ feature/* ──PR──▶ dev ──PR (release)──▶ main (protected)
 - `feature/<phase-or-task>`: one purpose per branch, with conventional commits.
 - `dev`: the integration branch. Feature PRs merge here, after review by the other member.
 - `main`: complete versions only. It is protected: PR required, 1 approving review, the `lint-type-test` check must pass, no force pushes or deletions, and admins are included.
-- GitHub Actions runs `pr-checks` on every PR into `dev` or `main`. Jenkins delivers from `main` (platform phase).
+- The GitHub Actions `CI` workflow (`.github/workflows/ci.yml`) runs on every PR into `dev` or `main`. Jenkins delivers from `main` (platform phase).
