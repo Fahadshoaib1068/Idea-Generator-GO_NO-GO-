@@ -132,7 +132,7 @@ The gateway's `/ready` checks `database` (`SELECT 1`) and `cache` (`PING`), and 
 | Repositories, constraints, cascades | **SQLite** (aiosqlite, in memory): a real SQL engine, but not PostgreSQL | **PostgreSQL** when `TEST_POSTGRES_URL` is set |
 | Migrations | `upgrade head` on SQLite, compared to the models, then `downgrade base` | upgrade/downgrade on PostgreSQL when `TEST_POSTGRES_URL` is set |
 | Cache | `InMemoryCache`, and `RedisCache` on **fakeredis** (an in-process protocol emulator, not a server) | `RedisCache` on **real Redis** when `TEST_REDIS_URL` is set |
-| Gateway API (auth, profile, isolation, readiness) | in-memory SQLite + in-memory cache | — |
+| Gateway API (auth, profile, isolation, readiness, runs) | temporary SQLite file + in-memory cache | — |
 
 **Not yet verified against real PostgreSQL or Redis.** On the development laptop the 29 integration tests are skipped, because no PostgreSQL or Redis is running there. Known differences that only the integration run can confirm:
 
