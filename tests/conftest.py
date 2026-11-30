@@ -1,8 +1,16 @@
 from __future__ import annotations
 
+import os
+import tempfile
+from pathlib import Path
 from typing import Any
 
 import pytest
+
+# Modules that build an app at import time (services.gateway.main) must not
+# write a database into the repository during tests.
+_TEST_DB_DIR = Path(tempfile.mkdtemp(prefix="idea-validator-tests-"))
+os.environ.setdefault("DATABASE_URL", f"sqlite+aiosqlite:///{(_TEST_DB_DIR / 'app.db').as_posix()}")
 
 
 @pytest.fixture

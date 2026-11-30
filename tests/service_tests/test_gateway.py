@@ -7,11 +7,6 @@ API = "/api/v1"
 
 # Contract endpoints still scheduled for later phases: they exist and answer 501.
 PENDING = [
-    ("post", "/discover", {"niche": "devtools"}),
-    ("post", "/validate", {"title": "Idea", "text": "An idea"}),
-    ("get", "/runs/run_1/events", None),
-    ("post", "/runs/run_1/answer", {"question_id": "q1", "answer": "yes"}),
-    ("post", "/runs/run_1/approve", {"approval_id": "a1", "decision": "approve"}),
     (
         "post",
         "/ideas/idea_1/challenge",
@@ -20,11 +15,16 @@ PENDING = [
     ("post", "/ideas/idea_1/whatif", {"version": 1, "change": "Narrow the segment"}),
 ]
 
-# Implemented in Phase 2 and protected: no token means 401.
+# Implemented (Phase 2: profile, history; Phase 3: runs) and protected: no token means 401.
 PROTECTED = [
     ("get", "/profile", None),
     ("put", "/profile", {"hours_per_week": 10, "weeks_available": 12, "goal": "portfolio"}),
+    ("post", "/discover", {"niche": "devtools"}),
+    ("post", "/validate", {"title": "Idea", "text": "An idea"}),
     ("get", "/runs/run_1", None),
+    ("get", "/runs/run_1/events", None),
+    ("post", "/runs/run_1/answer", {"question_id": "q1", "answer": "yes"}),
+    ("post", "/runs/run_1/approve", {"approval_id": "a1", "decision": "approve"}),
     ("get", "/ideas", None),
     ("get", "/ideas/idea_1/versions", None),
     ("get", "/compare?a=idea_1&b=idea_2", None),

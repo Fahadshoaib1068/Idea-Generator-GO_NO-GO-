@@ -20,6 +20,9 @@ from services.common.health import HealthService
 from services.gateway.config import GatewaySettings
 from services.gateway.routes import auth, ideas, profile, runs
 from services.gateway.security import PasswordHasher, TokenService
+from services.orchestrator.agents import AgentSet
+from services.orchestrator.mocks import mock_agent_set
+from services.orchestrator.service import Orchestrator, OrchestratorSettings
 from services.storage.cache import (
     Cache,
     CacheStats,
@@ -35,10 +38,14 @@ logger = logging.getLogger(__name__)
 
 
 def create_gateway_app(
-    settings: GatewaySettings | None = None, *, cache: Cache | None = None
+    settings: GatewaySettings | None = None,
+    *,
+    cache: Cache | None = None,
+    agents: AgentSet | None = None,
 ) -> FastAPI:
     settings = settings or GatewaySettings()
     database_url = settings.database_url.get_secret_value()
+    auto_create = settings.db_auto_create and database_url.startswith("sqlite")
     engine = create_engine(database_url)
     if cache is None:
         if settings.redis_url is not None:
@@ -49,10 +56,11 @@ def create_gateway_app(
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-        if settings.db_auto_create and database_url.startswith("sqlite"):
+        if auto_create:
             async with engine.begin() as connection:
                 await connection.run_sync(Base.metadata.create_all)
         yield
+        await orchestrator.shutdown()
         if isinstance(cache, RedisCache):
             await cache.close()
         await engine.dispose()
@@ -75,6 +83,21 @@ def create_gateway_app(
         settings.resolved_jwt_secret(), settings.jwt_expires_minutes, settings.jwt_issuer
     )
     app.state.metrics_extensions.append(lambda: stats.render(settings.service_name))
+
+    # M3 runs in this process for now; its agents are mocks until M6-M12 exist.
+    orchestrator = Orchestrator(
+        agents or mock_agent_set(),
+        app.state.session_factory,
+        app.state.verdict_cache,
+        OrchestratorSettings(
+            budget_usd=settings.run_budget_usd,
+            budget_tokens=settings.run_budget_tokens,
+            timeout_seconds=settings.agent_timeout_seconds,
+            max_attempts=settings.agent_max_attempts,
+            backoff_seconds=settings.agent_retry_backoff_seconds,
+        ),
+    )
+    app.state.orchestrator = orchestrator
 
     health: HealthService = app.state.health
 
