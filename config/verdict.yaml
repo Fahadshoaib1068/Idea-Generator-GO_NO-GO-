@@ -1,0 +1,37 @@
+# M11 Verdict Engine rules (Description Section 5). Mounted as a ConfigMap.
+# Starting values from the project description; tuned later (Guide Section 10).
+# Any change here is a new version: bump `version` and re-run the evaluation.
+version: w1
+
+thresholds:
+  T_go: 70        # GO needs score >= T_go and no floored dimension below `floor`
+  T_no: 50        # below T_no is NO-GO; between T_no and T_go (or a floor breach) is PIVOT
+  floor: 1.5      # applies to the first five dimensions (not learning)
+
+confidence:
+  mean_weight: 0.7          # 0.7 x mean dimension confidence
+  sources_weight: 0.3       # 0.3 x min(1, sources / sources_saturation)
+  sources_saturation: 5
+  minimum: 0.5              # below this the verdict is INSUFFICIENT_EVIDENCE
+
+gates:
+  evidence:
+    min_sources: 3
+    min_platforms: 2
+  duplicate:
+    differentiation_override: 3   # a same-user clone passes if differentiation >= 3
+
+challenge:
+  penalty_per_objection: 0.5
+  max_penalty: 1.0
+  confidence_penalty: 0.1
+
+sensitivity:
+  weight_shift: 0.20        # each weight +/- 20 %, difference shared among the others
+  weakest_score_shift: 1.0  # least confident score +/- 1 point
+
+# Weight presets per goal. Each row adds to 100.
+weights:
+  startup:        { demand_pain: 25, competition: 20, differentiation: 20, feasibility: 15, risk: 15, learning: 5 }
+  portfolio:      { demand_pain: 15, competition: 15, differentiation: 15, feasibility: 25, risk: 10, learning: 20 }
+  course_project: { demand_pain: 10, competition: 10, differentiation: 15, feasibility: 35, risk: 10, learning: 20 }
