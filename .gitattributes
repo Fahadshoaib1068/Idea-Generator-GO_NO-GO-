@@ -1,0 +1,7 @@
+# Normalise line endings so Windows and Linux (CI, containers) agree.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.pdf binary
+*.png binary
+*.jpg binary
