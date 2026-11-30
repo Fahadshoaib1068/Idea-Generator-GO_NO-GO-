@@ -20,7 +20,7 @@ Idea Generator with GO / NO-GO is an interactive multi-agent system that helps a
 | Id | Module | Service dir | Responsibility | Interface |
 |---|---|---|---|---|
 | M1 | Web UI and API Gateway | `services/ui`, `services/gateway` | Only entrance: login, rate limits, input validation, chat, live progress, verdict card, approval prompt, history | Public API `/api/v1/*` |
-| M2 | Profile, Session and Cache | Postgres + Redis, accessed by the gateway's repository layer | Users, profiles, ideas, versions, runs. Cached verdicts and retrieval (key includes profile and rubric versions) | Repositories |
+| M2 | Profile, Session and Cache | Postgres + Redis, accessed through `services/storage` (models, migrations, repositories, cache). See [m2-storage.md](m2-storage.md) | Users, profiles, ideas, versions, runs. Cached verdicts and retrieval (key includes profile and rubric versions) | Repositories |
 | M3 | Orchestrator | `services/orchestrator` | Runs Discover and Validate as testable state machines. Parallel agents, retries, timeouts, budget stop and approval, re-run only what changed | Internal `/runs` |
 | M4 | Scout agents | `services/scouts` | Fetch new data from ≥3 sources on a schedule (CronJob) and on demand | Via M5 only |
 | M5 | Tool Layer | `services/tools` | Single controlled exit to the internet | `POST /fetch` |
@@ -114,4 +114,4 @@ feature/* ──PR──▶ dev ──PR (release)──▶ main (protected)
 - `feature/<phase-or-task>`: one purpose per branch, with conventional commits.
 - `dev`: the integration branch. Feature PRs merge here, after review by the other member.
 - `main`: complete versions only. It is protected: PR required, 1 approving review, the `lint-type-test` check must pass, no force pushes or deletions, and admins are included.
-- GitHub Actions runs `pr-checks` on every PR into `dev` or `main`. Jenkins delivers from `main` (platform phase).
+- The GitHub Actions `CI` workflow (`.github/workflows/ci.yml`) runs on every PR into `dev` or `main`. Jenkins delivers from `main` (platform phase).

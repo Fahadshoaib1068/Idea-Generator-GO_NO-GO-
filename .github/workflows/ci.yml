@@ -2,7 +2,7 @@
 # Job `lint-type-test` is a required status check on main.
 # Later phases add: UI component tests, retrieval quality gate, docker build,
 # Trivy image scan and Kubernetes manifest validation (Guide Section 8.1).
-name: pr-checks
+name: CI
 
 on:
   pull_request:
@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pr-checks-${{ github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

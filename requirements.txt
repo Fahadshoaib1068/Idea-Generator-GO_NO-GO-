@@ -4,3 +4,15 @@ uvicorn==0.34.2
 pydantic==2.11.4
 pydantic-settings==2.9.1
 email-validator==2.2.0
+
+# M2 storage: PostgreSQL (asyncpg), SQLite for lightweight runs (aiosqlite),
+# migrations (alembic), cache (redis).
+sqlalchemy[asyncio]==2.1.9
+alembic==1.20.1
+asyncpg==0.32.0
+aiosqlite==0.22.1
+redis==8.2.0
+
+# Auth: Argon2id password hashing, signed JWT access tokens.
+argon2-cffi==25.1.0
+pyjwt==2.15.1

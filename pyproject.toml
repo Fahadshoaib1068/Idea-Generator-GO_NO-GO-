@@ -25,6 +25,9 @@ select = [
 [tool.ruff.lint.per-file-ignores]
 # FastAPI dependency injection uses calls in argument defaults by design.
 "services/**/routes/*.py" = ["B008"]
+"services/**/dependencies.py" = ["B008"]
+# Generated (then reviewed) migrations keep long SQL literals on one line.
+"services/storage/migrations/versions/*.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"
@@ -42,3 +45,6 @@ warn_required_dynamic_aliases = true
 testpaths = ["tests"]
 addopts = "-q --strict-markers"
 pythonpath = ["."]
+markers = [
+    "integration: needs a real PostgreSQL (TEST_POSTGRES_URL) or Redis (TEST_REDIS_URL); skipped otherwise",
+]

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Path
+from fastapi import APIRouter, Depends, Path
 
 from schemas.api import (
     AnswerRequest,
@@ -14,7 +14,8 @@ from schemas.api import (
     ValidateRequest,
 )
 from schemas.common import RUN_ID_PATTERN
-from services.gateway.dependencies import pending
+from services.gateway.dependencies import current_user_id, get_ideas_service, pending
+from services.gateway.services.ideas_service import IdeasService
 
 router = APIRouter(tags=["runs"])
 _errors: dict[int | str, dict[str, object]] = {
@@ -37,8 +38,12 @@ async def start_validate(body: ValidateRequest) -> RunCreated:
 
 
 @router.get("/runs/{run_id}", response_model=RunStatus, responses=_errors)
-async def get_run(run_id: str = RunIdPath) -> RunStatus:
-    raise pending("GET /runs/{id}")
+async def get_run(
+    run_id: str = RunIdPath,
+    user_id: str = Depends(current_user_id),
+    service: IdeasService = Depends(get_ideas_service),
+) -> RunStatus:
+    return await service.get_run(user_id, run_id)
 
 
 @router.get(
