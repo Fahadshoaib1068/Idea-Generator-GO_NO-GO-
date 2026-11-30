@@ -29,4 +29,4 @@ Supervisor that runs the Discover and Validate workflows as testable state machi
 
 ## Status
 
-Phase 1: skeleton only. Contracts are in `schemas/` and `docs/api-contracts.md`.
+Phase 3: implemented as a library (`agents.py`, `mocks.py`, `runtime.py`, `workflows.py`, `service.py`) that runs inside the gateway process. Other modules are mocks behind interfaces. `main.py` is still the health-only service app; the separate container comes in the platform phase. Full description: [docs/m3-orchestrator.md](../../docs/m3-orchestrator.md).

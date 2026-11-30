@@ -19,13 +19,16 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from schemas.profile import Compute, Goal, StudentProfile
 from schemas.verdict import Verdict
 from services.storage.models import (
+    Approval,
     DimensionScoreRecord,
     Idea,
     IdeaVersion,
     Profile,
     Run,
+    TraceIndex,
     User,
     VerdictRecord,
+    utcnow,
 )
 
 
@@ -316,6 +319,61 @@ class RunRepository:
         await self._session.flush()
         await self._session.refresh(row)
         return _run(row)
+
+
+# --- Approvals and trace index ---------------------------------------------------------
+
+
+class ApprovalRepository:
+    def __init__(self, session: AsyncSession) -> None:
+        self._session = session
+
+    async def create(
+        self, approval_id: str, run_id: str, action: str, estimated_cost_usd: float
+    ) -> None:
+        if await self._session.get(Approval, approval_id) is not None:
+            return
+        self._session.add(
+            Approval(
+                id=approval_id,
+                run_id=run_id,
+                action=action,
+                estimated_cost_usd=estimated_cost_usd,
+                decision="pending",
+            )
+        )
+        await self._session.flush()
+
+    async def decide(self, approval_id: str, decision: str) -> bool:
+        row = await self._session.get(Approval, approval_id)
+        if row is None:
+            return False
+        row.decision = decision
+        row.decided_at = utcnow()
+        await self._session.flush()
+        return True
+
+    async def get_decision(self, approval_id: str) -> str | None:
+        row = await self._session.get(Approval, approval_id)
+        return row.decision if row else None
+
+
+class TraceIndexRepository:
+    def __init__(self, session: AsyncSession) -> None:
+        self._session = session
+
+    async def upsert(self, run_id: str, cost: float, latency_ms: float, status: str) -> None:
+        row = await self._session.get(TraceIndex, run_id)
+        if row is None:
+            row = TraceIndex(run_id=run_id, cost=cost, latency_ms=latency_ms, status=status)
+            self._session.add(row)
+        else:
+            row.cost, row.latency_ms, row.status = cost, latency_ms, status
+        await self._session.flush()
+
+    async def get(self, run_id: str) -> tuple[float, float, str] | None:
+        row = await self._session.get(TraceIndex, run_id)
+        return (row.cost, row.latency_ms, row.status) if row else None
 
 
 # --- Verdicts -------------------------------------------------------------------------
