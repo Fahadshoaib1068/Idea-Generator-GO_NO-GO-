@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Path, Query
+from fastapi import APIRouter, Depends, Path, Query
 
 from schemas.api import (
     ChallengeRequest,
@@ -15,7 +15,8 @@ from schemas.api import (
     WhatIfRequest,
 )
 from schemas.common import IDEA_ID_PATTERN
-from services.gateway.dependencies import pending
+from services.gateway.dependencies import current_user_id, get_ideas_service, pending
+from services.gateway.services.ideas_service import IdeasService
 
 router = APIRouter(tags=["ideas"])
 _errors: dict[int | str, dict[str, object]] = {
@@ -28,13 +29,20 @@ IdeaIdPath = Path(pattern=IDEA_ID_PATTERN, examples=["idea_5"])
 
 
 @router.get("/ideas", response_model=list[IdeaSummary], responses=_errors)
-async def list_ideas() -> list[IdeaSummary]:
-    raise pending("GET /ideas")
+async def list_ideas(
+    user_id: str = Depends(current_user_id),
+    service: IdeasService = Depends(get_ideas_service),
+) -> list[IdeaSummary]:
+    return await service.list_ideas(user_id)
 
 
 @router.get("/ideas/{idea_id}/versions", response_model=list[IdeaVersion], responses=_errors)
-async def list_versions(idea_id: str = IdeaIdPath) -> list[IdeaVersion]:
-    raise pending("GET /ideas/{id}/versions")
+async def list_versions(
+    idea_id: str = IdeaIdPath,
+    user_id: str = Depends(current_user_id),
+    service: IdeasService = Depends(get_ideas_service),
+) -> list[IdeaVersion]:
+    return await service.list_versions(user_id, idea_id)
 
 
 @router.post("/ideas/{idea_id}/challenge", response_model=ChallengeResponse, responses=_errors)
@@ -51,6 +59,9 @@ async def apply_whatif(body: WhatIfRequest, idea_id: str = IdeaIdPath) -> RunCre
 
 @router.get("/compare", response_model=CompareResponse, responses=_errors)
 async def compare_ideas(
-    a: str = Query(pattern=IDEA_ID_PATTERN), b: str = Query(pattern=IDEA_ID_PATTERN)
+    a: str = Query(pattern=IDEA_ID_PATTERN),
+    b: str = Query(pattern=IDEA_ID_PATTERN),
+    user_id: str = Depends(current_user_id),
+    service: IdeasService = Depends(get_ideas_service),
 ) -> CompareResponse:
-    raise pending("GET /compare")
+    return await service.compare(user_id, a, b)

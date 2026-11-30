@@ -1,6 +1,6 @@
 """M1 API Gateway: the only entrance to the system.
 
-Layering: routes (HTTP) -> services (rules) -> repositories (storage).
+Layering: routes (HTTP) -> services (rules) -> repositories (M2 storage).
 Public endpoints live under ``settings.api_prefix`` (``/api/v1``); /health,
 /ready and /metrics are unversioned so probes and scrapers never change.
 
@@ -9,24 +9,80 @@ Run locally: ``uvicorn services.gateway.main:app --reload``
 
 from __future__ import annotations
 
+import logging
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import APIRouter, FastAPI
 
 from services.common.app import create_app
+from services.common.health import HealthService
 from services.gateway.config import GatewaySettings
-from services.gateway.repositories.profile_repository import InMemoryProfileRepository
 from services.gateway.routes import auth, ideas, profile, runs
-from services.gateway.services.profile_service import ProfileService
+from services.gateway.security import PasswordHasher, TokenService
+from services.storage.cache import (
+    Cache,
+    CacheStats,
+    InMemoryCache,
+    RedisCache,
+    RetrievalCache,
+    VerdictCache,
+)
+from services.storage.database import create_engine, create_session_factory, ping
+from services.storage.models import Base
+
+logger = logging.getLogger(__name__)
 
 
-def create_gateway_app(settings: GatewaySettings | None = None) -> FastAPI:
+def create_gateway_app(
+    settings: GatewaySettings | None = None, *, cache: Cache | None = None
+) -> FastAPI:
     settings = settings or GatewaySettings()
+    database_url = settings.database_url.get_secret_value()
+    engine = create_engine(database_url)
+    if cache is None:
+        if settings.redis_url is not None:
+            cache = RedisCache.from_url(settings.redis_url.get_secret_value())
+        else:
+            logger.warning("REDIS_URL not set; using a process-local in-memory cache")
+            cache = InMemoryCache()
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        if settings.db_auto_create and database_url.startswith("sqlite"):
+            async with engine.begin() as connection:
+                await connection.run_sync(Base.metadata.create_all)
+        yield
+        if isinstance(cache, RedisCache):
+            await cache.close()
+        await engine.dispose()
+
     app = create_app(
         settings,
         title="Idea Generator GO / NO-GO: API Gateway (M1)",
         description="Public API. Endpoints returning 501 are fixed contracts for later phases.",
+        lifespan=lifespan,
     )
-    # Swapped for the Postgres repository when M2 lands.
-    app.state.profile_service = ProfileService(InMemoryProfileRepository())
+
+    stats = CacheStats()
+    app.state.engine = engine
+    app.state.session_factory = create_session_factory(engine)
+    app.state.cache = cache
+    app.state.verdict_cache = VerdictCache(cache, settings.verdict_cache_ttl_seconds, stats)
+    app.state.retrieval_cache = RetrievalCache(cache, settings.retrieval_cache_ttl_seconds, stats)
+    app.state.password_hasher = PasswordHasher()
+    app.state.tokens = TokenService(
+        settings.resolved_jwt_secret(), settings.jwt_expires_minutes, settings.jwt_issuer
+    )
+    app.state.metrics_extensions.append(lambda: stats.render(settings.service_name))
+
+    health: HealthService = app.state.health
+
+    async def database_ready() -> bool:
+        return await ping(engine)
+
+    health.add_check("database", database_ready)
+    health.add_check("cache", cache.ping)
 
     api = APIRouter(prefix=settings.api_prefix)
     for module in (auth, profile, runs, ideas):

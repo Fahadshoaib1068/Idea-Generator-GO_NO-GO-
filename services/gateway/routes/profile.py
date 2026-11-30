@@ -12,7 +12,6 @@ _errors: dict[int | str, dict[str, object]] = {
     401: {"model": ErrorResponse},
     404: {"model": ErrorResponse},
     422: {"model": ErrorResponse},
-    501: {"model": ErrorResponse},
 }
 
 

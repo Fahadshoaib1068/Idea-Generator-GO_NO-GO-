@@ -155,6 +155,9 @@ class RunStatus(ContractModel):
     pending_approval: ApprovalRequest | None = None
     verdict: Verdict | None = Field(default=None, description="Validate result")
     ideas: list[RankedIdea] = Field(default_factory=list, description="Discover result")
+    cache_hit: bool = Field(
+        default=False, description="True when the verdict was served from the M2 cache"
+    )
     error: str | None = None
 
 

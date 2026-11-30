@@ -1,8 +1,15 @@
 from __future__ import annotations
 
-from pydantic import Field
+import logging
+import secrets
 
-from services.common.config import ServiceSettings
+from pydantic import Field, SecretStr, ValidationInfo, field_validator, model_validator
+
+from services.common.config import Environment, ServiceSettings
+
+logger = logging.getLogger(__name__)
+
+DEFAULT_DATABASE_URL = "sqlite+aiosqlite:///:memory:"
 
 
 class GatewaySettings(ServiceSettings):
@@ -11,3 +18,54 @@ class GatewaySettings(ServiceSettings):
     gateway_cors_origins: str = "http://localhost:5173"
     # Upstream addresses are set at runtime (ConfigMap); never hard-coded in the image.
     orchestrator_url: str = "http://orchestrator:8000"
+
+    # --- M2 storage ----------------------------------------------------------
+    # Production: postgresql+asyncpg://user:pass@host:5432/db (from a Secret).
+    # Default is an in-memory SQLite database so the gateway starts with no
+    # infrastructure; it is lost on restart.
+    database_url: SecretStr = SecretStr(DEFAULT_DATABASE_URL)
+    # Create tables at startup. Only for SQLite development; PostgreSQL uses Alembic.
+    db_auto_create: bool = True
+    # Unset means a process-local in-memory cache (development only).
+    redis_url: SecretStr | None = None
+    verdict_cache_ttl_seconds: int = Field(default=86_400, ge=1)
+    retrieval_cache_ttl_seconds: int = Field(default=3_600, ge=1)
+
+    # --- Auth ------------------------------------------------------------------
+    jwt_secret: SecretStr | None = None
+    jwt_expires_minutes: int = Field(default=60, ge=1, le=24 * 60)
+    jwt_issuer: str = "idea-validator"
+
+    @field_validator("database_url", "redis_url", "jwt_secret", mode="before")
+    @classmethod
+    def _empty_means_unset(cls, value: object, info: ValidationInfo) -> object:
+        # `NAME=` in a .env file means "not set", not "empty string".
+        raw = value.get_secret_value() if isinstance(value, SecretStr) else value
+        if isinstance(raw, str) and not raw.strip():
+            return DEFAULT_DATABASE_URL if info.field_name == "database_url" else None
+        return value
+
+    @model_validator(mode="after")
+    def _production_requirements(self) -> GatewaySettings:
+        url = self.database_url.get_secret_value()
+        if self.environment is Environment.PRODUCTION:
+            problems = []
+            if not url.startswith("postgresql"):
+                problems.append("DATABASE_URL must point to PostgreSQL")
+            if self.redis_url is None:
+                problems.append("REDIS_URL must be set")
+            if self.jwt_secret is None or len(self.jwt_secret.get_secret_value()) < 32:
+                problems.append("JWT_SECRET must be set (32+ characters)")
+            if self.db_auto_create:
+                problems.append("DB_AUTO_CREATE must be false (use Alembic migrations)")
+            if problems:
+                raise ValueError("; ".join(problems))
+        return self
+
+    def resolved_jwt_secret(self) -> str:
+        if self.jwt_secret is not None:
+            return self.jwt_secret.get_secret_value()
+        # Development / test only (production is rejected above): tokens stop
+        # working when the process restarts.
+        logger.warning("JWT_SECRET not set; using an ephemeral random secret")
+        return secrets.token_urlsafe(48)

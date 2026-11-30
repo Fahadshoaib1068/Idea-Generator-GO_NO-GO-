@@ -10,6 +10,7 @@ import time
 import uuid
 from collections import Counter
 from collections.abc import Awaitable, Callable
+from contextlib import AbstractAsyncContextManager
 
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import PlainTextResponse
@@ -22,6 +23,8 @@ from services.common.logging import configure_logging, request_id_var
 logger = logging.getLogger(__name__)
 
 REQUEST_ID_HEADER = "X-Request-ID"
+
+Lifespan = Callable[[FastAPI], AbstractAsyncContextManager[None]]
 
 
 class RequestMetrics:
@@ -55,9 +58,19 @@ class RequestMetrics:
         return "\n".join(lines) + "\n"
 
 
-def create_app(settings: ServiceSettings, *, title: str, description: str = "") -> FastAPI:
+def create_app(
+    settings: ServiceSettings,
+    *,
+    title: str,
+    description: str = "",
+    lifespan: Lifespan | None = None,
+) -> FastAPI:
     configure_logging(settings.service_name, settings.log_level, settings.log_json)
-    app = FastAPI(title=title, description=description, version=settings.service_version)
+    app = FastAPI(
+        title=title, description=description, version=settings.service_version, lifespan=lifespan
+    )
+    # Extra Prometheus text blocks (for example cache hit/miss counters).
+    app.state.metrics_extensions = []
     app.state.settings = settings
     health = HealthService(settings.service_name, settings.service_version)
     app.state.health = health
@@ -96,6 +109,7 @@ def create_app(settings: ServiceSettings, *, title: str, description: str = "") 
 
     @app.get("/metrics", response_class=PlainTextResponse, tags=["health"])
     async def get_metrics() -> str:
-        return metrics.render()
+        extensions: list[Callable[[], str]] = app.state.metrics_extensions
+        return metrics.render() + "".join(render() for render in extensions)
 
     return app
