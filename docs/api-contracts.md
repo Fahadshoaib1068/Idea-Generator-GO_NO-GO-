@@ -55,7 +55,7 @@ Endpoints still at 501 (`/ideas/{id}/challenge`, `/ideas/{id}/whatif`) get auth 
 
 | Module | Endpoint | Request | Response | Status |
 |---|---|---|---|---|
-| M5 Tool Layer | `POST /fetch` | `FetchRequest {url, source, run_id?, use_cache}` | `FetchResponse {status_code, text (sanitised), from_cache, blocked_reason?, fetched_at}` | Planned |
+| M5 Tool Layer | `POST /fetch` | `FetchRequest {url, source, run_id?, use_cache}` | `FetchResponse {status_code, text (sanitised), from_cache, blocked_reason?, error?, injections_removed, fetched_at}`. Always 200; `blocked_reason` = refused by policy (`domain_not_allowed`, `unsafe_url`, `robots_disallowed`, `rate_limited`, …), `error` = allowed but failed | **Done (Phase 4)**. GET only. See m4-m5-scouts-tools.md |
 | M6 Knowledge Base | `POST /search` | `SearchRequest {query, filters {sources, niches, published_after/before}, top_k}` | `SearchResponse {hits: [{evidence: EvidenceItem, score}], cache_hit}` | Planned |
 | M10 Scoring Model | `POST /score` | `ScoreRequest {rubric_version, dimension, idea_text, profile, evidence[], features}` | `DimensionScore` | Planned |
 | M11 Verdict Engine | `POST /verdict` | `VerdictRequest {idea_id, version, run_id, profile, scores[], n_sources, n_platforms, estimated_effort_hours, risk_blocker?, duplicate_product?, weights?, thresholds?}` | `Verdict` | Planned |

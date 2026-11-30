@@ -7,12 +7,13 @@ This is the FAST-NUCES CS4032 Software Construction and Development semester pro
 
 The language model never decides the verdict. Models produce evidence-backed scores, and a deterministic, unit-tested engine (M11) turns them into the verdict.
 
-> **Status (Phase 3):**
+> **Status (Phase 4):**
 >
 > - **Phase 1** set up the foundation: shared contracts, the service kit, the gateway skeleton and CI.
 > - **Phase 2** adds **M2**: PostgreSQL models and Alembic migrations, repositories, registration and login (Argon2id + JWT), the profile, history, run and compare endpoints with per-user isolation, and the Redis verdict and retrieval cache. See **[docs/m2-storage.md](docs/m2-storage.md)**.
 >
 > - **Phase 3** adds **M3, the orchestrator**: Discover and Validate as state machines, with parallel scorers, retries and timeouts, a budget with approval and resume, selective reruns, traces, and SSE live events. The other agents (M6–M12) are **mocks** for now. See **[docs/m3-orchestrator.md](docs/m3-orchestrator.md)**.
+> - **Phase 4** adds **M5, the tool layer** (the only exit to the internet: allow-list, URL and redirect safety, robots.txt, per-domain rate limits, 429 handling, cache, prompt-injection sanitiser) and **M4, the scouts** (Hacker News, GitHub and Reddit official APIs, de-duplicated cards, on-demand and scheduled). See **[docs/m4-m5-scouts-tools.md](docs/m4-m5-scouts-tools.md)**.
 > - **No web UI yet:** `services/ui` is a placeholder. Use the gateway's `/docs` page to try the API.
 >
 > **No infrastructure is started on the development laptop.** The gateway runs with plain Python on a local SQLite file and an in-memory cache. The PostgreSQL and Redis code paths have integration tests and a `docker-compose.yml`, but they **have not yet been run against real PostgreSQL or Redis**.
@@ -49,13 +50,15 @@ The decision records are in [docs/decisions/](docs/decisions/).
 README.md  pyproject.toml  requirements.txt  requirements-dev.txt  .env.example  Jenkinsfile
 alembic.ini          migrations config (URL comes from DATABASE_URL)
 docker-compose.yml   PostgreSQL + Redis for integration tests (not run on the dev laptop)
-docs/                architecture.md, api-contracts.md, m2-storage.md, m3-orchestrator.md, decisions/, ai-usage-log.md, contribution-table.md
+docs/                architecture.md, api-contracts.md, m2-storage.md, m3-orchestrator.md, m4-m5-scouts-tools.md, decisions/, ai-usage-log.md, contribution-table.md
 schemas/             shared Pydantic contracts: profile, cards, scoring, verdict, trace, api
 services/
   common/            service kit: settings, JSON logging, error format, /health /ready /metrics, app factory
   gateway/           M1 API gateway: routes → services (auth, profile, ideas) → M2 repositories
   storage/           M2: SQLAlchemy models, Alembic migrations, repositories, Redis cache
   orchestrator/      M3: agent interfaces, mocks, state machines, runtime, Discover/Validate workflows
+  tools/             M5: allow-list policy, fetcher, robots, rate limits, sanitiser, POST /fetch
+  scouts/            M4: source connectors, runner, de-duplicating store, job (CronJob), POST /scout
   ui/                M1 web UI (later phase)
   orchestrator/ scouts/ tools/ kb/ analyst/ ideation/ validators/ scorer/ verdict/ critic/ agentops/
                      M3–M13: one service each (health-only in Phase 1, README lists its must-haves)
@@ -63,7 +66,7 @@ jobs/                ingestion/ (M6i), finetune/ (M10t), evaluation/ (M13)
 rubrics/             versioned rubric files, one per dimension
 config/              verdict.yaml: weights, thresholds, gates (becomes a ConfigMap)
 eval/                retrieval/, verdict/ (labelled set), datasets/
-tests/               contracts/ (schemas), service_tests/ (gateway API, auth, runs, health), storage_tests/ (M2), orchestrator_tests/ (M3)
+tests/               contracts/ (schemas), service_tests/ (gateway API, auth, runs, health), storage_tests/ (M2), orchestrator_tests/ (M3), tools_tests/ (M5), scouts_tests/ (M4)
 scripts/             create-test-db.sql (Compose init)
 k8s/                 manifests (platform phase)
 .github/workflows/   ci.yml (CI: lint, types, tests)
@@ -151,6 +154,11 @@ All settings come from environment variables. Kubernetes will supply the same na
 | `TEST_POSTGRES_URL`, `TEST_REDIS_URL` | integration tests only (throwaway database, Redis DB 15) |
 | `RUN_BUDGET_USD`, `RUN_BUDGET_TOKENS` | per-run budget. Above it, a run pauses and asks for approval |
 | `AGENT_TIMEOUT_SECONDS`, `AGENT_MAX_ATTEMPTS`, `AGENT_RETRY_BACKOFF_SECONDS` | M3 agent-call timeout and retries |
+| `SCOUTS_ENABLED` | `true` = Validate deep search runs the real scouts (internet via M5). Default `false` |
+| `TOOL_LAYER_CONFIG` | path of the M5 allow-list config (default `config/tool-layer.json`) |
+| `SCOUT_TOOLS_MODE`, `TOOLS_URL` | `inprocess` (laptop) or `http` (calls M5 at `TOOLS_URL`, as in Kubernetes) |
+| `SCOUT_SNAPSHOT_PATH`, `SCOUT_TIMEOUT_SECONDS`, `SCOUT_MAX_ATTEMPTS` | scout card snapshot (`data/snapshots/cards.jsonl`), per-source timeout and attempts |
+| `GITHUB_TOKEN`, `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET` | source API credentials, read **only** by M5 (Secrets in Kubernetes) |
 
 With `ENVIRONMENT=production`, the gateway refuses to start unless PostgreSQL, Redis and `JWT_SECRET` are set and `DB_AUTO_CREATE=false`.
 

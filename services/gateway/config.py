@@ -40,6 +40,9 @@ class GatewaySettings(ServiceSettings):
     agent_timeout_seconds: float = Field(default=10.0, gt=0)
     agent_max_attempts: int = Field(default=3, ge=1, le=10)
     agent_retry_backoff_seconds: float = Field(default=0.2, ge=0)
+    # Phase 4: real on-demand scouting (M4 via M5) as the Validate deep search.
+    # Off by default so local runs and tests never touch the internet.
+    scouts_enabled: bool = False
 
     # --- Auth ------------------------------------------------------------------
     jwt_secret: SecretStr | None = None

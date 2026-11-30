@@ -21,4 +21,4 @@ The single controlled exit to the internet.
 
 ## Status
 
-Phase 1: skeleton only. Contracts are in `schemas/` and `docs/api-contracts.md`.
+Phase 4: implemented. `config.py` (allow-list from `config/tool-layer.json`), `policy.py` (URL, redirect and DNS safety), `fetcher.py` (`ToolLayer`: cache, robots.txt, rate limits, retries, 429, size cap, sanitiser), `auth.py` (credentials live only here), `client.py` (`ToolClient`, `HttpToolClient`), `main.py` (`POST /fetch`). Docs: [docs/m4-m5-scouts-tools.md](../../docs/m4-m5-scouts-tools.md).

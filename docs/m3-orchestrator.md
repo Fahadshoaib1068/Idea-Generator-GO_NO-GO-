@@ -90,7 +90,8 @@ start → request → niches → [ ideator → gap_analyst → skeptic → debat
 |---|---|
 | Orchestrator, state machines, budget, retries, timeouts, approvals, events, traces | **Real** |
 | M2 storage: runs, ideas, versions, verdicts, approvals, trace index, verdict cache | **Real** (SQLite in tests, PostgreSQL in production) |
-| M6 search and deep search, M7, M8 (ideator, gap analyst, skeptic), clarifier | **Mock** (`mocks.py`) |
+| M6 search, M7, M8 (ideator, gap analyst, skeptic), clarifier | **Mock** (`mocks.py`) |
+| Deep search (on-demand scouting) | Mock by default. **Real M4 scouts through M5** with `SCOUTS_ENABLED=true` (Phase 4) |
 | M9 scorers / M10 model | **Mock**: deterministic formulas, not model judgement |
 | M11 Verdict Engine | **Mock** `MockVerdictEngine`, implementing the published starting rules (gates, preset weights, T_go 70, T_no 50, floor 1.5, confidence formula). It has no sensitivity runs. It will be replaced by the real deterministic engine |
 | M12 Critic | **Mock**: an objection is supported when it cites evidence ids that exist |

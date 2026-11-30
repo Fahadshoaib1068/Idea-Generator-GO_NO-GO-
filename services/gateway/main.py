@@ -23,6 +23,8 @@ from services.gateway.security import PasswordHasher, TokenService
 from services.orchestrator.agents import AgentSet
 from services.orchestrator.mocks import mock_agent_set
 from services.orchestrator.service import Orchestrator, OrchestratorSettings
+from services.scouts.evidence import ScoutEvidenceRetriever
+from services.scouts.factory import ScoutSettings, build_runner
 from services.storage.cache import (
     Cache,
     CacheStats,
@@ -85,8 +87,13 @@ def create_gateway_app(
     app.state.metrics_extensions.append(lambda: stats.render(settings.service_name))
 
     # M3 runs in this process for now; its agents are mocks until M6-M12 exist.
+    if agents is None:
+        agents = mock_agent_set()
+        if settings.scouts_enabled:
+            # Deep search = real M4 scouts through M5; plain search stays the M6 mock.
+            agents.evidence = ScoutEvidenceRetriever(agents.evidence, build_runner(ScoutSettings()))
     orchestrator = Orchestrator(
-        agents or mock_agent_set(),
+        agents,
         app.state.session_factory,
         app.state.verdict_cache,
         OrchestratorSettings(
