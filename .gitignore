@@ -35,6 +35,8 @@ models/
 *.gguf
 *.bin
 *.pt
+*.db
+*.sqlite3
 data/raw/
 data/snapshots/
 
