@@ -1,23 +1,23 @@
 # M7 Niche and Trend Analyst
 
-Clusters cards into niches and finds rising, flat and saturated niches and gaps.
+This module clusters cards into named niches, tracks a monthly time series for each, labels them rising, flat or saturated, and lists gaps. Design: [docs/m7-m8-analyst-ideation.md](../../docs/m7-m8-analyst-ideation.md).
 
-## Interfaces
+## Interfaces (internal)
 
-- `POST /niches (internal)`
-- `GET /gaps (internal)`
-- `GET /health`, `GET /ready`, `GET /metrics` (shared service kit)
+- `POST /niches/select`: the niches that fit a profile and an optional wish, with their gaps (Discover)
+- `GET /niches?trend=`, `GET /niches/{niche_id}` (series and gaps), `GET /gaps?niche_id=`
+- `GET /health`, `GET /ready` (database), `GET /metrics`
+- Job: `python -m services.analyst.job` (after M6i ingestion)
 
 ## Depends on
 
-- M6
+- PostgreSQL: cards, `niches`, `niche_stats`, `gaps` (migration 0003)
+- Chroma: the stored card embeddings (job only)
+- M6 `POST /search` (selection only)
 
 ## Must have (Description Section 4)
 
-- [ ] Named niches
-- [ ] Monthly time series
-- [ ] A list of gaps that feeds M8 and M9
-
-## Status
-
-Phase 1: skeleton only. Contracts are in `schemas/` and `docs/api-contracts.md`.
+- [x] Named niches (class-based TF-IDF over k-means clusters)
+- [x] Monthly time series (`niche_stats`: launches, mentions)
+- [x] Rising, flat and saturated niches
+- [x] A list of gaps that feeds M8 and M9, every gap citing evidence ids

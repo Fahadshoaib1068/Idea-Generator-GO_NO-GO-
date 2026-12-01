@@ -1,6 +1,6 @@
 # 0006: Scout sources and the M5 tool layer
 
-- **Status:** Proposed (needs approval from both members). Amended by [ADR 0007](0007-knowledge-base-hybrid-search.md): Product Hunt added, POST allowed for allow-listed hosts
+- **Status:** Proposed (needs approval from both members). Amended by [ADR 0007](0007-knowledge-base-hybrid-search.md): Product Hunt added, POST allowed for allow-listed hosts; and by [ADR 0008](0008-niche-analysis-and-debate-agents.md): model hosts (purpose `model`)
 - **Date:** 2026-11-30
 - **Builds on:** ADR 0002 (shared schemas), ADR 0004 (M2 cache) and ADR 0005 (orchestrator interfaces). None of them is changed.
 
