@@ -1,0 +1,27 @@
+# M9 Competition and Differentiation scorer (competition half). Higher = more room to enter.
+dimension: competition
+version: 1
+scale: 0-5
+question: "How much room is there to enter: few or weak direct competitors?"
+anchors:
+  5: "No direct competitor in the knowledge base; only adjacent tools."
+  4: "One or two small or inactive direct competitors."
+  3: "A few direct competitors, none dominant (no large star count, launch votes or funding)."
+  2: "Several active competitors, or one strong one, for the same users."
+  1: "A crowded space with many mature products."
+  0: "A dominant product already does exactly this for the same users."
+features: [n_products, n_close_products, top_similarity, duplicate_product]
+output_schema: score, confidence, evidence_ids, reason
+examples:
+  - input: "Consolidate scattered SaaS bills for freelancers. Products found: none close; two general accounting tools."
+    expected: { score: 5, evidence_ids: ["card_a#c0"] }
+  - input: "Plant-watering reminders shared by flatmates. Products: one small hobby repo."
+    expected: { score: 4, evidence_ids: ["card_a#c0"] }
+  - input: "Kanban board for two-person teams. Products: three small open-source boards."
+    expected: { score: 3, evidence_ids: ["card_a#c0", "card_b#c0"] }
+  - input: "Markdown note-taking app. Products: many active note apps including Joplin and Notesnook."
+    expected: { score: 2, evidence_ids: ["card_a#c0", "card_b#c0"] }
+  - input: "Open-source CRM. Products: Twenty, EspoCRM, Frappe CRM, Dolibarr and more."
+    expected: { score: 1, evidence_ids: ["card_a#c0", "card_b#c0", "card_c#c0"] }
+  - input: "A free Anki clone for Android. Product: AnkiDroid does exactly this."
+    expected: { score: 0, evidence_ids: ["card_a#c0"] }

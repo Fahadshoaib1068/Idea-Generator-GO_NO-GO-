@@ -19,3 +19,6 @@ pyjwt==2.15.1
 
 # M7 niche analysis: clustering and time series.
 numpy==2.5.5
+
+# Rubric files (rubrics/*.yaml) and verdict rules (config/verdict.yaml).
+pyyaml==6.0.4

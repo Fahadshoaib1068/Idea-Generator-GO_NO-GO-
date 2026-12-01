@@ -5,6 +5,7 @@ pytest==8.3.5
 httpx==0.28.1
 ruff==0.11.8
 mypy==1.15.0
+types-PyYAML==6.0.12.20250915
 
 # In-process Redis protocol emulator for cache tests. It is NOT a real Redis
 # server: real-server tests run only when TEST_REDIS_URL is set.
