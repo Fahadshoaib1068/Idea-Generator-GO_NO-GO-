@@ -44,7 +44,9 @@ class AuthProvider:
             return {}
         if isinstance(auth, BearerAuth):
             token = self._get(auth.token_env)
-            # GitHub works without a token (lower limits), so a missing one is fine.
+            if not token and auth.required:
+                raise CredentialsMissingError(f"set {auth.token_env}")
+            # GitHub works without a token (lower limits), so a missing one is fine there.
             return {"Authorization": f"Bearer {token}"} if token else {}
         return {"Authorization": f"Bearer {await self._reddit_token(auth, request_token)}"}
 

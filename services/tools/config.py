@@ -24,6 +24,9 @@ class _Strict(BaseModel):
 class BearerAuth(_Strict):
     type: Literal["bearer"]
     token_env: str
+    required: bool = Field(
+        default=False, description="True: refuse the request when the token is not set"
+    )
 
 
 class RedditAppAuth(_Strict):
@@ -39,6 +42,10 @@ class DomainRule(_Strict):
     robots: bool = True
     internal_only: bool = Field(
         default=False, description="Only M5 itself may call it (e.g. an OAuth token endpoint)"
+    )
+    allow_post: bool = Field(
+        default=False,
+        description="Allow POST with a JSON body (GraphQL APIs such as Product Hunt)",
     )
     auth: BearerAuth | RedditAppAuth | None = Field(default=None, discriminator="type")
     note: str = ""

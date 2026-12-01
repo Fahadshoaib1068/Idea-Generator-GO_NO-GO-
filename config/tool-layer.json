@@ -48,6 +48,14 @@
       "robots": false,
       "internal_only": true,
       "note": "Only the OAuth token endpoint, called by M5 itself; never fetched for content"
+    },
+    "api.producthunt.com": {
+      "source": "producthunt",
+      "min_interval_seconds": 2.0,
+      "robots": false,
+      "allow_post": true,
+      "auth": {"type": "bearer", "token_env": "PRODUCTHUNT_TOKEN", "required": true},
+      "note": "Official Product Hunt API v2 (GraphQL, POST only). Needs a developer token; complexity-based rate limit"
     }
   }
 }

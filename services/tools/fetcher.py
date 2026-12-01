@@ -34,7 +34,7 @@ from urllib.robotparser import RobotFileParser
 import httpx
 from pydantic import AnyHttpUrl
 
-from schemas.api import FetchRequest, FetchResponse
+from schemas.api import FetchMethod, FetchRequest, FetchResponse
 from services.storage.cache import Cache, CacheStats, InMemoryCache
 from services.tools.auth import AuthProvider, CredentialsMissingError
 from services.tools.config import ToolLayerConfig
@@ -110,10 +110,21 @@ class ToolLayer:
                     f"{checked.host} serves {checked.rule.source.value}, "
                     f"not {request.source.value}",
                 )
+            if request.method is FetchMethod.POST and not checked.rule.allow_post:
+                raise BlockedError("method_not_allowed", f"POST is not allowed for {checked.host}")
         except BlockedError as exc:
             return self._blocked(url, exc)
 
-        key = CACHE_PREFIX + hashlib.sha256(f"GET {checked.url}".encode()).hexdigest()
+        body_json = (
+            json.dumps(request.json_body, sort_keys=True, separators=(",", ":"))
+            if request.json_body is not None
+            else ""
+        )
+        method = request.method.value.upper()
+        key = (
+            CACHE_PREFIX
+            + hashlib.sha256(f"{method} {checked.url} {body_json}".strip().encode()).hexdigest()
+        )
         if request.use_cache:
             raw = await self.cache.get(key)
             self.cache_stats.record("fetch", raw is not None)
@@ -125,7 +136,7 @@ class ToolLayer:
         try:
             if checked.rule.robots and not await self._robots_allow(checked):
                 raise BlockedError("robots_disallowed", checked.path_and_query)
-            response = await self._get(checked)
+            response = await self._get(checked, method, request.json_body)
         except BlockedError as exc:
             return self._blocked(url, exc)
         except _FetchFailure as exc:
@@ -178,6 +189,7 @@ class ToolLayer:
         method: str = "GET",
         data: dict[str, str] | None = None,
         extra_headers: dict[str, str] | None = None,
+        json_body: dict[str, Any] | None = None,
     ) -> tuple[httpx.Response, bytes]:
         await self.limiter.acquire(checked.host, checked.rule.min_interval_seconds)
         headers = dict(extra_headers or {})
@@ -185,7 +197,9 @@ class ToolLayer:
             headers.update(await self.auth.headers(checked.rule.auth, self._request_token))
         except CredentialsMissingError as exc:
             raise BlockedError("credentials_not_configured", str(exc)) from exc
-        request = self._client.build_request(method, checked.url, headers=headers, data=data)
+        request = self._client.build_request(
+            method, checked.url, headers=headers, data=data, json=json_body
+        )
         try:
             response = await self._client.send(request, stream=True)
         except httpx.TimeoutException as exc:
@@ -204,13 +218,15 @@ class ToolLayer:
             await response.aclose()
         return response, bytes(body)
 
-    async def _get(self, checked: CheckedUrl) -> FetchResponse:
+    async def _get(
+        self, checked: CheckedUrl, method: str = "GET", json_body: dict[str, Any] | None = None
+    ) -> FetchResponse:
         attempt = 0
         hops = 0
         current = checked
         while True:
             try:
-                response, body = await self._send(current)
+                response, body = await self._send(current, method, json_body=json_body)
             except _FetchFailure as exc:
                 if exc.error == "response_too_large" or attempt >= self.config.max_retries:
                     raise
@@ -220,6 +236,9 @@ class ToolLayer:
 
             status = response.status_code
             if status in (301, 302, 303, 307, 308):
+                if method != "GET":
+                    # A redirected POST would resend the body somewhere else: never follow it.
+                    raise _FetchFailure("redirect_not_followed_for_post", status)
                 location = response.headers.get("location")
                 if not location:
                     raise _FetchFailure("redirect_without_location", status)

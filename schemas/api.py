@@ -10,7 +10,7 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Any
 
-from pydantic import AnyHttpUrl, EmailStr, Field
+from pydantic import AnyHttpUrl, EmailStr, Field, model_validator
 
 from schemas.cards import EvidenceItem
 from schemas.common import (
@@ -260,13 +260,33 @@ class CompareResponse(ContractModel):
 # =============================================================================
 
 
+class FetchMethod(StrEnum):
+    GET = "get"
+    POST = "post"
+
+
 class FetchRequest(ContractModel):
-    """M5 POST /fetch."""
+    """M5 POST /fetch.
+
+    ``POST`` with a JSON body exists only for official APIs that require it (the
+    Product Hunt GraphQL API). M5 refuses it for any host whose allow-list entry
+    does not set ``allow_post``.
+    """
 
     url: AnyHttpUrl
     source: Source
+    method: FetchMethod = FetchMethod.GET
+    json_body: dict[str, Any] | None = Field(
+        default=None, description="JSON request body; only with method=post"
+    )
     run_id: RunId | None = None
     use_cache: bool = True
+
+    @model_validator(mode="after")
+    def _body_only_with_post(self) -> FetchRequest:
+        if self.json_body is not None and self.method is not FetchMethod.POST:
+            raise ValueError("json_body is only allowed with method=post")
+        return self
 
 
 class FetchResponse(ContractModel):

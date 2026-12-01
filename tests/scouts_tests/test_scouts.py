@@ -16,6 +16,7 @@ from web_fixtures import (
     GH_SEARCH,
     HN_SEARCH,
     HN_SHOW,
+    PH_API,
     REDDIT_TOKEN,
     full_web,
 )
@@ -26,6 +27,7 @@ from schemas.common import Source
 from services.scouts.connectors import (
     GitHubConnector,
     HackerNewsConnector,
+    ProductHuntConnector,
     RedditConnector,
     SourceTemporaryError,
     SourceUnavailableError,
@@ -43,7 +45,11 @@ from services.tools.client import HttpToolClient
 from services.tools.main import create_tools_app
 
 pytestmark = pytest.mark.anyio
-CREDS = {"REDDIT_CLIENT_ID": "id", "REDDIT_CLIENT_SECRET": "secret"}
+CREDS = {
+    "REDDIT_CLIENT_ID": "id",
+    "REDDIT_CLIENT_SECRET": "secret",
+    "PRODUCTHUNT_TOKEN": "ph-test-token",
+}
 QUERY = "flashcards exams"
 
 
@@ -106,6 +112,30 @@ async def test_reddit_without_credentials_is_unavailable() -> None:
         await RedditConnector(make_layer(full_web(), env={})).search(QUERY, 5)
 
 
+async def test_producthunt_search_posts_graphql_through_m5() -> None:
+    web = full_web()
+    (card,) = await ProductHuntConnector(make_layer(web, env=CREDS)).search(QUERY, 5)
+    assert card.name == "FlashGenie" and card.source is Source.PRODUCTHUNT
+    assert card.stage is Stage.LAUNCHED and card.niche_tags == ["education", "productivity"]
+    assert card.id == card_id(Source.PRODUCTHUNT, "512345")
+    (request,) = [r for r in web.requests if str(r.url) == PH_API]
+    assert request.method == "POST"
+    assert request.headers["authorization"] == "Bearer ph-test-token"
+
+
+async def test_producthunt_without_token_is_unavailable() -> None:
+    web = full_web()
+    with pytest.raises(SourceUnavailableError, match="credentials_not_configured"):
+        await ProductHuntConnector(make_layer(web, env={})).search(QUERY, 5)
+    assert web.calls(PH_API) == 0, "no request leaves M5 without the token"
+
+
+async def test_producthunt_latest_and_unknown_topic() -> None:
+    layer = make_layer(full_web(), env=CREDS)
+    assert [c.name for c in await ProductHuntConnector(layer).latest(5)] == ["FlashGenie"]
+    assert await ProductHuntConnector(layer).search("something else", 5) == []
+
+
 async def test_temporary_upstream_failure_is_retryable() -> None:
     web = FakeWeb()
     web.add(GH_SEARCH, lambda _: httpx.Response(503))
@@ -125,15 +155,16 @@ async def test_cards_and_evidence_follow_the_shared_schemas() -> None:
 # --- runner, store, job ------------------------------------------------------------------
 
 
-async def test_on_demand_run_collects_from_all_three_sources() -> None:
+async def test_on_demand_run_collects_from_all_four_sources() -> None:
     report = await runner(full_web()).run(query=QUERY, limit=5)
     statuses = {s.source: s.status for s in report.sources}
     assert statuses == {
         "hackernews": SourceStatus.OK,
         "github": SourceStatus.OK,
         "reddit": SourceStatus.OK,
+        "producthunt": SourceStatus.OK,
     }
-    assert report.added == 4 and len(report.cards) == 4
+    assert report.added == 5 and len(report.cards) == 5
     assert report.mode.value == "on_demand" and not report.partial
 
 
@@ -142,6 +173,7 @@ async def test_partial_success_when_one_source_is_unavailable() -> None:
     by_source = {s.source: s for s in report.sources}
     assert by_source["reddit"].status is SourceStatus.UNAVAILABLE
     assert "credentials_not_configured" in by_source["reddit"].error
+    assert by_source["producthunt"].status is SourceStatus.UNAVAILABLE
     assert by_source["hackernews"].status is SourceStatus.OK
     assert by_source["github"].status is SourceStatus.OK
     assert report.partial and report.added == 3
@@ -181,10 +213,10 @@ async def test_repeated_runs_do_not_duplicate_cards(tmp_path: Path) -> None:
     store = JsonlCardStore(tmp_path / "cards.jsonl")
     first = await runner(full_web(), store).run(query=QUERY, limit=5)
     second = await runner(full_web(), store).run(query=QUERY, limit=5)
-    assert first.added == 4
-    assert second.added == 0 and sum(s.duplicates for s in second.sources) == 4
+    assert first.added == 5
+    assert second.added == 0 and sum(s.duplicates for s in second.sources) == 5
     lines = (tmp_path / "cards.jsonl").read_text(encoding="utf-8").strip().splitlines()
-    assert len(lines) == 4
+    assert len(lines) == 5
     assert {c.id for c in await store.all()} == {c.id for c in first.cards}
 
 
@@ -213,7 +245,7 @@ async def test_scouts_reach_m5_over_http_like_in_kubernetes() -> None:
         default_connectors(client), InMemoryCardStore(), backoff_seconds=0
     ).run(query=QUERY, limit=5)
     assert {s.status for s in report.sources} == {SourceStatus.OK}
-    assert report.added == 4
+    assert report.added == 5
 
 
 def test_tools_fetch_endpoint_and_metrics() -> None:
@@ -234,7 +266,7 @@ def test_scout_service_on_demand_endpoint() -> None:
     app = create_scouts_app(runner=runner(full_web()))
     with TestClient(app) as client:
         body = client.post("/scout", json={"query": QUERY, "limit": 5}).json()
-        assert body["mode"] == "on_demand" and len(body["cards"]) == 4
+        assert body["mode"] == "on_demand" and len(body["cards"]) == 5
         assert client.get("/health").json()["status"] == "ok"
 
 
@@ -264,11 +296,12 @@ async def test_deep_search_returns_citable_scouted_evidence() -> None:
     retriever = ScoutEvidenceRetriever(MockEvidenceRetriever(), runner(full_web()))
     reply = await retriever.deep_search(SearchRequest(query="flashcards for exams"))
     ids = [hit.evidence.evidence_id for hit in reply.value.hits]
-    assert len(ids) == 4 and all(re.fullmatch(r"card_[0-9a-f]{16}#c0", i) for i in ids)
+    assert len(ids) == 5 and all(re.fullmatch(r"card_[0-9a-f]{16}#c0", i) for i in ids)
     assert {hit.evidence.source for hit in reply.value.hits} == {
         Source.HACKERNEWS,
         Source.GITHUB,
         Source.REDDIT,
+        Source.PRODUCTHUNT,
     }
 
 
