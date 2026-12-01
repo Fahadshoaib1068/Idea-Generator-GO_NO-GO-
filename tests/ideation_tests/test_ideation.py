@@ -47,8 +47,10 @@ from services.ideation.main import create_ideation_app
 from services.kb.runtime import KbRuntime, KbSettings, build_runtime
 from services.llm.client import (
     GEMINI_URL,
+    GROQ_URL,
     GeminiClient,
     LLMError,
+    OpenAICompatibleClient,
     ReplayLLM,
     ask,
     prompt_key,
@@ -336,3 +338,24 @@ async def test_discover_runs_on_real_m6_m7_m8(world: World, kb: KbRuntime) -> No
         }
     agents_called = {t.agent for t in ctx.traces}
     assert {"niche_analyst", "ideator", "gap_analyst", "skeptic"} <= agents_called
+
+
+async def test_groq_openai_compatible_client_goes_through_m5() -> None:
+    web = FakeWeb()
+    web.json(
+        GROQ_URL,
+        {
+            "choices": [{"message": {"content": '{"ideas": ["ok"]}'}}],
+            "usage": {"prompt_tokens": 20, "completion_tokens": 4},
+        },
+    )
+    layer = make_layer(web, env={"GROQ_API_KEY": "gq-secret"})
+    result = await ask(OpenAICompatibleClient(layer, "test-model"), "sys", "prompt", Small)
+    assert result.value.ideas == ["ok"] and result.model == "test-model"
+    (sent,) = web.requests
+    assert sent.headers["authorization"] == "Bearer gq-secret"
+    body = json.loads(sent.content)
+    assert body["response_format"] == {"type": "json_object"}
+    assert "JSON schema" in body["messages"][1]["content"]
+    with pytest.raises(LLMError, match="credentials_not_configured"):
+        await ask(OpenAICompatibleClient(make_layer(FakeWeb(), env={}), "m"), "s", "p", Small)

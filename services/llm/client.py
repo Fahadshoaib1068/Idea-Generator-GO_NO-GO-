@@ -1,5 +1,6 @@
 """Language-model access for the agents: JSON in, validated JSON out.
 
+- ``OpenAICompatibleClient``: Groq (or any OpenAI-compatible API), through M5.
 - ``GeminiClient``: the Gemini API (free tier), called **through M5** like every
   other outbound request. M5 holds ``GEMINI_API_KEY`` and applies its allow-list,
   rate limit, cache and sanitiser. The model must return JSON matching a
@@ -155,6 +156,74 @@ class GeminiClient:
             str(text),
             int(usage.get("promptTokenCount", 0)),
             int(usage.get("candidatesTokenCount", 0)),
+            response.from_cache,
+        )
+
+
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-20b"
+
+
+class OpenAICompatibleClient:
+    """Any OpenAI-compatible chat API (Groq by default), through M5.
+
+    JSON mode returns a JSON object; the schema is given in the prompt and the
+    answer is still validated by ``ask``. M5 holds the key (``GROQ_API_KEY``).
+    """
+
+    def __init__(
+        self,
+        tools: ToolClient,
+        model: str = DEFAULT_GROQ_MODEL,
+        url: str = GROQ_URL,
+        temperature: float = 0.4,
+    ) -> None:
+        self._tools = tools
+        self._model = model
+        self._url = url
+        self._temperature = temperature
+
+    @property
+    def model(self) -> str:
+        return self._model
+
+    async def generate(
+        self, system: str, prompt: str, schema: type[BaseModel]
+    ) -> tuple[str, int, int, bool]:
+        shape = json.dumps(_gemini_schema(schema))
+        body = {
+            "model": self._model,
+            "temperature": self._temperature,
+            "response_format": {"type": "json_object"},
+            "messages": [
+                {"role": "system", "content": system},
+                {
+                    "role": "user",
+                    "content": f"{prompt}\n\nReply with one JSON object matching this "
+                    f"JSON schema:\n{shape}",
+                },
+            ],
+        }
+        response = await self._tools.fetch(
+            FetchRequest(
+                url=AnyHttpUrl(self._url),
+                purpose=FetchPurpose.MODEL,
+                method=FetchMethod.POST,
+                json_body=body,
+            )
+        )
+        if not response.ok:
+            raise LLMError(f"{self._model}: {response.blocked_reason or response.error}")
+        try:
+            data = json.loads(response.text)
+            text = data["choices"][0]["message"]["content"]
+            usage = data.get("usage", {})
+        except (ValueError, KeyError, IndexError, TypeError) as exc:
+            raise LLMError(f"{self._model}: unexpected response shape") from exc
+        return (
+            str(text),
+            int(usage.get("prompt_tokens", 0)),
+            int(usage.get("completion_tokens", 0)),
             response.from_cache,
         )
 

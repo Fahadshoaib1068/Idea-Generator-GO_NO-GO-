@@ -8,7 +8,7 @@ Internal endpoints (cluster-only), one per debate step of the Discover workflow
 - ``POST /object``: Skeptic. Evidence-backed objections against ideas.
 - ``POST /object-scores``: Skeptic for Validate's challenge step.
 
-The language model (Gemini) is reached only through M5 (``TOOLS_URL``). Without
+The language model (Groq by default, or Gemini) is reached only through M5 (``TOOLS_URL``). Without
 ``LLM_ENABLED`` or a working key, the agents answer with their rules.
 
 Run locally: ``uvicorn services.ideation.main:app --port 8008``
@@ -34,7 +34,13 @@ from services.analyst.main import Search, http_search
 from services.common.app import create_app
 from services.common.config import ServiceSettings
 from services.ideation.agents import GapAnalyst, Ideator, Skeptic
-from services.llm.client import DEFAULT_GEMINI_MODEL, GeminiClient, LLMClient
+from services.llm.client import (
+    DEFAULT_GEMINI_MODEL,
+    DEFAULT_GROQ_MODEL,
+    GeminiClient,
+    LLMClient,
+    OpenAICompatibleClient,
+)
 from services.tools.client import HttpToolClient, ToolClient
 from services.tools.config import load_config
 from services.tools.fetcher import ToolLayer
@@ -47,6 +53,8 @@ class Settings(ServiceSettings):
     # inprocess (laptop): an in-process M5; http (Kubernetes): the M5 service.
     llm_tools_mode: Literal["inprocess", "http"] = "inprocess"
     llm_enabled: bool = False
+    llm_provider: Literal["groq", "gemini"] = "groq"
+    groq_model: str = DEFAULT_GROQ_MODEL
     gemini_model: str = DEFAULT_GEMINI_MODEL
 
 
@@ -58,7 +66,9 @@ def build_llm(settings: Settings) -> LLMClient | None:
         if settings.llm_tools_mode == "http"
         else ToolLayer(load_config())
     )
-    return GeminiClient(tools, settings.gemini_model)
+    if settings.llm_provider == "gemini":
+        return GeminiClient(tools, settings.gemini_model)
+    return OpenAICompatibleClient(tools, settings.groq_model)
 
 
 def create_ideation_app(
