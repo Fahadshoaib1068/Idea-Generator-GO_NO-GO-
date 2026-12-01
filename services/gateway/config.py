@@ -47,6 +47,11 @@ class GatewaySettings(ServiceSettings):
     # Off by default so tests and laptop runs keep the mock search.
     kb_enabled: bool = False
     kb_url: str = "http://kb:8000"
+    # Phase 6: Discover niches from M7 and the debate agents from M8.
+    analyst_enabled: bool = False
+    analyst_url: str = "http://analyst:8000"
+    ideation_enabled: bool = False
+    ideation_url: str = "http://ideation:8000"
 
     # --- Auth ------------------------------------------------------------------
     jwt_secret: SecretStr | None = None

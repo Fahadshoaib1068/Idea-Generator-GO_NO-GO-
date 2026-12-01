@@ -95,11 +95,18 @@ class KbRuntime:
     engine: AsyncEngine
     sessions: async_sessionmaker[AsyncSession]
     store: VectorStore
-    embedder: Embedder
     cache: Cache
     stats: CacheStats
+    _embedder: Embedder | None = None
     _reranker: Reranker | None = None
     _retriever: HybridRetriever | None = None
+
+    @property
+    def embedder(self) -> Embedder:
+        # Loaded on first use: jobs that only read stored vectors (M7) never load it.
+        if self._embedder is None:
+            self._embedder = build_embedder(self.settings)
+        return self._embedder
 
     def ingestor(self) -> Ingestor:
         return Ingestor(self.sessions, self.store, self.embedder)
@@ -158,8 +165,8 @@ async def build_runtime(
         engine=engine,
         sessions=create_session_factory(engine),
         store=store or build_store(settings),
-        embedder=embedder or build_embedder(settings),
         cache=cache,
         stats=CacheStats(),
+        _embedder=embedder,
         _reranker=reranker,
     )

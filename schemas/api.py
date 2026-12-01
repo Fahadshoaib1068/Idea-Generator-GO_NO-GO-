@@ -265,16 +265,22 @@ class FetchMethod(StrEnum):
     POST = "post"
 
 
+class FetchPurpose(StrEnum):
+    SOURCE = "source"  # a scout reading a public data source (needs ``source``)
+    MODEL = "model"  # an agent calling a hosted language model (Gemini)
+
+
 class FetchRequest(ContractModel):
     """M5 POST /fetch.
 
     ``POST`` with a JSON body exists only for official APIs that require it (the
-    Product Hunt GraphQL API). M5 refuses it for any host whose allow-list entry
-    does not set ``allow_post``.
+    Product Hunt GraphQL API, the Gemini API). M5 refuses it for any host whose
+    allow-list entry does not set ``allow_post``.
     """
 
     url: AnyHttpUrl
-    source: Source
+    source: Source | None = None
+    purpose: FetchPurpose = FetchPurpose.SOURCE
     method: FetchMethod = FetchMethod.GET
     json_body: dict[str, Any] | None = Field(
         default=None, description="JSON request body; only with method=post"
@@ -286,6 +292,8 @@ class FetchRequest(ContractModel):
     def _body_only_with_post(self) -> FetchRequest:
         if self.json_body is not None and self.method is not FetchMethod.POST:
             raise ValueError("json_body is only allowed with method=post")
+        if self.purpose is FetchPurpose.SOURCE and self.source is None:
+            raise ValueError("source is required when purpose=source")
         return self
 
 
@@ -395,6 +403,141 @@ class ClaimCheck(ContractModel):
 class CheckResponse(ContractModel):
     results: list[ClaimCheck]
     injection_detected: bool = False
+
+
+class NicheTrend(StrEnum):
+    RISING = "rising"
+    FLAT = "flat"
+    SATURATED = "saturated"
+
+
+class GapItem(ContractModel):
+    """A gap (M7): recurring demand in a niche that few products serve."""
+
+    gap_id: NonEmptyStr
+    niche_id: NonEmptyStr
+    niche: NonEmptyStr
+    title: NonEmptyStr
+    description: str = ""
+    evidence_ids: list[EvidenceId] = Field(default_factory=list)
+    demand: int = Field(ge=0)
+    supply: int = Field(ge=0)
+    score: float = Field(ge=0)
+
+
+class NicheSummary(ContractModel):
+    niche_id: NonEmptyStr
+    name: NonEmptyStr
+    keywords: list[str] = Field(default_factory=list)
+    size: int = Field(ge=0)
+    products: int = Field(ge=0)
+    trend: NicheTrend
+    trend_growth: float = Field(description="Change of the niche's share of activity")
+
+
+class NicheMonth(ContractModel):
+    month: str = Field(pattern=r"^\d{4}-\d{2}$")
+    launches: int = Field(ge=0)
+    mentions: int = Field(ge=0)
+
+
+class NicheDetail(NicheSummary):
+    series: list[NicheMonth] = Field(default_factory=list)
+    gaps: list[GapItem] = Field(default_factory=list)
+
+
+class NicheSelectRequest(ContractModel):
+    """M7 POST /niches/select: niches that fit a profile and an optional niche wish."""
+
+    profile: StudentProfile
+    niche: str | None = None
+    limit: int = Field(default=3, ge=1, le=10)
+
+
+class NicheChoice(ContractModel):
+    niche: NicheSummary
+    gaps: list[GapItem] = Field(default_factory=list)
+    match: float = Field(ge=0, description="How well the niche fits the request")
+
+
+class NicheSelectResponse(ContractModel):
+    choices: list[NicheChoice]
+
+
+# --- M8 Idea Generator agents (internal) ---------------------------------------
+
+
+class GapRef(ContractModel):
+    title: NonEmptyStr
+    evidence_ids: list[EvidenceId] = Field(min_length=1)
+
+
+class NicheBrief(ContractModel):
+    """A niche chosen by M7, as M8 receives it."""
+
+    name: NonEmptyStr
+    trend: NicheTrend = NicheTrend.FLAT
+    niche_id: str = ""
+    keywords: list[str] = Field(default_factory=list)
+    gaps: list[GapRef] = Field(default_factory=list)
+
+
+class IdeaCandidate(ContractModel):
+    key: NonEmptyStr = Field(pattern=r"^cand_[A-Za-z0-9_-]+$")
+    title: NonEmptyStr = Field(max_length=200)
+    text: NonEmptyStr = Field(max_length=2000)
+    niche: NonEmptyStr
+    gap_evidence_ids: list[EvidenceId] = Field(default_factory=list)
+    round_introduced: int = Field(default=1, ge=1)
+
+
+class IdeateRequest(ContractModel):
+    """M8 POST /ideate: the Ideator proposes (round 1) or revises (later rounds)."""
+
+    profile: StudentProfile
+    niches: list[NicheBrief]
+    survivors: list[IdeaCandidate] = Field(default_factory=list)
+    round_no: int = Field(default=1, ge=1, le=3)
+    max_ideas: int = Field(default=5, ge=1, le=20)
+
+
+class IdeasRequest(ContractModel):
+    """M8 POST /enrich (Gap Analyst) and POST /object (Skeptic)."""
+
+    ideas: list[IdeaCandidate]
+
+
+class AgentMeta(ContractModel):
+    agent: NonEmptyStr
+    model: str | None = Field(default=None, description="None when the rules answered")
+    fallback: bool = Field(default=False, description="True when the model was unavailable")
+    tokens_in: int = Field(default=0, ge=0)
+    tokens_out: int = Field(default=0, ge=0)
+
+
+class IdeasResponse(ContractModel):
+    ideas: list[IdeaCandidate]
+    meta: AgentMeta
+
+
+class ObjectionItem(ContractModel):
+    objection_id: NonEmptyStr
+    idea_key: str = ""
+    text: NonEmptyStr
+    evidence_ids: list[EvidenceId] = Field(default_factory=list)
+    dimension: Dimension | None = None
+
+
+class ScoreObjectionRequest(ContractModel):
+    """M8 POST /object-scores: the Skeptic argues against Validate scores."""
+
+    idea_text: NonEmptyStr
+    scores: list[DimensionScore]
+
+
+class ObjectionsResponse(ContractModel):
+    objections: list[ObjectionItem]
+    meta: AgentMeta
 
 
 class TraceAccepted(ContractModel):

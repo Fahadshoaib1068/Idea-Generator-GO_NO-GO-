@@ -12,7 +12,7 @@ import time
 from collections.abc import Awaitable, Callable, Mapping
 from dataclasses import dataclass
 
-from services.tools.config import BearerAuth, RedditAppAuth
+from services.tools.config import BearerAuth, HeaderKeyAuth, RedditAppAuth
 
 
 class CredentialsMissingError(Exception):
@@ -38,10 +38,19 @@ class AuthProvider:
         return value or None
 
     async def headers(
-        self, auth: BearerAuth | RedditAppAuth | None, request_token: TokenRequester
+        self,
+        auth: BearerAuth | HeaderKeyAuth | RedditAppAuth | None,
+        request_token: TokenRequester,
     ) -> dict[str, str]:
         if auth is None:
             return {}
+        if isinstance(auth, HeaderKeyAuth):
+            key = self._get(auth.token_env)
+            if not key:
+                if auth.required:
+                    raise CredentialsMissingError(f"set {auth.token_env}")
+                return {}
+            return {auth.header: key}
         if isinstance(auth, BearerAuth):
             token = self._get(auth.token_env)
             if not token and auth.required:

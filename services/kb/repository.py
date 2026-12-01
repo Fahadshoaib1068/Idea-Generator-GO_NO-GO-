@@ -148,6 +148,10 @@ class CardRepository:
             for row in result.scalars()
         }
 
+    async def all_cards(self) -> list[IdeaCard]:
+        result = await self.session.execute(select(CardRecord).order_by(CardRecord.id))
+        return [to_card(row) for row in result.scalars()]
+
     async def all_ids(self) -> set[str]:
         return set((await self.session.execute(select(CardRecord.id))).scalars())
 

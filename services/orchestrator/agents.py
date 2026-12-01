@@ -58,6 +58,10 @@ class NicheSelection:
     name: str
     trend: str  # rising | flat | saturated
     gap_evidence_ids: tuple[str, ...] = ()
+    niche_id: str = ""
+    keywords: tuple[str, ...] = ()
+    # (gap title, its evidence ids); gap_evidence_ids is the flattened union
+    gaps: tuple[tuple[str, tuple[str, ...]], ...] = ()
 
 
 @dataclass(frozen=True)
