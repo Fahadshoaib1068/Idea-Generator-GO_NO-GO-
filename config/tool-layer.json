@@ -56,6 +56,14 @@
       "allow_post": true,
       "auth": {"type": "bearer", "token_env": "PRODUCTHUNT_TOKEN", "required": true},
       "note": "Official Product Hunt API v2 (GraphQL, POST only). Needs a developer token; complexity-based rate limit"
+    },
+    "generativelanguage.googleapis.com": {
+      "purpose": "model",
+      "min_interval_seconds": 6.0,
+      "robots": false,
+      "allow_post": true,
+      "auth": {"type": "header", "header": "x-goog-api-key", "token_env": "GEMINI_API_KEY", "required": true},
+      "note": "Gemini API (free tier) for the M8 agents. Not a data source: purpose model. Free tier allows about 10 requests per minute"
     }
   }
 }

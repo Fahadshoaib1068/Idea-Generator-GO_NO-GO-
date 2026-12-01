@@ -104,11 +104,17 @@ class ToolLayer:
         url = str(request.url)
         try:
             checked = await self.policy.check(url)
-            if checked.rule.source is not request.source:
+            if checked.rule.purpose != request.purpose.value:
                 raise BlockedError(
-                    "source_mismatch",
-                    f"{checked.host} serves {checked.rule.source.value}, "
-                    f"not {request.source.value}",
+                    "purpose_mismatch",
+                    f"{checked.host} is a {checked.rule.purpose} host, "
+                    f"not for purpose {request.purpose.value}",
+                )
+            if checked.rule.purpose == "source" and checked.rule.source is not request.source:
+                served = checked.rule.source.value if checked.rule.source else "nothing"
+                asked = request.source.value if request.source else "none"
+                raise BlockedError(
+                    "source_mismatch", f"{checked.host} serves {served}, not {asked}"
                 )
             if request.method is FetchMethod.POST and not checked.rule.allow_post:
                 raise BlockedError("method_not_allowed", f"POST is not allowed for {checked.host}")

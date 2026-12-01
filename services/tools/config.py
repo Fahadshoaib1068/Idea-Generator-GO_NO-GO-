@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from schemas.common import Source
 
@@ -29,6 +29,15 @@ class BearerAuth(_Strict):
     )
 
 
+class HeaderKeyAuth(_Strict):
+    """An API key sent in a named header (Gemini: ``x-goog-api-key``)."""
+
+    type: Literal["header"]
+    header: str
+    token_env: str
+    required: bool = True
+
+
 class RedditAppAuth(_Strict):
     type: Literal["reddit_app"]
     client_id_env: str
@@ -37,7 +46,9 @@ class RedditAppAuth(_Strict):
 
 
 class DomainRule(_Strict):
-    source: Source
+    # Data sources name their card platform; model APIs set purpose "model" instead.
+    source: Source | None = None
+    purpose: Literal["source", "model"] = "source"
     min_interval_seconds: float = Field(default=1.0, ge=0)
     robots: bool = True
     internal_only: bool = Field(
@@ -47,8 +58,16 @@ class DomainRule(_Strict):
         default=False,
         description="Allow POST with a JSON body (GraphQL APIs such as Product Hunt)",
     )
-    auth: BearerAuth | RedditAppAuth | None = Field(default=None, discriminator="type")
+    auth: BearerAuth | HeaderKeyAuth | RedditAppAuth | None = Field(
+        default=None, discriminator="type"
+    )
     note: str = ""
+
+    @model_validator(mode="after")
+    def _source_for_source_hosts(self) -> DomainRule:
+        if self.purpose == "source" and self.source is None:
+            raise ValueError("a source host must name its source")
+        return self
 
 
 class ToolLayerConfig(_Strict):
