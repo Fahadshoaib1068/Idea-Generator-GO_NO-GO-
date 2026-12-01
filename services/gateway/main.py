@@ -38,6 +38,8 @@ from services.storage.cache import (
 )
 from services.storage.database import create_engine, create_session_factory, ping
 from services.storage.models import Base
+from services.validators.client import validator_scorers
+from services.validators.rubrics import load_rubrics, rubric_set_version
 
 logger = logging.getLogger(__name__)
 
@@ -105,6 +107,9 @@ def create_gateway_app(
             agents.ideator = ideation
             agents.gap_analyst = ideation
             agents.skeptic = ideation
+        if settings.validators_enabled:
+            agents.scorers = validator_scorers(settings.validators_url)
+            agents.rubric_set_version = rubric_set_version(load_rubrics())
     orchestrator = Orchestrator(
         agents,
         app.state.session_factory,

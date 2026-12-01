@@ -357,6 +357,36 @@ class ScoreRequest(ContractModel):
     features: dict[str, float | int | bool | str] = Field(default_factory=dict)
 
 
+class ScoreResult(ContractModel):
+    """M10 POST /score response: the dimension score plus how it was produced."""
+
+    score: DimensionScore
+    path: str = Field(examples=["primary", "fallback", "abstain"])
+    attempts: int = Field(ge=0)
+    latency_ms: float = Field(ge=0)
+    tokens_in: int = Field(default=0, ge=0)
+    tokens_out: int = Field(default=0, ge=0)
+    fallback_reason: str | None = None
+
+
+class ScorerRunRequest(ContractModel):
+    """M9 POST /scorers/{name}: one scorer over the retrieved evidence."""
+
+    idea_text: NonEmptyStr
+    profile: StudentProfile
+    evidence: SearchResponse
+    features: dict[str, float | int | bool | str] = Field(default_factory=dict)
+
+
+class ScorerRunResponse(ContractModel):
+    scores: list[DimensionScore]
+    paths: dict[str, str] = Field(
+        default_factory=dict, description="Per dimension: primary, fallback, rules or abstain"
+    )
+    tokens_in: int = Field(default=0, ge=0)
+    tokens_out: int = Field(default=0, ge=0)
+
+
 class VerdictRequest(ContractModel):
     """M11 POST /verdict. Plain code decides: no model is called."""
 
