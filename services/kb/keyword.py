@@ -22,7 +22,15 @@ STOPWORDS = frozenset(_STOPWORD_TEXT.split(" "))
 
 
 def tokenize(text: str) -> list[str]:
-    return [t for t in _TOKEN.findall(text.lower()) if t not in STOPWORDS and len(t) > 1]
+    """Words, keeping compounds (node.js, c++, beekeeper-studio) and also their parts,
+    so "Beekeeper Studio" matches the repository name beekeeper-studio."""
+    tokens: list[str] = []
+    for token in _TOKEN.findall(text.lower()):
+        tokens.append(token)
+        parts = [p for p in re.split(r"[.+#-]", token) if p]
+        if len(parts) > 1:
+            tokens.extend(parts)
+    return [t for t in tokens if t not in STOPWORDS and len(t) > 1]
 
 
 class BM25Index:

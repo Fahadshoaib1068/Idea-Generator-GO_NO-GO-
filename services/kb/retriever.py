@@ -39,6 +39,9 @@ class RetrievalConfig:
     rerank_top: int = 30
     rrf_k: int = 60
     version_check_seconds: float = 30.0
+    # Ablations for the retrieval evaluation (vector only, keyword only, hybrid).
+    use_vector: bool = True
+    use_keyword: bool = True
 
 
 def rrf(rankings: list[list[str]], k: int) -> list[tuple[str, float]]:
@@ -134,18 +137,22 @@ class HybridRetriever:
         if allowed is not None and not allowed:
             return SearchResponse(hits=[])
         n = self.config.candidates
-        (embedding,) = await asyncio.to_thread(self.embedder.embed, [request.query])
-        vector_query = VectorQuery(
-            embedding,
-            # Niche filters are applied after the vector query, so fetch extra.
-            n * 4 if request.filters.niches else n,
-            base.sources if base else (),
-            base.published_from if base else None,
-            base.published_to if base else None,
-        )
-        vector_hits = await asyncio.to_thread(self.store.query, vector_query)
-        vector_ids = [cid for cid, _ in vector_hits if allowed is None or cid in allowed][:n]
-        keyword_ids = [cid for cid, _ in self._bm25.search(request.query, n, allowed)]
+        vector_ids: list[str] = []
+        if self.config.use_vector:
+            (embedding,) = await asyncio.to_thread(self.embedder.embed, [request.query])
+            vector_query = VectorQuery(
+                embedding,
+                # Niche filters are applied after the vector query, so fetch extra.
+                n * 4 if request.filters.niches else n,
+                base.sources if base else (),
+                base.published_from if base else None,
+                base.published_to if base else None,
+            )
+            vector_hits = await asyncio.to_thread(self.store.query, vector_query)
+            vector_ids = [cid for cid, _ in vector_hits if allowed is None or cid in allowed][:n]
+        keyword_ids: list[str] = []
+        if self.config.use_keyword:
+            keyword_ids = [cid for cid, _ in self._bm25.search(request.query, n, allowed)]
         fused = rrf([vector_ids, keyword_ids], self.config.rrf_k)
         candidates = [
             (cid, self._records[cid].text)

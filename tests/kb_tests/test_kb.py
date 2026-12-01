@@ -146,7 +146,8 @@ def test_bm25_ranks_exact_terms_and_respects_filters() -> None:
     index.build([("a", "invoices for freelancers"), ("b", "flashcards for exams")])
     assert index.search("freelancer invoices", 5)[0][0] == "a"
     assert index.search("flashcards", 5, allowed={"a"}) == []
-    assert tokenize("The Node.js app, for C++!") == ["node.js", "app", "c++"]
+    assert tokenize("The Node.js app, for C++!") == ["node.js", "node", "js", "app", "c++"]
+    assert tokenize("beekeeper-studio") == ["beekeeper-studio", "beekeeper", "studio"]
 
 
 def test_reciprocal_rank_fusion_rewards_agreement() -> None:
