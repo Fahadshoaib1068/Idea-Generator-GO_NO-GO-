@@ -15,11 +15,13 @@ from contextlib import asynccontextmanager
 
 from fastapi import APIRouter, FastAPI
 
+from services.analyst.client import AnalystNicheClient
 from services.common.app import create_app
 from services.common.health import HealthService
 from services.gateway.config import GatewaySettings
 from services.gateway.routes import auth, ideas, profile, runs
 from services.gateway.security import PasswordHasher, TokenService
+from services.ideation.client import IdeationClient
 from services.kb.client import KbEvidenceRetriever
 from services.orchestrator.agents import AgentSet
 from services.orchestrator.mocks import mock_agent_set
@@ -96,6 +98,13 @@ def create_gateway_app(
         if settings.kb_enabled:
             # Search = M6 hybrid search; deep search stays as configured above.
             agents.evidence = KbEvidenceRetriever(settings.kb_url, agents.evidence)
+        if settings.analyst_enabled:
+            agents.niche_analyst = AnalystNicheClient(settings.analyst_url)
+        if settings.ideation_enabled:
+            ideation = IdeationClient(settings.ideation_url)
+            agents.ideator = ideation
+            agents.gap_analyst = ideation
+            agents.skeptic = ideation
     orchestrator = Orchestrator(
         agents,
         app.state.session_factory,
