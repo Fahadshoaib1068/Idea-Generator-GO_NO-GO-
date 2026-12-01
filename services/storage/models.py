@@ -8,12 +8,13 @@ JSON columns become JSONB on PostgreSQL.
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import Any
 
 from sqlalchemy import (
     JSON,
     CheckConstraint,
+    Date,
     DateTime,
     Float,
     ForeignKey,
@@ -291,3 +292,145 @@ class Conversation(Base):
 
 
 Index("ix_runs_user_created", Run.user_id, Run.created_at)
+
+
+# =============================================================================
+# Knowledge base (M6, M6i, M7): Guide Section 2, Figure 1, right-hand side.
+# Chunks and embeddings live in the vector store (Chroma); these tables hold
+# the cards, where each card was seen, niches and ingestion runs. Every chunk
+# id in Chroma is ``<card id>#c<n>``, so both stores share the same card ids.
+# =============================================================================
+
+CARD_SOURCES = ("hackernews", "github", "producthunt", "reddit", "yc")
+CARD_STAGES = (
+    "idea",
+    "prototype",
+    "launched",
+    "pre_seed",
+    "seed",
+    "series_a",
+    "series_b_plus",
+    "acquired",
+    "defunct",
+    "unknown",
+)
+INGESTION_STATUSES = ("running", "succeeded", "failed")
+
+
+class CardRecord(Base):
+    """An idea card (schemas.cards.IdeaCard). ``summary`` is the guide's one_liner."""
+
+    __tablename__ = "cards"
+
+    id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    name: Mapped[str] = mapped_column(String(200), nullable=False)
+    summary: Mapped[str] = mapped_column(String(500), nullable=False)
+    problem: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    customer: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    niche_tags: Mapped[list[str]] = mapped_column(JsonType, default=list)
+    stage: Mapped[str] = mapped_column(String(20), nullable=False, default="unknown")
+    funding_usd: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # The platform the card was first seen on; every sighting is in card_sources.
+    source: Mapped[str] = mapped_column(String(20), nullable=False)
+    url: Mapped[str] = mapped_column(String(2000), nullable=False)
+    # Normalised URL and text hash: how re-ingestion finds the same product again.
+    canonical_url: Mapped[str] = mapped_column(String(2000), nullable=False, unique=True)
+    content_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    published_at: Mapped[date | None] = mapped_column(Date, nullable=True)
+    fetched_at: Mapped[date] = mapped_column(Date, nullable=False)
+    text: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    chunk_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, onupdate=utcnow)
+
+    sources: Mapped[list[CardSourceRecord]] = relationship(
+        back_populates="card", cascade="all, delete-orphan"
+    )
+
+    __table_args__ = (
+        CheckConstraint(_in("source", CARD_SOURCES), name="source_values"),
+        CheckConstraint(_in("stage", CARD_STAGES), name="stage_values"),
+        CheckConstraint("funding_usd IS NULL OR funding_usd >= 0", name="funding_non_negative"),
+        CheckConstraint("chunk_count >= 0", name="chunk_count_non_negative"),
+        Index("ix_cards_source_published", "source", "published_at"),
+    )
+
+
+class CardSourceRecord(Base):
+    """One sighting of a card on a platform (the same product can appear on several)."""
+
+    __tablename__ = "card_sources"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    card_id: Mapped[str] = mapped_column(
+        ForeignKey("cards.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    platform: Mapped[str] = mapped_column(String(20), nullable=False)
+    url: Mapped[str] = mapped_column(String(2000), nullable=False)
+    fetched_at: Mapped[date] = mapped_column(Date, nullable=False)
+
+    card: Mapped[CardRecord] = relationship(back_populates="sources")
+
+    __table_args__ = (
+        UniqueConstraint("card_id", "platform", "url", name="uq_card_sources_card_platform_url"),
+        CheckConstraint(_in("platform", CARD_SOURCES), name="platform_values"),
+    )
+
+
+class NicheRecord(Base):
+    """A named niche (filled by M7; cards refer to niches through niche_tags)."""
+
+    __tablename__ = "niches"
+
+    id: Mapped[str] = mapped_column(String(80), primary_key=True)
+    name: Mapped[str] = mapped_column(String(200), nullable=False, unique=True)
+    size: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    trend_slope: Mapped[float | None] = mapped_column(Float, nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, onupdate=utcnow)
+
+    __table_args__ = (CheckConstraint("size >= 0", name="size_non_negative"),)
+
+
+class NicheStatRecord(Base):
+    """Monthly time series per niche (M7)."""
+
+    __tablename__ = "niche_stats"
+
+    niche_id: Mapped[str] = mapped_column(
+        ForeignKey("niches.id", ondelete="CASCADE"), primary_key=True
+    )
+    month: Mapped[str] = mapped_column(String(7), primary_key=True)  # YYYY-MM
+    launches: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    mentions: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+
+    __table_args__ = (
+        CheckConstraint("launches >= 0 AND mentions >= 0", name="counts_non_negative"),
+    )
+
+
+class IngestionRun(Base):
+    """One M6i run over one source: how many cards were added, updated and dropped."""
+
+    __tablename__ = "ingestion_runs"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    run_id: Mapped[str] = mapped_column(String(40), nullable=False, index=True)
+    source: Mapped[str] = mapped_column(String(20), nullable=False)
+    added: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    updated: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    dropped: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    chunks: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    status: Mapped[str] = mapped_column(String(20), nullable=False, default="running")
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    started_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow)
+    finished_at: Mapped[datetime | None] = mapped_column(UTCDateTime(), nullable=True)
+
+    __table_args__ = (
+        UniqueConstraint("run_id", "source", name="uq_ingestion_runs_run_id_source"),
+        CheckConstraint(_in("source", CARD_SOURCES), name="source_values"),
+        CheckConstraint(_in("status", INGESTION_STATUSES), name="status_values"),
+        CheckConstraint(
+            "added >= 0 AND updated >= 0 AND dropped >= 0 AND chunks >= 0",
+            name="counts_non_negative",
+        ),
+    )

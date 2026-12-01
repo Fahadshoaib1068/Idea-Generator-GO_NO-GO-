@@ -27,7 +27,7 @@ async def run_job(
     parser = argparse.ArgumentParser(prog="python -m services.scouts.job")
     parser.add_argument("--query", help="search all sources for this (on-demand style)")
     parser.add_argument("--limit", type=int, default=10, help="items per source (max 50)")
-    parser.add_argument("--sources", help="comma-separated: hackernews,github,reddit")
+    parser.add_argument("--sources", help="comma-separated: hackernews,github,reddit,producthunt")
     args = parser.parse_args(argv)
     settings = settings or ScoutSettings()
     configure_logging(settings.service_name, settings.log_level, settings.log_json)

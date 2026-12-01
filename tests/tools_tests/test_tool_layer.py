@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import logging
 from typing import Any
 
@@ -10,7 +11,7 @@ import pytest
 from fakes import FakeClock, FakeWeb, make_layer, tool_config
 from pydantic import AnyHttpUrl
 
-from schemas.api import FetchRequest
+from schemas.api import FetchMethod, FetchRequest
 from schemas.common import Source
 from services.storage.cache import InMemoryCache
 from services.tools.config import DomainRule
@@ -343,3 +344,71 @@ async def test_reddit_app_token_is_fetched_once_and_used() -> None:
     )
     api_request = next(r for r in web.requests if str(r.url) == REDDIT)
     assert api_request.headers["authorization"] == "Bearer tok123"
+
+
+# --- POST (GraphQL APIs) ------------------------------------------------------------------
+
+PH = "https://api.producthunt.com/v2/api/graphql"
+PH_ENV = {"PRODUCTHUNT_TOKEN": "ph-secret"}
+
+
+def graphql(query: str = "{ posts { edges { node { id } } } }") -> dict[str, Any]:
+    return {"query": query, "variables": {"first": 5}}
+
+
+async def test_post_is_sent_with_json_body_and_token_to_allowed_host() -> None:
+    web = FakeWeb()
+    web.json(PH, {"data": {"posts": {"edges": []}}})
+    layer = make_layer(web, env=PH_ENV)
+    result = await layer.fetch(
+        req(PH, source=Source.PRODUCTHUNT, method=FetchMethod.POST, json_body=graphql())
+    )
+    assert result.ok
+    (sent,) = web.requests
+    assert sent.method == "POST" and sent.headers["authorization"] == "Bearer ph-secret"
+    assert json.loads(sent.content) == graphql()
+
+
+async def test_post_is_refused_for_hosts_without_allow_post() -> None:
+    web = FakeWeb()
+    result = await make_layer(web).fetch(
+        req(ALGOLIA, method=FetchMethod.POST, json_body={"query": "x"})
+    )
+    assert result.blocked_reason.startswith("method_not_allowed")
+    assert web.requests == []
+
+
+def test_json_body_requires_post() -> None:
+    with pytest.raises(ValueError, match="only allowed with method=post"):
+        req(PH, source=Source.PRODUCTHUNT, json_body={"query": "x"})
+
+
+async def test_required_token_missing_blocks_before_any_request() -> None:
+    web = FakeWeb()
+    result = await make_layer(web, env={}).fetch(
+        req(PH, source=Source.PRODUCTHUNT, method=FetchMethod.POST, json_body=graphql())
+    )
+    assert result.blocked_reason.startswith("credentials_not_configured")
+    assert web.requests == []
+
+
+async def test_post_cache_key_includes_the_body() -> None:
+    web = FakeWeb()
+    web.json(PH, {"data": {}})
+    layer = make_layer(web, env=PH_ENV)
+    first = req(PH, source=Source.PRODUCTHUNT, method=FetchMethod.POST, json_body=graphql("{ a }"))
+    other = req(PH, source=Source.PRODUCTHUNT, method=FetchMethod.POST, json_body=graphql("{ b }"))
+    assert not (await layer.fetch(first)).from_cache
+    assert (await layer.fetch(first)).from_cache
+    assert not (await layer.fetch(other)).from_cache, "a different body is a different request"
+    assert web.calls(PH) == 2
+
+
+async def test_redirected_post_is_not_followed() -> None:
+    web = FakeWeb()
+    web.add(PH, page(307, location="https://api.producthunt.com/v2/api/other"))
+    result = await make_layer(web, env=PH_ENV).fetch(
+        req(PH, source=Source.PRODUCTHUNT, method=FetchMethod.POST, json_body=graphql())
+    )
+    assert result.error == "redirect_not_followed_for_post"
+    assert web.calls(PH) == 1

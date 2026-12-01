@@ -39,6 +39,11 @@ def test_health_and_ready(name: str) -> None:
     assert health.json()["status"] == "ok"
     assert health.json()["service"] == name
     ready = client.get("/ready")
+    if name == "kb":
+        # M6 loads its models and stores in its lifespan, which a bare client does not
+        # run: it must report not-ready rather than crash. tests/kb_tests covers ready.
+        assert ready.status_code == 503
+        return
     assert ready.status_code == 200
     assert ready.json()["status"] == "ok"
 

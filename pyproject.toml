@@ -48,3 +48,9 @@ pythonpath = ["."]
 markers = [
     "integration: needs a real PostgreSQL (TEST_POSTGRES_URL) or Redis (TEST_REDIS_URL); skipped otherwise",
 ]
+
+[[tool.mypy.overrides]]
+# Heavy ML packages (requirements-kb.txt) are imported lazily inside M6 and typed
+# as Any there, so the main CI job type-checks without installing them.
+module = ["chromadb", "chromadb.*", "sentence_transformers", "sentence_transformers.*"]
+ignore_missing_imports = true

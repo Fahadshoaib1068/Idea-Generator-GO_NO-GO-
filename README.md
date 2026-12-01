@@ -7,13 +7,14 @@ This is the FAST-NUCES CS4032 Software Construction and Development semester pro
 
 The language model never decides the verdict. Models produce evidence-backed scores, and a deterministic, unit-tested engine (M11) turns them into the verdict.
 
-> **Status (Phase 4):**
+> **Status (Phase 5):**
 >
 > - **Phase 1** set up the foundation: shared contracts, the service kit, the gateway skeleton and CI.
 > - **Phase 2** adds **M2**: PostgreSQL models and Alembic migrations, repositories, registration and login (Argon2id + JWT), the profile, history, run and compare endpoints with per-user isolation, and the Redis verdict and retrieval cache. See **[docs/m2-storage.md](docs/m2-storage.md)**.
 >
 > - **Phase 3** adds **M3, the orchestrator**: Discover and Validate as state machines, with parallel scorers, retries and timeouts, a budget with approval and resume, selective reruns, traces, and SSE live events. The other agents (M6–M12) are **mocks** for now. See **[docs/m3-orchestrator.md](docs/m3-orchestrator.md)**.
 > - **Phase 4** adds **M5, the tool layer** (the only exit to the internet: allow-list, URL and redirect safety, robots.txt, per-domain rate limits, 429 handling, cache, prompt-injection sanitiser) and **M4, the scouts** (Hacker News, GitHub and Reddit official APIs, de-duplicated cards, on-demand and scheduled). See **[docs/m4-m5-scouts-tools.md](docs/m4-m5-scouts-tools.md)**.
+> - **Phase 5** adds **M6, the knowledge base**, and **M6i, ingestion**. Cards go to PostgreSQL and chunk embeddings to ChromaDB under shared card ids. Search is hybrid: vector + BM25, rank fusion, then cross-encoder reranking, with source, date and niche filters. A Redis retrieval cache, freshness and coverage stats, and a CI retrieval quality gate on 26 hand-written queries complete it. **Product Hunt** (official API) joins Hacker News and GitHub as the third live source. See **[docs/m6-knowledge-base.md](docs/m6-knowledge-base.md)**.
 > - **No web UI yet:** `services/ui` is a placeholder. Use the gateway's `/docs` page to try the API.
 >
 > **No infrastructure is started on the development laptop.** The gateway runs with plain Python on a local SQLite file and an in-memory cache. The PostgreSQL and Redis code paths have integration tests and a `docker-compose.yml`, but they **have not yet been run against real PostgreSQL or Redis**.
@@ -47,10 +48,10 @@ The decision records are in [docs/decisions/](docs/decisions/).
 ## Repository structure
 
 ```
-README.md  pyproject.toml  requirements.txt  requirements-dev.txt  .env.example  Jenkinsfile
+README.md  pyproject.toml  requirements.txt  requirements-dev.txt  requirements-kb.txt  .env.example  Jenkinsfile
 alembic.ini          migrations config (URL comes from DATABASE_URL)
 docker-compose.yml   PostgreSQL + Redis for integration tests (not run on the dev laptop)
-docs/                architecture.md, api-contracts.md, m2-storage.md, m3-orchestrator.md, m4-m5-scouts-tools.md, decisions/, ai-usage-log.md, contribution-table.md
+docs/                architecture.md, api-contracts.md, m2-storage.md, m3-orchestrator.md, m4-m5-scouts-tools.md, m6-knowledge-base.md, decisions/, ai-usage-log.md, contribution-table.md
 schemas/             shared Pydantic contracts: profile, cards, scoring, verdict, trace, api
 services/
   common/            service kit: settings, JSON logging, error format, /health /ready /metrics, app factory
@@ -58,18 +59,19 @@ services/
   storage/           M2: SQLAlchemy models, Alembic migrations, repositories, Redis cache
   orchestrator/      M3: agent interfaces, mocks, state machines, runtime, Discover/Validate workflows
   tools/             M5: allow-list policy, fetcher, robots, rate limits, sanitiser, POST /fetch
-  scouts/            M4: source connectors, runner, de-duplicating store, job (CronJob), POST /scout
+  scouts/            M4: source connectors, runner, de-duplicating store, job (CronJob), collect, POST /scout
+  kb/                M6/M6i: chunking, embeddings, Chroma store, BM25, rerank, hybrid retriever, ingestion, POST /search
   ui/                M1 web UI (later phase)
   orchestrator/ scouts/ tools/ kb/ analyst/ ideation/ validators/ scorer/ verdict/ critic/ agentops/
                      M3–M13: one service each (health-only in Phase 1, README lists its must-haves)
-jobs/                ingestion/ (M6i), finetune/ (M10t), evaluation/ (M13)
+jobs/                ingestion/ (M6i: collection query list), finetune/ (M10t), evaluation/ (M13)
 rubrics/             versioned rubric files, one per dimension
 config/              verdict.yaml: weights, thresholds, gates (becomes a ConfigMap)
-eval/                retrieval/, verdict/ (labelled set), datasets/
-tests/               contracts/ (schemas), service_tests/ (gateway API, auth, runs, health), storage_tests/ (M2), orchestrator_tests/ (M3), tools_tests/ (M5), scouts_tests/ (M4)
+eval/                retrieval/ (snapshot, 26 queries, baseline, CI gate), verdict/ (labelled set), datasets/
+tests/               contracts/ (schemas), service_tests/ (gateway API, auth, runs, health), storage_tests/ (M2), orchestrator_tests/ (M3), tools_tests/ (M5), scouts_tests/ (M4), kb_tests/ (M6/M6i)
 scripts/             create-test-db.sql (Compose init)
 k8s/                 manifests (platform phase)
-.github/workflows/   ci.yml (CI: lint, types, tests)
+.github/workflows/   ci.yml (CI: lint, types, tests; retrieval quality gate)
 ```
 
 ## Prerequisites
@@ -128,6 +130,7 @@ ruff check .
 ruff format --check .
 mypy
 pytest                     # integration tests are skipped without real services
+pytest eval/retrieval -q   # retrieval gate (needs requirements-kb.txt: models on CPU)
 ```
 
 What runs where:
@@ -158,7 +161,10 @@ All settings come from environment variables. Kubernetes will supply the same na
 | `TOOL_LAYER_CONFIG` | path of the M5 allow-list config (default `config/tool-layer.json`) |
 | `SCOUT_TOOLS_MODE`, `TOOLS_URL` | `inprocess` (laptop) or `http` (calls M5 at `TOOLS_URL`, as in Kubernetes) |
 | `SCOUT_SNAPSHOT_PATH`, `SCOUT_TIMEOUT_SECONDS`, `SCOUT_MAX_ATTEMPTS` | scout card snapshot (`data/snapshots/cards.jsonl`), per-source timeout and attempts |
-| `GITHUB_TOKEN`, `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET` | source API credentials, read **only** by M5 (Secrets in Kubernetes) |
+| `GITHUB_TOKEN`, `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`, `PRODUCTHUNT_TOKEN` | source API credentials, read **only** by M5 (Secrets in Kubernetes) |
+| `KB_ENABLED`, `KB_URL` | `true` = Validate evidence search goes to M6. Default `false` (mock) |
+| `VECTOR_STORE`, `CHROMA_HOST`, `CHROMA_PORT`, `CHROMA_PATH` | Chroma server (Kubernetes) or on-disk Chroma (laptop, CI) |
+| `KB_EMBEDDER`, `KB_EMBEDDING_MODEL`, `KB_RERANKER`, `KB_RERANK_MODEL`, `KB_CANDIDATES`, `KB_RERANK_TOP` | M6 models and search sizes |
 
 With `ENVIRONMENT=production`, the gateway refuses to start unless PostgreSQL, Redis and `JWT_SECRET` are set and `DB_AUTO_CREATE=false`.
 

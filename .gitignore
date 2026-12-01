@@ -39,6 +39,10 @@ models/
 *.sqlite3
 data/raw/
 data/snapshots/
+data/chroma/
+# Course handouts stay local (not ours to republish in a public repo)
+docs/Project.pdf
+docs/Project_Guide.pdf
 
 # Editors and OS
 .vscode/

@@ -9,6 +9,7 @@ Sources (Guide Section 5: official APIs first):
   the official HN Firebase API (Show HN stories) for scheduled collection.
 - ``GitHubConnector``: official GitHub REST API repository search.
 - ``RedditConnector``: official Reddit Data API (application-only OAuth via M5).
+- ``ProductHuntConnector``: official Product Hunt API v2 (GraphQL; developer token in M5).
 """
 
 from __future__ import annotations
@@ -22,7 +23,7 @@ from urllib.parse import quote_plus
 
 from pydantic import AnyHttpUrl, ValidationError
 
-from schemas.api import FetchRequest
+from schemas.api import FetchMethod, FetchRequest
 from schemas.cards import EvidenceItem, IdeaCard, Stage
 from schemas.common import Source
 from services.tools.client import ToolClient
@@ -130,8 +131,15 @@ class _Connector:
         self._tools = tools
         self._now = now
 
-    async def _json(self, url: str) -> Any:
-        response = await self._tools.fetch(FetchRequest(url=AnyHttpUrl(url), source=self.source))
+    async def _json(self, url: str, body: dict[str, Any] | None = None) -> Any:
+        request = (
+            FetchRequest(url=AnyHttpUrl(url), source=self.source)
+            if body is None
+            else FetchRequest(
+                url=AnyHttpUrl(url), source=self.source, method=FetchMethod.POST, json_body=body
+            )
+        )
+        response = await self._tools.fetch(request)
         if response.blocked_reason:
             raise SourceUnavailableError(f"{self.name}: {response.blocked_reason}")
         if response.error:
@@ -308,5 +316,77 @@ class RedditConnector(_Connector):
         return self._cards(data, limit)
 
 
+class ProductHuntConnector(_Connector):
+    """Launched products. Needs PRODUCTHUNT_TOKEN (a developer token) in M5.
+
+    The public API has no full-text search, so ``search`` maps the query to a
+    Product Hunt topic slug ("note taking" -> "note-taking"); an unknown topic
+    simply returns no posts.
+    """
+
+    name = "producthunt"
+    source = Source.PRODUCTHUNT
+    API = "https://api.producthunt.com/v2/api/graphql"
+    QUERY = (
+        "query Posts($first: Int!, $order: PostsOrder, $topic: String) {"
+        " posts(first: $first, order: $order, topic: $topic) {"
+        " edges { node { id name tagline description url createdAt votesCount"
+        " topics(first: 5) { edges { node { slug } } } } } } }"
+    )
+
+    def _cards(self, data: Any, limit: int) -> list[IdeaCard]:
+        if not isinstance(data, dict):
+            return []
+        if data.get("errors") and not data.get("data"):
+            raise SourceUnavailableError(f"{self.name}: API returned errors")
+        posts = (data.get("data") or {}).get("posts") or {}
+        cards = []
+        for edge in posts.get("edges", []) if isinstance(posts, dict) else []:
+            node = edge.get("node", {}) if isinstance(edge, dict) else {}
+            name = str(node.get("name") or "")
+            tagline = str(node.get("tagline") or "")
+            description = str(node.get("description") or "")
+            topics = [
+                str(t.get("node", {}).get("slug", ""))
+                for t in (node.get("topics") or {}).get("edges", [])
+                if isinstance(t, dict)
+            ]
+            card = make_card(
+                source=self.source,
+                native_id=str(node.get("id", "")),
+                name=name,
+                summary=tagline or name,
+                # The API appends tracking parameters naming our app: keep the clean URL.
+                url=str(node.get("url") or "").split("?", 1)[0],
+                text=f"{name}\n{tagline}\n{description}\nvotes: {node.get('votesCount', 0)}",
+                published=_ts(node.get("createdAt")),
+                stage=Stage.LAUNCHED,
+                niche_tags=[t for t in topics if t][:10],
+                now=self._now,
+            )
+            if card:
+                cards.append(card)
+        return cards[:limit]
+
+    async def _posts(self, limit: int, order: str, topic: str | None) -> list[IdeaCard]:
+        variables: dict[str, Any] = {"first": min(limit, 50), "order": order}
+        if topic:
+            variables["topic"] = topic
+        data = await self._json(self.API, {"query": self.QUERY, "variables": variables})
+        return self._cards(data, limit)
+
+    async def search(self, query: str, limit: int) -> list[IdeaCard]:
+        topic = re.sub(r"[^a-z0-9]+", "-", query.lower()).strip("-")
+        return await self._posts(limit, "VOTES", topic) if topic else []
+
+    async def latest(self, limit: int) -> list[IdeaCard]:
+        return await self._posts(limit, "NEWEST", None)
+
+
 def default_connectors(tools: ToolClient) -> list[SourceConnector]:
-    return [HackerNewsConnector(tools), GitHubConnector(tools), RedditConnector(tools)]
+    return [
+        HackerNewsConnector(tools),
+        GitHubConnector(tools),
+        RedditConnector(tools),
+        ProductHuntConnector(tools),
+    ]

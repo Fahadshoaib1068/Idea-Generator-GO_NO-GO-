@@ -1,11 +1,14 @@
-"""Recorded-style API payloads for the three sources (shapes follow each official
+"""Recorded-style API payloads for the four sources (shapes follow each official
 API's documented response). Served by the fake internet; nothing here is live data."""
 
 from __future__ import annotations
 
+import json
+import re
 from typing import Any
 from urllib.parse import quote_plus
 
+import httpx
 from fakes import FakeWeb
 
 HN_SEARCH = "https://hn.algolia.com/api/v1/search?query=flashcards+exams&tags=story&hitsPerPage=5"
@@ -17,6 +20,8 @@ REDDIT_TOKEN = "https://www.reddit.com/api/v1/access_token"
 REDDIT_SEARCH = (
     "https://oauth.reddit.com/search?q=flashcards+exams&type=link&sort=relevance&limit=5"
 )
+
+PH_API = "https://api.producthunt.com/v2/api/graphql"
 
 HN_HITS: dict[str, Any] = {
     "hits": [
@@ -73,6 +78,47 @@ REDDIT_POSTS: dict[str, Any] = {
     }
 }
 
+PH_POSTS: dict[str, Any] = {
+    "data": {
+        "posts": {
+            "edges": [
+                {
+                    "node": {
+                        "id": "512345",
+                        "name": "FlashGenie",
+                        "tagline": "AI flashcards from your lecture slides",
+                        "description": "Upload slides, get spaced-repetition decks.",
+                        "url": "https://www.producthunt.com/posts/flashgenie?utm_source=Application%3A+x",
+                        "createdAt": "2026-09-15T08:00:00Z",
+                        "votesCount": 230,
+                        "topics": {
+                            "edges": [
+                                {"node": {"slug": "education"}},
+                                {"node": {"slug": "productivity"}},
+                            ]
+                        },
+                    }
+                },
+                {"node": {"id": "512346", "name": "", "tagline": "", "url": ""}},  # unusable
+            ]
+        }
+    }
+}
+
+
+def producthunt_handler(topic: str = "flashcards-exams") -> Any:
+    """Answers the GraphQL POST: posts for the expected topic (or the newest feed)."""
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        if request.method != "POST" or not request.headers.get("authorization"):
+            return httpx.Response(401, json={"errors": [{"message": "unauthorised"}]})
+        variables = json.loads(request.content)["variables"]
+        wanted = variables.get("topic") in (topic, None)
+        payload = PH_POSTS if wanted else {"data": {"posts": {"edges": []}}}
+        return httpx.Response(200, json=payload)
+
+    return handle
+
 
 def full_web(reddit: bool = True, query: str = "flashcards exams") -> FakeWeb:
     q = quote_plus(query)
@@ -82,6 +128,7 @@ def full_web(reddit: bool = True, query: str = "flashcards exams") -> FakeWeb:
     if reddit:
         web.json(REDDIT_TOKEN, {"access_token": "t", "expires_in": 3600})
         web.json(REDDIT_SEARCH.replace("flashcards+exams", q), REDDIT_POSTS)
+    web.add(PH_API, producthunt_handler(re.sub(r"[^a-z0-9]+", "-", query.lower()).strip("-")))
     web.json(HN_SHOW, [41000010, 41000011])
     web.json(
         "https://hacker-news.firebaseio.com/v0/item/41000010.json",

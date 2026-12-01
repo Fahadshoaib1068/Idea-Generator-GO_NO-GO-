@@ -43,6 +43,10 @@ class GatewaySettings(ServiceSettings):
     # Phase 4: real on-demand scouting (M4 via M5) as the Validate deep search.
     # Off by default so local runs and tests never touch the internet.
     scouts_enabled: bool = False
+    # Phase 5: Validate evidence search through the M6 knowledge base at KB_URL.
+    # Off by default so tests and laptop runs keep the mock search.
+    kb_enabled: bool = False
+    kb_url: str = "http://kb:8000"
 
     # --- Auth ------------------------------------------------------------------
     jwt_secret: SecretStr | None = None
