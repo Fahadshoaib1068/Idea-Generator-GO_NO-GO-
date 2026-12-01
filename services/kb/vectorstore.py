@@ -80,6 +80,8 @@ class VectorStore(Protocol):
 
     def all_records(self) -> list[ChunkRecord]: ...
 
+    def embeddings(self, chunk_ids: list[str]) -> dict[str, list[float]]: ...
+
     def count(self) -> int: ...
 
     def ping(self) -> bool: ...
@@ -122,6 +124,9 @@ class InMemoryVectorStore:
 
     def all_records(self) -> list[ChunkRecord]:
         return [record for record, _ in self._records.values()]
+
+    def embeddings(self, chunk_ids: list[str]) -> dict[str, list[float]]:
+        return {cid: self._records[cid][1] for cid in chunk_ids if cid in self._records}
 
     def count(self) -> int:
         return len(self._records)
@@ -195,6 +200,14 @@ class ChromaVectorStore:
             ):
                 records.append(ChunkRecord.from_metadata(chunk_id, text or "", dict(meta)))
         return records
+
+    def embeddings(self, chunk_ids: list[str]) -> dict[str, list[float]]:
+        found: dict[str, list[float]] = {}
+        for start in range(0, len(chunk_ids), 500):
+            batch = self._collection.get(ids=chunk_ids[start : start + 500], include=["embeddings"])
+            for cid, vector in zip(batch["ids"], batch["embeddings"], strict=True):
+                found[cid] = [float(v) for v in vector]
+        return found
 
     def count(self) -> int:
         return int(self._collection.count())

@@ -16,3 +16,6 @@ redis==8.2.0
 # Auth: Argon2id password hashing, signed JWT access tokens.
 argon2-cffi==25.1.0
 pyjwt==2.15.1
+
+# M7 niche analysis: clustering and time series.
+numpy==2.5.5

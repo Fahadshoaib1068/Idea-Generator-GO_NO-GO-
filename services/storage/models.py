@@ -340,6 +340,10 @@ class CardRecord(Base):
     fetched_at: Mapped[date] = mapped_column(Date, nullable=False)
     text: Mapped[str] = mapped_column(Text, nullable=False, default="")
     chunk_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    # The niche M7 assigned the card to (Guide Figure 1: "cards link to niches").
+    niche_id: Mapped[str | None] = mapped_column(
+        ForeignKey("niches.id", ondelete="SET NULL"), nullable=True, index=True
+    )
     created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, onupdate=utcnow)
 
@@ -377,8 +381,11 @@ class CardSourceRecord(Base):
     )
 
 
+NICHE_TRENDS = ("rising", "flat", "saturated")
+
+
 class NicheRecord(Base):
-    """A named niche (filled by M7; cards refer to niches through niche_tags)."""
+    """A named niche (M7): a cluster of cards, its trend and its keywords."""
 
     __tablename__ = "niches"
 
@@ -386,9 +393,16 @@ class NicheRecord(Base):
     name: Mapped[str] = mapped_column(String(200), nullable=False, unique=True)
     size: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     trend_slope: Mapped[float | None] = mapped_column(Float, nullable=True)
+    trend: Mapped[str] = mapped_column(String(20), nullable=False, default="flat")
+    keywords: Mapped[list[str]] = mapped_column(JsonType, default=list)
+    products: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    analysis_run: Mapped[str] = mapped_column(String(40), nullable=False, default="")
     updated_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, onupdate=utcnow)
 
-    __table_args__ = (CheckConstraint("size >= 0", name="size_non_negative"),)
+    __table_args__ = (
+        CheckConstraint("size >= 0 AND products >= 0", name="size_non_negative"),
+        CheckConstraint(_in("trend", NICHE_TRENDS), name="trend_values"),
+    )
 
 
 class NicheStatRecord(Base):
@@ -434,3 +448,24 @@ class IngestionRun(Base):
             name="counts_non_negative",
         ),
     )
+
+
+class GapRecord(Base):
+    """A gap (M7 -> M8, M9): recurring demand in a niche with few products serving it."""
+
+    __tablename__ = "gaps"
+
+    id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    niche_id: Mapped[str] = mapped_column(
+        ForeignKey("niches.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    title: Mapped[str] = mapped_column(String(300), nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    # Evidence ids (card_x#cN) of the complaints and requests behind the gap.
+    evidence_ids: Mapped[list[str]] = mapped_column(JsonType, default=list)
+    demand: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    supply: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    score: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow)
+
+    __table_args__ = (CheckConstraint("demand >= 0 AND supply >= 0", name="counts_non_negative"),)
