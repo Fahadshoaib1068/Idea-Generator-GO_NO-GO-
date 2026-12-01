@@ -69,3 +69,24 @@ def user_prompt(
 
 def assistant_answer(score: ModelScore) -> str:
     return score.model_dump_json()
+
+
+def resolve_ids(cited: list[str], shown: list[str]) -> list[str]:
+    """Map the model's citations onto shown evidence ids.
+
+    Models often drop the chunk suffix (``card_x`` for ``card_x#c0``); such an id
+    maps to the first shown chunk of that card. Anything else not shown is
+    dropped, so a citation can never point outside the evidence.
+    """
+    allowed = set(shown)
+    first_chunk: dict[str, str] = {}
+    for evidence_id in shown:
+        first_chunk.setdefault(evidence_id.split("#", 1)[0], evidence_id)
+    resolved: list[str] = []
+    for raw in cited:
+        value = raw.strip().strip("[]")
+        if value not in allowed:
+            value = first_chunk.get(value.split("#", 1)[0], "")
+        if value and value not in resolved:
+            resolved.append(value)
+    return resolved

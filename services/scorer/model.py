@@ -24,7 +24,7 @@ from pydantic import BaseModel, ValidationError
 from schemas.api import ScoreRequest
 from schemas.scoring import DimensionScore
 from services.llm.client import LLMClient, LLMError
-from services.scorer.prompting import ModelScore, system_prompt, user_prompt
+from services.scorer.prompting import ModelScore, resolve_ids, system_prompt, user_prompt
 from services.validators.rubrics import Rubric
 
 logger = logging.getLogger(__name__)
@@ -110,7 +110,7 @@ def _check(text: str, allowed: set[str]) -> tuple[ModelScore | None, str]:
         parsed = ModelScore.model_validate_json(text)
     except ValidationError:
         return None, "not valid JSON for the schema"
-    cited = [e for e in dict.fromkeys(parsed.evidence_ids) if e in allowed]
+    cited = resolve_ids(parsed.evidence_ids, sorted(allowed))
     if not cited:
         return None, "no valid evidence id cited"
     return parsed.model_copy(update={"evidence_ids": cited}), ""
