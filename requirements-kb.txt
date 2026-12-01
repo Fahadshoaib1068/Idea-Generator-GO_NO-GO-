@@ -1,0 +1,14 @@
+# M6 knowledge base / M6i ingestion: embeddings, reranking, vector store (pinned).
+# Kept apart from requirements.txt so the other services' images stay small.
+# CPU-only PyTorch wheels (no CUDA download):
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+sentence-transformers==6.3.0
+transformers==5.25.0
+tokenizers==0.23.3
+huggingface-hub==2.5.0
+safetensors==0.8.0
+numpy==2.5.5
+chromadb==1.5.9
+# chromadb pulls the Kubernetes client; 37.x needs pydantic>=2.14, we pin 2.11.4.
+kubernetes==36.0.3
