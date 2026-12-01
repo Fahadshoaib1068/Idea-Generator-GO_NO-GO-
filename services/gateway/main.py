@@ -20,6 +20,7 @@ from services.common.health import HealthService
 from services.gateway.config import GatewaySettings
 from services.gateway.routes import auth, ideas, profile, runs
 from services.gateway.security import PasswordHasher, TokenService
+from services.kb.client import KbEvidenceRetriever
 from services.orchestrator.agents import AgentSet
 from services.orchestrator.mocks import mock_agent_set
 from services.orchestrator.service import Orchestrator, OrchestratorSettings
@@ -92,6 +93,9 @@ def create_gateway_app(
         if settings.scouts_enabled:
             # Deep search = real M4 scouts through M5; plain search stays the M6 mock.
             agents.evidence = ScoutEvidenceRetriever(agents.evidence, build_runner(ScoutSettings()))
+        if settings.kb_enabled:
+            # Search = M6 hybrid search; deep search stays as configured above.
+            agents.evidence = KbEvidenceRetriever(settings.kb_url, agents.evidence)
     orchestrator = Orchestrator(
         agents,
         app.state.session_factory,

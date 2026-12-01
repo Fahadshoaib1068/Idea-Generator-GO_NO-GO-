@@ -118,6 +118,7 @@ async def test_producthunt_search_posts_graphql_through_m5() -> None:
     assert card.name == "FlashGenie" and card.source is Source.PRODUCTHUNT
     assert card.stage is Stage.LAUNCHED and card.niche_tags == ["education", "productivity"]
     assert card.id == card_id(Source.PRODUCTHUNT, "512345")
+    assert str(card.url) == "https://www.producthunt.com/posts/flashgenie", "tracking stripped"
     (request,) = [r for r in web.requests if str(r.url) == PH_API]
     assert request.method == "POST"
     assert request.headers["authorization"] == "Bearer ph-test-token"
@@ -311,3 +312,23 @@ async def test_deep_search_with_every_source_down_returns_no_evidence() -> None:
     retriever = ScoutEvidenceRetriever(MockEvidenceRetriever(), runner(FakeWeb(), env={}))
     reply = await retriever.deep_search(SearchRequest(query="flashcards for exams"))
     assert reply.value.hits == []
+
+
+# --- bulk collection --------------------------------------------------------------------------
+
+
+async def test_collect_runs_every_query_and_totals_by_source(tmp_path: Path) -> None:
+    from services.scouts.collect import collect, read_queries
+
+    queries_file = tmp_path / "queries.txt"
+    queries_file.write_text("# comment\nflashcards exams\n\nflashcards exams\n", encoding="utf-8")
+    queries = read_queries(queries_file)
+    assert queries == ["flashcards exams", "flashcards exams"]
+    result = await collect(runner(full_web()), queries, 5)
+    assert result["added_by_source"] == {
+        "github": 1,
+        "hackernews": 2,
+        "producthunt": 1,
+        "reddit": 1,
+    }, "the second, identical query adds nothing new"
+    assert result["failures"] == {}

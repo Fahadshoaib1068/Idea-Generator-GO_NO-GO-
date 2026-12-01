@@ -356,7 +356,8 @@ class ProductHuntConnector(_Connector):
                 native_id=str(node.get("id", "")),
                 name=name,
                 summary=tagline or name,
-                url=str(node.get("url") or ""),
+                # The API appends tracking parameters naming our app: keep the clean URL.
+                url=str(node.get("url") or "").split("?", 1)[0],
                 text=f"{name}\n{tagline}\n{description}\nvotes: {node.get('votesCount', 0)}",
                 published=_ts(node.get("createdAt")),
                 stage=Stage.LAUNCHED,

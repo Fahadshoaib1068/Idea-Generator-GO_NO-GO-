@@ -88,7 +88,7 @@ PH_POSTS: dict[str, Any] = {
                         "name": "FlashGenie",
                         "tagline": "AI flashcards from your lecture slides",
                         "description": "Upload slides, get spaced-repetition decks.",
-                        "url": "https://www.producthunt.com/posts/flashgenie",
+                        "url": "https://www.producthunt.com/posts/flashgenie?utm_source=Application%3A+x",
                         "createdAt": "2026-09-15T08:00:00Z",
                         "votesCount": 230,
                         "topics": {
