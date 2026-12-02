@@ -95,7 +95,7 @@ class IdeationClient:
         self,
         base_url: str,
         *,
-        timeout: float = 90.0,
+        timeout: float = 240.0,
         transport: httpx.AsyncBaseTransport | None = None,
     ) -> None:
         self._client = httpx.AsyncClient(
