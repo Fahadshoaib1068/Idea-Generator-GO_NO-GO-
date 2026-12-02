@@ -2,9 +2,12 @@
 #   docker build -f services/kb/Dockerfile -t kb:<commit-sha> .
 FROM python:3.12.8-slim-bookworm AS build
 WORKDIR /app
-COPY requirements.txt requirements-kb.txt ./
-RUN pip install --no-cache-dir --prefix=/install -r requirements.txt \
-    && pip install --no-cache-dir --prefix=/install -r requirements-kb.txt
+# The large ML wheels first, in their own layer, so a change to requirements.txt does
+# not download PyTorch again.
+COPY requirements-kb.txt ./
+RUN pip install --no-cache-dir --prefix=/install -r requirements-kb.txt
+COPY requirements.txt ./
+RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 
 FROM python:3.12.8-slim-bookworm
 # Patch OS packages: the pinned base image lags behind Debian security fixes (Trivy gate).
