@@ -1,6 +1,6 @@
 # 0011: Web UI stack, local run and delivery pipeline
 
-- **Status:** Proposed (needs approval from both members)
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Builds on:** ADR 0001 (service architecture and technology) and ADR 0002 (contracts).
 
@@ -58,5 +58,5 @@ Groq's free tier often answers 429. Agents must not block a run while they wait 
 
 Change the status to **Accepted** once both members have read this record and agree with it.
 
-- [ ] Fahad (`Fahadshoaib1068`), date: ________
-- [ ] Jahanzaib (`jahanzeb-niazi`), date: ________
+- [X] Fahad (`Fahadshoaib1068`), date: 2026-12-02
+- [X] Jahanzaib (`jahanzeb-niazi`), date: 2026-12-02

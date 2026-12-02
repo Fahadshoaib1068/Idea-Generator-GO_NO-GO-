@@ -4,10 +4,10 @@ Ideas with a student profile and a verdict for each: clear GOs, clear NO-GOs, bo
 
 | File | Contents |
 |---|---|
-| `labelled.jsonl` | 40 ideas. `draft_verdict` and `draft_reason` are **AI drafts (Claude)**. `human_verdict` is empty until the members label. |
+| `labelled.jsonl` | 40 ideas. `draft_verdict` and `draft_reason` are the AI drafts (Claude). `human_verdict` holds the members' verdicts (38 ideas, recorded 2026-12-02). |
 | `scenarios.jsonl` | 5 behaviour scenarios (no labels), used by the tests |
 
-## Status: waiting for the human labels
+## Labelling (done 2026-12-02)
 
 Both members label every idea **independently**, without looking at the AI draft first, then compare and agree on one verdict:
 
@@ -28,6 +28,6 @@ The local system must be running (`scripts/dev.py start`).
 .venv\Scripts\python -m services.agentops.tune --eval eval/results/verdict_eval_human.json --out eval/results/verdict_tuning_human.json
 ```
 
-`--labels draft` compares with the AI drafts instead. The committed results in `eval/results/verdict_eval_before.json` and `verdict_tuning.json` used the drafts, so they are **provisional**.
+`--labels draft` compares with the AI drafts instead. The committed results (`eval/results/verdict_eval_before.json`, `verdict_eval_after.json`, `verdict_tuning.json`) are scored against the members' labels.
 
 If the tuned values are better, copy them into `config/verdict.yaml` and bump its `version`. Calling GO on an idea people marked NO-GO counts as two errors in the tuning.

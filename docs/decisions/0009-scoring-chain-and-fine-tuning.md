@@ -1,6 +1,6 @@
 # 0009: Scoring chain (features → model → rules) and the fine-tuned scorer
 
-- **Status:** Proposed (needs approval from both members)
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Builds on:** ADR 0003 (deterministic verdict engine), ADR 0005 (orchestrator, parallel scorers) and ADR 0008 (model calls through M5).
 
@@ -66,5 +66,5 @@ Drafted by AI (Claude Code). The draft labels are AI-generated. The hand checks 
 
 Change the status to **Accepted** once both members have read this record and agree with it.
 
-- [ ] Fahad (`Fahadshoaib1068`), date: ________
-- [ ] Jahanzaib (`jahanzeb-niazi`), date: ________
+- [X] Fahad (`Fahadshoaib1068`), date: 2026-12-02
+- [X] Jahanzaib (`jahanzeb-niazi`), date: 2026-12-02

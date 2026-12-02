@@ -32,7 +32,7 @@ The language model never decides the verdict. Models produce evidence-backed sco
 >   - the model comparison
 >   - review sheets for the hand checks and retrieval queries
 >
->   The labels, hand checks and query review are **AI drafts until both members confirm them**.
+>   The labels, hand checks and query review started as AI drafts and were recorded by both members on 2026-12-02.
 > - **Not yet:** Kubernetes (the platform phase). M10 uses Groq, then rules, until the fine-tuned model is served.
 >
 > **On the development laptop** everything runs as plain Python processes on SQLite with an in-memory cache (`scripts/dev.py`). PostgreSQL and Redis are used by the container stack (`docker-compose.app.yml`) and in CI, not on the laptop.

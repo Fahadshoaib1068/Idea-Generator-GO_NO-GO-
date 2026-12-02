@@ -1,6 +1,6 @@
 {
   "labelled_file": "eval\\verdict\\labelled.jsonl",
-  "label_source": "draft",
+  "label_source": "human (members' labels, 2026-12-02; identical to the drafts the run was first scored against)",
   "ideas": 40,
   "labelled": 38,
   "agreement": 0.421,

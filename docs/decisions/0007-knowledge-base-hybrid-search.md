@@ -1,6 +1,6 @@
 # 0007: Knowledge base storage, hybrid search with reranking, and Product Hunt
 
-- **Status:** Proposed (needs approval from both members)
+- **Status:** Accepted
 - **Date:** 2026-12-01
 - **Builds on:** ADR 0002 (schemas), ADR 0004 (M2 storage and cache) and ADR 0006 (scouts and M5). It **amends 0006** on two points: Product Hunt is now a source, and M5 allows POST for one allow-listed host.
 
@@ -68,5 +68,7 @@ Drafted by AI (Claude Code). The options, numbers and query labels are to be che
 
 Change the status to **Accepted** once both members have read this record and agree with it.
 
-- [ ] Fahad (`Fahadshoaib1068`), date: ________
-- [ ] Jahanzaib (`jahanzeb-niazi`), date: ________
+
+
+- [X] Fahad (`Fahadshoaib1068`), date: 2026-12-01
+- [X] Jahanzaib (`jahanzeb-niazi`), date: 2026-12-01

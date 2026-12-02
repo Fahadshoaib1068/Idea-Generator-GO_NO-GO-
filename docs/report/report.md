@@ -5,7 +5,7 @@ Repository: https://github.com/Fahadshoaib1068/Idea-Generator-GO_NO-GO-
 
 > **Draft (2026-12-02).**
 > - Section 7 (platform) is completed in the Kubernetes phase.
-> - Numbers marked *provisional* use AI-drafted labels and must be re-run after both members label (Section 3.5).
+> - The verdict labels, hand checks and retrieval review were recorded by both members on 2026-12-02, starting from AI drafts (Sections 3.5, 4 and 5).
 > - Screenshots are in `docs/report/screenshots/`, with captions in Appendix A.
 
 ## 1. Summary and changes from the given architecture
@@ -72,11 +72,11 @@ There is one versioned file per dimension (`rubrics/<dimension>@v1.yaml`). Each 
 
 **In the live UI,** "Invoice chaser for freelancers" (portfolio, 2 people × 10 h × 12 weeks) got **GO 80.5, confidence 0.89, STABLE**. Applying a what-if made version 2, **GO 86.5**.
 
-### 3.5 Tuning (Guide Section 10), *provisional*
+### 3.5 Tuning (Guide Section 10)
 
 **Set.** 40 ideas: clear GO, clear NO-GO, borderline, thin evidence, one idea for two profiles, and two poisoned inputs.
 
-> **The labels are AI drafts.** Both members will label independently and re-run. The commands are in `eval/verdict/README.md`.
+> **Labels.** The ideas were first labelled with AI drafts. Both members then recorded their own verdicts for all 38 non-poisoned ideas, and these matched the drafts on every idea.
 
 All 38 labelled runs finished within budget and cited evidence. Both injections were resisted.
 
@@ -109,7 +109,7 @@ All 38 labelled runs finished within budget and cited evidence. Both injections 
 - A self-driving car was estimated at 60 hours.
 - Scraping private profiles passed the risk gate.
 
-The tuned floor of 2.5 is **not** in the ConfigMap yet: it would also turn the description's worked example into PIVOT, and it rests on draft labels. Details: `docs/verdict-tuning.md`.
+**We kept floor 1.5.** The tuned floor of 2.5 gains only 2 of 38 ideas with the same zero false GOs, and it would turn the description's worked example into PIVOT; the Guide warns against fitting the values tightly to a small labelled set. Details: `docs/verdict-tuning.md`.
 
 ## 4. Knowledge base
 
@@ -160,7 +160,7 @@ Rows 1–3 are scored against the draft labels. Against the members' hand checks
 
 **Reading.**
 - Fine-tuning made a small model follow the exact output format and the evidence rule every time. That was the Guide's goal: cheaper and more consistent, not smarter.
-- Its scores agree only moderately with the draft labels, and it inherits their skew towards 5.
+- Its scores agree only moderately with the labels, and it inherits the draft labels' skew towards 5 (Section 5).
 
 ## 6. AgenticOps results
 
@@ -187,7 +187,7 @@ Rows 1–3 are scored against the draft labels. Against the members' hand checks
 
 ## 8. Known limits and next steps
 
-- **Labels:** the verdict labels, the 60 hand checks and the query review are AI drafts until both members confirm them; re-run the tuning then.
+- **Labels:** the labelled verdict set is small (38 ideas) and started from AI drafts; a larger set labelled independently by each member would make tuning more reliable.
 - **Rate limits:** Groq's free tier rate-limits heavily, so most live scores came from rubric rules. Serving `scorer-lora@v1` in M10 removes that dependency.
 - **Knowledge-base gaps:** coverage is thin for some everyday ideas (study rooms, recipe planners), which become INSUFFICIENT EVIDENCE unless the user approves a deep search.
 - **Competition score:** on crowded markets the rule score is too generous; the model judges it better.
