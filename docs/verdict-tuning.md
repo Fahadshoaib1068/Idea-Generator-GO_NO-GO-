@@ -1,6 +1,6 @@
 # Verdict tuning (Guide Section 10)
 
-> **Provisional.** The 40 labels in `eval/verdict/labelled.jsonl` are **AI drafts** (Claude). The Guide asks both members to label each idea themselves, so every number below must be re-run with the human labels before it goes in the report as final. See `eval/verdict/README.md`.
+> **Labels.** The 40 ideas were first labelled with AI drafts (Claude). On 2026-12-02 Fahad and Jahanzaib recorded their own verdicts in `human_verdict` for the 38 non-poisoned ideas, and they matched the drafts on all 38. The stored runs were therefore re-scored against the members' labels with the same numbers (`label_source` in the result files).
 
 ## Method
 
@@ -59,11 +59,10 @@ Best: **floor 2.5** (T_go 70 and T_no 50 unchanged). **Agreement 0.55 (21/38), 0
 | NO-GO | 0 | 0 | 8 | 2 |
 | INSUFFICIENT_EVIDENCE | 1 | 1 | 0 | 3 |
 
-**`config/verdict.yaml` is not changed yet.**
-- The gain comes from AI-drafted labels.
+**Decision: keep T_go 70, T_no 50 and floor 1.5 in `config/verdict.yaml`.**
+- The tuned floor gains 2 ideas out of 38, with no change in false GOs. That is too small a gain to trust on 38 ideas: Guide Section 10 warns against fitting the values tightly to the labelled set.
 - A floor of 2.5 would also turn the description's worked example (competition 2.0) from GO into PIVOT.
-
-Re-run both steps with the members' labels. If the floor still helps, set it in the ConfigMap, bump `version` to `w2`, and update the worked-example test to pass its thresholds explicitly.
+- The rule fixes (relevance floor, scope, risk terms), which the evaluation found, are the change that helped: false GOs fell from 3 to 0.
 
 ## What the remaining disagreements say
 
@@ -75,7 +74,7 @@ Re-run both steps with the members' labels. If the floor still helps, set it in 
 
 ```powershell
 .venv\Scripts\python scripts\dev.py start
-.venv\Scripts\python scripts\eval_local.py --labelled eval/verdict/labelled.jsonl --labels draft --out eval/results/verdict_eval_after.json
+.venv\Scripts\python scripts\eval_local.py --labelled eval/verdict/labelled.jsonl --labels human --out eval/results/verdict_eval_after.json
 .venv\Scripts\python -m services.agentops.tune --eval eval/results/verdict_eval_after.json
 ```
 
