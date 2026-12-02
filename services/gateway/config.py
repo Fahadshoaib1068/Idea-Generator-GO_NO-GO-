@@ -61,6 +61,8 @@ class GatewaySettings(ServiceSettings):
     critic_enabled: bool = False
     critic_url: str = "http://critic:8000"
     agentops_url: str = ""
+    # Without AGENTOPS_URL, traces go to this directory (empty = not exported).
+    traces_dir: str = ""
 
     # --- Auth ------------------------------------------------------------------
     jwt_secret: SecretStr | None = None

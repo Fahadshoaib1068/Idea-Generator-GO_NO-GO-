@@ -321,6 +321,8 @@ class ValidatePipeline:
                 kind=TraceKind.TOOL_CALL,
                 tool="m11_verdict",
                 parent=parent,
+                trace_input=request.model_dump(mode="json"),
+                record_output=True,
             ),
         )
 
@@ -331,23 +333,26 @@ class ValidatePipeline:
                 ctx, runner, text, request, evidence, verdict, parent, prefix
             )
 
-            # 7. Stability: ask M11 what would make it GO.
+            # 7. Stability: M11's sensitivity check (a GO can be BORDERLINE) and
+            #    what would make it GO.
             parent = enter(ValidateStage.STABILITY)
-            if verdict.verdict is not VerdictLabel.GO:
-                final_request = request.model_copy(update={"scores": verdict.scores})
-                verdict = await _once(
-                    ctx,
-                    f"{prefix}stability",
-                    lambda: runner.call(
-                        "stability",
-                        "verdict_engine",
-                        lambda: a.verdict_engine.whatif(EngineWhatIfRequest(base=final_request)),
-                        estimated_cost_usd=a.verdict_engine.estimated_cost_usd,
-                        kind=TraceKind.TOOL_CALL,
-                        tool="m11_whatif",
-                        parent=parent,
-                    ),
-                )
+            final_request = request.model_copy(update={"scores": verdict.scores})
+            whatif_request = EngineWhatIfRequest(base=final_request)
+            verdict = await _once(
+                ctx,
+                f"{prefix}stability",
+                lambda: runner.call(
+                    "stability",
+                    "verdict_engine",
+                    lambda: a.verdict_engine.whatif(whatif_request),
+                    estimated_cost_usd=a.verdict_engine.estimated_cost_usd,
+                    kind=TraceKind.TOOL_CALL,
+                    tool="m11_whatif",
+                    parent=parent,
+                    trace_input=whatif_request.model_dump(mode="json"),
+                    record_output=True,
+                ),
+            )
 
         # 8. Card: store, cache and report.
         enter(ValidateStage.CARD, verdict=verdict.verdict.value)
@@ -496,17 +501,20 @@ class ValidatePipeline:
         if not accepted:
             return verdict
         adjusted = apply_challenge(verdict.scores, accepted)
+        challenged = request.model_copy(update={"scores": adjusted})
         return await _once(
             ctx,
             f"{prefix}challenge:verdict",
             lambda: runner.call(
                 "challenge",
                 "verdict_engine",
-                lambda: a.verdict_engine.verdict(request.model_copy(update={"scores": adjusted})),
+                lambda: a.verdict_engine.verdict(challenged),
                 estimated_cost_usd=a.verdict_engine.estimated_cost_usd,
                 kind=TraceKind.TOOL_CALL,
                 tool="m11_verdict",
                 parent=parent,
+                trace_input=challenged.model_dump(mode="json"),
+                record_output=True,
             ),
         )
 

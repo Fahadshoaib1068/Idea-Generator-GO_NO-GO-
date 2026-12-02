@@ -386,6 +386,7 @@ class StageRunner:
         tool: str | None = None,
         parent: int | None = None,
         trace_input: Any = None,
+        record_output: bool = False,
     ) -> T:
         ctx = self.ctx
         self._check_budget(stage, agent, estimated_cost_usd)
@@ -435,7 +436,8 @@ class StageRunner:
                 tool=tool,
                 model=usage.model or _model_for(kind),
                 input=trace_input,
-                output=_summary(reply.value),
+                # Deterministic tool results (M11) are kept whole so a run can be replayed.
+                output=_full(reply.value) if record_output else _summary(reply.value),
                 tokens_in=usage.tokens_in,
                 tokens_out=usage.tokens_out,
                 cost_usd=usage.cost_usd,
@@ -451,6 +453,10 @@ class StageRunner:
 
 def _model_for(kind: TraceKind) -> str | None:
     return "unknown" if kind is TraceKind.LLM_CALL else None
+
+
+def _full(value: Any) -> Any:
+    return value.model_dump(mode="json") if hasattr(value, "model_dump") else value
 
 
 def _summary(value: Any) -> Any:

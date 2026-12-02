@@ -1,0 +1,70 @@
+{
+  "engine": "m11@v1",
+  "rubric_set": "r1",
+  "entries": {
+    "rubric:competition": {
+      "version": "competition@v1",
+      "sha": "c22aa3f6fb5c"
+    },
+    "prompt:scorer:competition": {
+      "version": "scorer-prompt:competition@v1",
+      "sha": "2ec31584ce34"
+    },
+    "rubric:demand_pain": {
+      "version": "demand_pain@v1",
+      "sha": "8501278023d1"
+    },
+    "prompt:scorer:demand_pain": {
+      "version": "scorer-prompt:demand_pain@v1",
+      "sha": "74774dcdea83"
+    },
+    "rubric:differentiation": {
+      "version": "differentiation@v1",
+      "sha": "3d4552906b0b"
+    },
+    "prompt:scorer:differentiation": {
+      "version": "scorer-prompt:differentiation@v1",
+      "sha": "d9d1c31eea37"
+    },
+    "rubric:feasibility": {
+      "version": "feasibility@v1",
+      "sha": "4c8731bcf239"
+    },
+    "prompt:scorer:feasibility": {
+      "version": "scorer-prompt:feasibility@v1",
+      "sha": "0ed408e109b3"
+    },
+    "rubric:learning": {
+      "version": "learning@v1",
+      "sha": "673cefb9910f"
+    },
+    "prompt:scorer:learning": {
+      "version": "scorer-prompt:learning@v1",
+      "sha": "6b04c2c36196"
+    },
+    "rubric:risk": {
+      "version": "risk@v1",
+      "sha": "9ec4ff8bcab0"
+    },
+    "prompt:scorer:risk": {
+      "version": "scorer-prompt:risk@v1",
+      "sha": "bb315a1e7dc4"
+    },
+    "prompt:ideator": {
+      "version": "ideator@v1",
+      "sha": "490af149e495"
+    },
+    "prompt:skeptic": {
+      "version": "skeptic@v1",
+      "sha": "c552a0c28c70"
+    },
+    "prompt:evidence_rule": {
+      "version": "evidence_rule@v1",
+      "sha": "4f91871b507b"
+    },
+    "verdict_rules": {
+      "version": "w1",
+      "sha": "fa123e13e5c5"
+    }
+  }
+}

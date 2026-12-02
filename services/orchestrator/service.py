@@ -31,6 +31,7 @@ from schemas.api import (
     ValidateRequest,
 )
 from schemas.profile import StudentProfile
+from schemas.trace import TraceRecord
 from schemas.verdict import Verdict
 from services.common.errors import ConflictError, NotFoundError
 from services.orchestrator.agents import AgentSet
@@ -140,6 +141,8 @@ class Orchestrator:
         self._sessions = sessions
         self._memo = StageMemo()
         self._sink = StorageSink(sessions, verdict_cache, agents)
+        # M13: every finished run's trace records are exported here (None = keep in memory).
+        self.trace_sink: Callable[[list[TraceRecord]], Awaitable[None]] | None = None
         self._validate = ValidatePipeline(agents, self._memo, self._sink)
         self._discover = DiscoverWorkflow(agents, self._validate)
         self._runs: dict[str, RunContext] = {}
@@ -353,3 +356,8 @@ class Orchestrator:
                     )
         except Exception:  # persistence must never crash the run loop
             logger.exception("could not persist run", extra={"run_id": ctx.run_id})
+        if ctx.terminal and self.trace_sink is not None:
+            try:
+                await self.trace_sink(list(ctx.traces))
+            except Exception:  # tracing must never crash the run loop
+                logger.exception("could not export traces", extra={"run_id": ctx.run_id})

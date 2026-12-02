@@ -15,6 +15,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import APIRouter, FastAPI
 
+from services.agentops.client import file_trace_sink, http_trace_sink
 from services.analyst.client import AnalystNicheClient
 from services.common.app import create_app
 from services.common.health import HealthService
@@ -134,6 +135,10 @@ def create_gateway_app(
         ),
     )
     app.state.orchestrator = orchestrator
+    if settings.agentops_url:
+        orchestrator.trace_sink = http_trace_sink(settings.agentops_url)
+    elif settings.traces_dir:
+        orchestrator.trace_sink = file_trace_sink(settings.traces_dir)
 
     health: HealthService = app.state.health
 
