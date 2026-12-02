@@ -1,0 +1,69 @@
+# The whole system on Kubernetes (Guide Section 9), applied with:
+#   kubectl apply -k k8s/
+# Images are pinned to a commit SHA: scripts/k8s_deploy.sh sets every newTag to the
+# commit being deployed (never `latest`). The config files outside k8s/ need:
+#   kubectl kustomize --load-restrictor LoadRestrictionsNone k8s | kubectl apply -f -
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: idea-validator
+
+resources:
+  - namespace.yaml
+  - config/app-config.yaml
+  - data/postgres.yaml
+  - data/redis.yaml
+  - data/chroma.yaml
+  - storage/pvcs.yaml
+  - apps/tools.yaml
+  - apps/kb.yaml
+  - apps/analyst.yaml
+  - apps/ideation.yaml
+  - apps/scorer.yaml
+  - apps/scorer-model.yaml
+  - apps/validators.yaml
+  - apps/verdict.yaml
+  - apps/critic.yaml
+  - apps/agentops.yaml
+  - apps/gateway.yaml
+  - apps/ui.yaml
+  - jobs/migrate.yaml
+  - jobs/cronjobs.yaml
+  - jobs/eval-job.yaml
+  - autoscaling/gateway-hpa.yaml
+  - network/networkpolicy.yaml
+  - network/ingress.yaml
+
+# Weights, thresholds, floors and budgets (M11, M3) and the M5 allow-list come from the
+# repository's config files, so a change there is a new ConfigMap (and a rollout).
+configMapGenerator:
+  - name: verdict-config
+    files:
+      - verdict.yaml=../config/verdict.yaml
+  - name: tool-layer-config
+    files:
+      - tool-layer.json=../config/tool-layer.json
+  - name: scout-queries
+    files:
+      - queries.txt=../jobs/ingestion/queries.txt
+  - name: eval-scenarios
+    files:
+      - scenarios.jsonl=../eval/verdict/scenarios.jsonl
+
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: idea-validator
+    includeSelectors: false
+
+images:
+  - { name: registry/gateway, newName: iv-registry:5000/gateway, newTag: dev }
+  - { name: registry/tools, newName: iv-registry:5000/tools, newTag: dev }
+  - { name: registry/kb, newName: iv-registry:5000/kb, newTag: dev }
+  - { name: registry/analyst, newName: iv-registry:5000/analyst, newTag: dev }
+  - { name: registry/ideation, newName: iv-registry:5000/ideation, newTag: dev }
+  - { name: registry/scorer, newName: iv-registry:5000/scorer, newTag: dev }
+  - { name: registry/validators, newName: iv-registry:5000/validators, newTag: dev }
+  - { name: registry/verdict, newName: iv-registry:5000/verdict, newTag: dev }
+  - { name: registry/critic, newName: iv-registry:5000/critic, newTag: dev }
+  - { name: registry/agentops, newName: iv-registry:5000/agentops, newTag: dev }
+  - { name: registry/scouts, newName: iv-registry:5000/scouts, newTag: dev }
+  - { name: registry/ui, newName: iv-registry:5000/ui, newTag: dev }

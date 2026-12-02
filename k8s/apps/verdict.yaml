@@ -1,0 +1,42 @@
+# M11 Verdict Engine: rules from the verdict-config ConfigMap.
+apiVersion: v1
+kind: Service
+metadata:
+  name: verdict
+spec:
+  selector: { app: verdict }
+  ports: [{ name: http, port: 8000, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: verdict
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  selector: { matchLabels: { app: verdict } }
+  template:
+    metadata:
+      labels: { app: verdict, tier: app }
+    spec:
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001 }
+      containers:
+        - name: verdict
+          image: registry/verdict
+          ports: [{ containerPort: 8000 }]
+          envFrom: [{ configMapRef: { name: app-config } }]
+          env:
+            - { name: SERVICE_NAME, value: "verdict" }
+          readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 10, failureThreshold: 6 }
+          livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 20, initialDelaySeconds: 20 }
+          startupProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 5, failureThreshold: 60 }
+          resources:
+            requests: { cpu: 10m, memory: 80Mi }
+            limits: { cpu: 300m, memory: 192Mi }
+          volumeMounts:
+            - { name: verdict, mountPath: /config/verdict }
+      volumes:
+        - { name: verdict, configMap: { name: verdict-config } }

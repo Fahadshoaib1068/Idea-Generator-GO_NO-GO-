@@ -1,0 +1,17 @@
+# Shared volumes: the scouts' card snapshot (CronJob writes, ingestion reads) and
+# the trace files that M13 reads. Single-node local cluster: ReadWriteOnce is enough.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: snapshots
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: { requests: { storage: 1Gi } }
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: traces
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: { requests: { storage: 1Gi } }

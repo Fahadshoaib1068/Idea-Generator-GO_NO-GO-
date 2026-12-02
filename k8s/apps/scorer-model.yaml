@@ -1,0 +1,46 @@
+# M10 model server: the fine-tuned scorer-lora@v1 (GGUF Q4_K_M) behind llama.cpp's
+# OpenAI-compatible server. The weights are not in git or in an image: scripts/k8s_model_import.sh
+# copies them into the `models` volume (Guide Section 6.2: release asset, not git).
+apiVersion: v1
+kind: Service
+metadata:
+  name: scorer-model
+spec:
+  selector: { app: scorer-model }
+  ports: [{ name: http, port: 8080, targetPort: 8080 }]
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: models
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: { requests: { storage: 2Gi } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scorer-model
+spec:
+  replicas: 1
+  strategy: { type: Recreate }   # one copy of a 1 GB model on a small node
+  selector: { matchLabels: { app: scorer-model } }
+  template:
+    metadata:
+      labels: { app: scorer-model, tier: app }
+    spec:
+      containers:
+        - name: llama
+          # Pinned by digest (the server tag moves).
+          image: ghcr.io/ggml-org/llama.cpp:server@sha256:7749304db2a3d77d469eaebd7c7d094a54e132ad3e060955531bca4cdcba0373
+          args: ["-m", "/models/scorer-lora-v1.Q4_K_M.gguf", "--host", "0.0.0.0", "--port", "8080",
+                 "-c", "4096", "-t", "2", "--parallel", "1"]
+          ports: [{ containerPort: 8080 }]
+          readinessProbe: { httpGet: { path: /health, port: 8080 }, periodSeconds: 10, failureThreshold: 30 }
+          livenessProbe: { httpGet: { path: /health, port: 8080 }, periodSeconds: 30, initialDelaySeconds: 60 }
+          resources:
+            requests: { cpu: 100m, memory: 1200Mi }
+            limits: { cpu: 2000m, memory: 2Gi }
+          volumeMounts: [{ name: models, mountPath: /models, readOnly: true }]
+      volumes:
+        - { name: models, persistentVolumeClaim: { claimName: models } }

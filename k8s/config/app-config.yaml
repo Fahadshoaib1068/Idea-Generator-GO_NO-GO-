@@ -1,0 +1,34 @@
+# Settings shared by the services (Guide Section 9: ConfigMaps). Secrets (keys,
+# DB password, JWT secret) are in the Secret `app-secrets`, created by
+# scripts/k8s_secrets.sh from the developer's .env and never committed.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  ENVIRONMENT: production
+  LOG_JSON: "true"
+  DB_AUTO_CREATE: "false"
+  KB_URL: http://kb:8000
+  TOOLS_URL: http://tools:8000
+  SCORER_URL: http://scorer:8000
+  # Every model and source request leaves the cluster through M5 only.
+  LLM_TOOLS_MODE: http
+  SCOUT_TOOLS_MODE: http
+  LLM_ENABLED: "true"
+  LLM_PROVIDER: groq
+  CHROMA_HOST: chroma
+  CHROMA_PORT: "8000"
+  VERDICT_CONFIG: /config/verdict/verdict.yaml
+  TOOL_LAYER_CONFIG: /config/tools/tool-layer.json
+  SCOUT_SNAPSHOT_PATH: /data/snapshots/cards.jsonl
+  TRACES_DIR: /traces
+  # Hugging Face models are baked into the kb image; never download at runtime.
+  HF_HUB_OFFLINE: "1"
+  # M3 run budget (Guide Section 7): cost, tokens, agent steps, fetched pages.
+  RUN_BUDGET_USD: "0.05"
+  RUN_BUDGET_TOKENS: "50000"
+  RUN_BUDGET_STEPS: "60"
+  RUN_BUDGET_PAGES: "40"
+  AGENT_TIMEOUT_SECONDS: "240"
+  AGENT_MAX_ATTEMPTS: "2"
