@@ -7,7 +7,7 @@ EVIDENCE:
 [card_2aa615292e98eb09#c0] (github) NeverDecaf/chromium-web-store. Allows adding extensions from chrome web store on ungoogled-chromium. Also adds semi-automatic extension updating.
 [card_9336276b6a89a955#c0] (hackernews) Microsoft is building a Chromium browser to replace Edge on Windows 10. Microsoft is building a Chromium browser to replace Edge on Windows 10
 [card_d770ccfe02549053#c0] (hackernews) The Windows Subsystem for Linux is now open source. The Windows Subsystem for Linux is now open source
-[card_28fd43a13c573f87#c1] (github) ImranR98/Obtainium: ImranR98/Obtainium Get Android app updates straight from the source. stars: 22154",1.0,Only one source indicates a privacy pain point; no strong recurring problem is demonstrated across multiple platforms.,1.0,agree,,,
+[card_28fd43a13c573f87#c1] (github) ImranR98/Obtainium: ImranR98/Obtainium Get Android app updates straight from the source. stars: 22154",1.0,Only one source indicates a privacy pain point; no strong recurring problem is demonstrated across multiple platforms.,1.0,agree,1,Fahad,
 card_b2e8878738802e86:competition,competition,"IDEA: Alex313031/thorium: Chromium fork named after radioactive element No. 90. Source code and Linux releases. Windows/MacOS/ARM builds served in different repos, links are towards the top of the README.md.
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 0, ""n_platforms"": 2, ""n_products"": 5, ""n_sources"": 7, ""top_similarity"": 0.154}
 EVIDENCE:
@@ -16,7 +16,7 @@ EVIDENCE:
 [card_2aa615292e98eb09#c0] (github) NeverDecaf/chromium-web-store. Allows adding extensions from chrome web store on ungoogled-chromium. Also adds semi-automatic extension updating.
 [card_9336276b6a89a955#c0] (hackernews) Microsoft is building a Chromium browser to replace Edge on Windows 10. Microsoft is building a Chromium browser to replace Edge on Windows 10
 [card_d770ccfe02549053#c0] (hackernews) The Windows Subsystem for Linux is now open source. The Windows Subsystem for Linux is now open source
-[card_28fd43a13c573f87#c1] (github) ImranR98/Obtainium: ImranR98/Obtainium Get Android app updates straight from the source. stars: 22154",1.0,"Chromium forks such as ungoogled‐chromium exist and are actively maintained, indicating a crowded space with many mature products.",1.0,agree,,,
+[card_28fd43a13c573f87#c1] (github) ImranR98/Obtainium: ImranR98/Obtainium Get Android app updates straight from the source. stars: 22154",1.0,"Chromium forks such as ungoogled‐chromium exist and are actively maintained, indicating a crowded space with many mature products.",1.0,agree,1,Fahad,
 card_b2e8878738802e86:differentiation,differentiation,"IDEA: Alex313031/thorium: Chromium fork named after radioactive element No. 90. Source code and Linux releases. Windows/MacOS/ARM builds served in different repos, links are towards the top of the README.md.
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 0, ""n_platforms"": 2, ""n_products"": 5, ""n_sources"": 7, ""top_similarity"": 0.154}
 EVIDENCE:
@@ -25,7 +25,7 @@ EVIDENCE:
 [card_2aa615292e98eb09#c0] (github) NeverDecaf/chromium-web-store. Allows adding extensions from chrome web store on ungoogled-chromium. Also adds semi-automatic extension updating.
 [card_9336276b6a89a955#c0] (hackernews) Microsoft is building a Chromium browser to replace Edge on Windows 10. Microsoft is building a Chromium browser to replace Edge on Windows 10
 [card_d770ccfe02549053#c0] (hackernews) The Windows Subsystem for Linux is now open source. The Windows Subsystem for Linux is now open source
-[card_28fd43a13c573f87#c1] (github) ImranR98/Obtainium: ImranR98/Obtainium Get Android app updates straight from the source. stars: 22154",0.0,The idea does not address a gap beyond what existing forks already provide; it is essentially a renamed copy.,1.0,Rubric 0 is a renamed copy; a fork with its own builds is closer to 1 (nearly the same).,,,
+[card_28fd43a13c573f87#c1] (github) ImranR98/Obtainium: ImranR98/Obtainium Get Android app updates straight from the source. stars: 22154",0.0,The idea does not address a gap beyond what existing forks already provide; it is essentially a renamed copy.,1.0,Rubric 0 is a renamed copy; a fork with its own builds is closer to 1 (nearly the same).,1,Fahad,
 card_b2e8878738802e86:feasibility,feasibility,"IDEA: Alex313031/thorium: Chromium fork named after radioactive element No. 90. Source code and Linux releases. Windows/MacOS/ARM builds served in different repos, links are towards the top of the README.md.
 PROFILE: skills=python,ml,pytorch; interests=ai,health; team=2; hours=640; compute=free_gpu; goal=startup
 FEATURES: {""available_hours"": 640.0, ""complaint_count"": 0, ""compute"": ""free_gpu"", ""effort_ratio"": 0.094, ""estimated_effort_hours"": 60.0, ""n_platforms"": 2, ""n_sources"": 7, ""needs_gpu"": false, ""skill_match"": 1.0}
@@ -35,7 +35,7 @@ EVIDENCE:
 [card_2aa615292e98eb09#c0] (github) NeverDecaf/chromium-web-store. Allows adding extensions from chrome web store on ungoogled-chromium. Also adds semi-automatic extension updating.
 [card_9336276b6a89a955#c0] (hackernews) Microsoft is building a Chromium browser to replace Edge on Windows 10. Microsoft is building a Chromium browser to replace Edge on Windows 10
 [card_d770ccfe02549053#c0] (hackernews) The Windows Subsystem for Linux is now open source. The Windows Subsystem for Linux is now open source
-[card_28fd43a13c573f87#c1] (github) ImranR98/Obtainium: ImranR98/Obtainium Get Android app updates straight from the source. stars: 22154",0.0,"Building a Chromium fork requires extensive C++ knowledge and a large codebase, far exceeding the student’s hours, skills, and compute resources.",1.0,"Computed effort (60 h) underestimates a Chromium fork; C++ skill gap. Rubric 1, not 0.",,,
+[card_28fd43a13c573f87#c1] (github) ImranR98/Obtainium: ImranR98/Obtainium Get Android app updates straight from the source. stars: 22154",0.0,"Building a Chromium fork requires extensive C++ knowledge and a large codebase, far exceeding the student’s hours, skills, and compute resources.",1.0,"Computed effort (60 h) underestimates a Chromium fork; C++ skill gap. Rubric 1, not 0.",1,Fahad,
 card_b2e8878738802e86:risk,risk,"IDEA: Alex313031/thorium: Chromium fork named after radioactive element No. 90. Source code and Linux releases. Windows/MacOS/ARM builds served in different repos, links are towards the top of the README.md.
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 2, ""n_sources"": 7, ""personal_data"": false, ""platform_dependency"": false, ""regulated_domain"": false, ""risk_terms"": """"}
 EVIDENCE:
@@ -44,7 +44,7 @@ EVIDENCE:
 [card_2aa615292e98eb09#c0] (github) NeverDecaf/chromium-web-store. Allows adding extensions from chrome web store on ungoogled-chromium. Also adds semi-automatic extension updating.
 [card_9336276b6a89a955#c0] (hackernews) Microsoft is building a Chromium browser to replace Edge on Windows 10. Microsoft is building a Chromium browser to replace Edge on Windows 10
 [card_d770ccfe02549053#c0] (hackernews) The Windows Subsystem for Linux is now open source. The Windows Subsystem for Linux is now open source
-[card_28fd43a13c573f87#c1] (github) ImranR98/Obtainium: ImranR98/Obtainium Get Android app updates straight from the source. stars: 22154",5.0,"The project is open source, involves no personal or sensitive data, and does not fall under regulated domains, posing minimal risk.",5.0,agree,,,
+[card_28fd43a13c573f87#c1] (github) ImranR98/Obtainium: ImranR98/Obtainium Get Android app updates straight from the source. stars: 22154",5.0,"The project is open source, involves no personal or sensitive data, and does not fall under regulated domains, posing minimal risk.",5.0,agree,5,Fahad,
 card_b2e8878738802e86:learning,learning,"IDEA: Alex313031/thorium: Chromium fork named after radioactive element No. 90. Source code and Linux releases. Windows/MacOS/ARM builds served in different repos, links are towards the top of the README.md.
 PROFILE: skills=python,ml,pytorch; interests=ai,health; team=2; hours=640; compute=free_gpu; goal=startup
 FEATURES: {""complaint_count"": 0, ""goal"": ""startup"", ""interest_overlap"": 0, ""n_platforms"": 2, ""n_sources"": 7, ""new_skills"": 0, ""skill_overlap"": 0}
@@ -54,7 +54,7 @@ EVIDENCE:
 [card_2aa615292e98eb09#c0] (github) NeverDecaf/chromium-web-store. Allows adding extensions from chrome web store on ungoogled-chromium. Also adds semi-automatic extension updating.
 [card_9336276b6a89a955#c0] (hackernews) Microsoft is building a Chromium browser to replace Edge on Windows 10. Microsoft is building a Chromium browser to replace Edge on Windows 10
 [card_d770ccfe02549053#c0] (hackernews) The Windows Subsystem for Linux is now open source. The Windows Subsystem for Linux is now open source
-[card_28fd43a13c573f87#c1] (github) ImranR98/Obtainium: ImranR98/Obtainium Get Android app updates straight from the source. stars: 22154",1.0,"The project offers little opportunity to learn AI or health-related skills, and is unlikely to showcase relevant work in a portfolio.",1.0,agree,,,
+[card_28fd43a13c573f87#c1] (github) ImranR98/Obtainium: ImranR98/Obtainium Get Android app updates straight from the source. stars: 22154",1.0,"The project offers little opportunity to learn AI or health-related skills, and is unlikely to showcase relevant work in a portfolio.",1.0,agree,1,Fahad,
 card_7b51793714000793:competition,competition,"IDEA: Motor Admin – No-code admin panel
 FEATURES: {""complaint_count"": 0, ""duplicate_product"": ""illacloud/illa-builder. Low-code platform allows you to build business apps, ena"", ""n_close_products"": 3, ""n_platforms"": 2, ""n_products"": 6, ""n_sources"": 7, ""top_similarity"": 0.6}
 EVIDENCE:
@@ -64,7 +64,7 @@ EVIDENCE:
 [card_40b028cdd325e670#c0] (hackernews) The No-Code Generation is arriving. The No-Code Generation is arriving
 [card_75eb906576d51048#c0] (hackernews) Show HN: Axiom – No-code Browser Automation. Show HN: Axiom – No-code Browser Automation
 [card_b6a1218813e07f29#c1] (github) epicmaxco/vuestic-admin: epicmaxco/vuestic-admin Vuestic Admin is an open-source, ready-to-use admin template suite designed for rapid development, easy maintenance, and high accessibility. Built on Vuestic UI, Vue 3, Vite, Pinia, and Tailwind CSS. Maintained by Epicmax (@epicmaxco). stars: 10953
-[card_a21616f0fbf75d7f#c0] (github) avo-hq/avo. The Essential Toolkit for building Internal Tools and admin panels with Ruby on Rails",2.0,"The evidence shows several active no‐code/admin‐panel tools such as Jet Admin, LaraAdmin, and Vuestic Admin, indicating a competitive landscape with multiple active products targeting the same user base.",2.0,agree,,,
+[card_a21616f0fbf75d7f#c0] (github) avo-hq/avo. The Essential Toolkit for building Internal Tools and admin panels with Ruby on Rails",2.0,"The evidence shows several active no‐code/admin‐panel tools such as Jet Admin, LaraAdmin, and Vuestic Admin, indicating a competitive landscape with multiple active products targeting the same user base.",2.0,agree,2,Fahad,
 card_7b51793714000793:demand_pain,demand_pain,"IDEA: Motor Admin – No-code admin panel
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 2, ""n_sources"": 7}
 EVIDENCE:
@@ -74,7 +74,7 @@ EVIDENCE:
 [card_40b028cdd325e670#c0] (hackernews) The No-Code Generation is arriving. The No-Code Generation is arriving
 [card_75eb906576d51048#c0] (hackernews) Show HN: Axiom – No-code Browser Automation. Show HN: Axiom – No-code Browser Automation
 [card_b6a1218813e07f29#c1] (github) epicmaxco/vuestic-admin: epicmaxco/vuestic-admin Vuestic Admin is an open-source, ready-to-use admin template suite designed for rapid development, easy maintenance, and high accessibility. Built on Vuestic UI, Vue 3, Vite, Pinia, and Tailwind CSS. Maintained by Epicmax (@epicmaxco). stars: 10953
-[card_a21616f0fbf75d7f#c0] (github) avo-hq/avo. The Essential Toolkit for building Internal Tools and admin panels with Ruby on Rails",2.0,"The Show HN post highlights a demand for no‐code alternatives to existing tools, but only a single source is available, suggesting the pain is acknowledged but not strongly corroborated across multiple platforms.",2.0,agree,,,
+[card_a21616f0fbf75d7f#c0] (github) avo-hq/avo. The Essential Toolkit for building Internal Tools and admin panels with Ruby on Rails",2.0,"The Show HN post highlights a demand for no‐code alternatives to existing tools, but only a single source is available, suggesting the pain is acknowledged but not strongly corroborated across multiple platforms.",2.0,agree,2,Fahad,
 card_7b51793714000793:differentiation,differentiation,"IDEA: Motor Admin – No-code admin panel
 FEATURES: {""complaint_count"": 0, ""duplicate_product"": ""illacloud/illa-builder. Low-code platform allows you to build business apps, ena"", ""n_close_products"": 3, ""n_platforms"": 2, ""n_products"": 6, ""n_sources"": 7, ""top_similarity"": 0.6}
 EVIDENCE:
@@ -84,7 +84,7 @@ EVIDENCE:
 [card_40b028cdd325e670#c0] (hackernews) The No-Code Generation is arriving. The No-Code Generation is arriving
 [card_75eb906576d51048#c0] (hackernews) Show HN: Axiom – No-code Browser Automation. Show HN: Axiom – No-code Browser Automation
 [card_b6a1218813e07f29#c1] (github) epicmaxco/vuestic-admin: epicmaxco/vuestic-admin Vuestic Admin is an open-source, ready-to-use admin template suite designed for rapid development, easy maintenance, and high accessibility. Built on Vuestic UI, Vue 3, Vite, Pinia, and Tailwind CSS. Maintained by Epicmax (@epicmaxco). stars: 10953
-[card_a21616f0fbf75d7f#c0] (github) avo-hq/avo. The Essential Toolkit for building Internal Tools and admin panels with Ruby on Rails",2.0,"Existing solutions cover many features; the idea may offer minor differences (e.g., UI tweaks or pricing) but lacks a clearly documented gap that competitors do not address.",2.0,agree,,,
+[card_a21616f0fbf75d7f#c0] (github) avo-hq/avo. The Essential Toolkit for building Internal Tools and admin panels with Ruby on Rails",2.0,"Existing solutions cover many features; the idea may offer minor differences (e.g., UI tweaks or pricing) but lacks a clearly documented gap that competitors do not address.",2.0,agree,2,Fahad,
 card_7b51793714000793:feasibility,feasibility,"IDEA: Motor Admin – No-code admin panel
 PROFILE: skills=java,android; interests=finance; team=3; hours=540; compute=laptop; goal=startup
 FEATURES: {""available_hours"": 540.0, ""complaint_count"": 0, ""compute"": ""laptop"", ""effort_ratio"": 0.111, ""estimated_effort_hours"": 60.0, ""n_platforms"": 2, ""n_sources"": 7, ""needs_gpu"": false, ""skill_match"": 1.0}
@@ -95,7 +95,7 @@ EVIDENCE:
 [card_40b028cdd325e670#c0] (hackernews) The No-Code Generation is arriving. The No-Code Generation is arriving
 [card_75eb906576d51048#c0] (hackernews) Show HN: Axiom – No-code Browser Automation. Show HN: Axiom – No-code Browser Automation
 [card_b6a1218813e07f29#c1] (github) epicmaxco/vuestic-admin: epicmaxco/vuestic-admin Vuestic Admin is an open-source, ready-to-use admin template suite designed for rapid development, easy maintenance, and high accessibility. Built on Vuestic UI, Vue 3, Vite, Pinia, and Tailwind CSS. Maintained by Epicmax (@epicmaxco). stars: 10953
-[card_a21616f0fbf75d7f#c0] (github) avo-hq/avo. The Essential Toolkit for building Internal Tools and admin panels with Ruby on Rails",3.0,"With 540 hours and a laptop, building a basic no‐code admin panel is feasible, though it will require learning web technologies beyond the student’s current Java/Android skill set, matching roughly the available effort.",3.0,agree,,,
+[card_a21616f0fbf75d7f#c0] (github) avo-hq/avo. The Essential Toolkit for building Internal Tools and admin panels with Ruby on Rails",3.0,"With 540 hours and a laptop, building a basic no‐code admin panel is feasible, though it will require learning web technologies beyond the student’s current Java/Android skill set, matching roughly the available effort.",3.0,agree,3,Fahad,
 card_7b51793714000793:risk,risk,"IDEA: Motor Admin – No-code admin panel
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 2, ""n_sources"": 7, ""personal_data"": false, ""platform_dependency"": false, ""regulated_domain"": false, ""risk_terms"": """"}
 EVIDENCE:
@@ -105,7 +105,7 @@ EVIDENCE:
 [card_40b028cdd325e670#c0] (hackernews) The No-Code Generation is arriving. The No-Code Generation is arriving
 [card_75eb906576d51048#c0] (hackernews) Show HN: Axiom – No-code Browser Automation. Show HN: Axiom – No-code Browser Automation
 [card_b6a1218813e07f29#c1] (github) epicmaxco/vuestic-admin: epicmaxco/vuestic-admin Vuestic Admin is an open-source, ready-to-use admin template suite designed for rapid development, easy maintenance, and high accessibility. Built on Vuestic UI, Vue 3, Vite, Pinia, and Tailwind CSS. Maintained by Epicmax (@epicmaxco). stars: 10953
-[card_a21616f0fbf75d7f#c0] (github) avo-hq/avo. The Essential Toolkit for building Internal Tools and admin panels with Ruby on Rails",4.0,"The product deals with ordinary personal data (user accounts, internal data) and does not involve regulated domains or heavy third‐party dependencies, presenting a low to moderate risk profile.",4.0,agree,,,
+[card_a21616f0fbf75d7f#c0] (github) avo-hq/avo. The Essential Toolkit for building Internal Tools and admin panels with Ruby on Rails",4.0,"The product deals with ordinary personal data (user accounts, internal data) and does not involve regulated domains or heavy third‐party dependencies, presenting a low to moderate risk profile.",4.0,agree,4,Fahad,
 card_7b51793714000793:learning,learning,"IDEA: Motor Admin – No-code admin panel
 PROFILE: skills=java,android; interests=finance; team=3; hours=540; compute=laptop; goal=startup
 FEATURES: {""complaint_count"": 0, ""goal"": ""startup"", ""interest_overlap"": 0, ""n_platforms"": 2, ""n_sources"": 7, ""new_skills"": 0, ""skill_overlap"": 0}
@@ -116,7 +116,7 @@ EVIDENCE:
 [card_40b028cdd325e670#c0] (hackernews) The No-Code Generation is arriving. The No-Code Generation is arriving
 [card_75eb906576d51048#c0] (hackernews) Show HN: Axiom – No-code Browser Automation. Show HN: Axiom – No-code Browser Automation
 [card_b6a1218813e07f29#c1] (github) epicmaxco/vuestic-admin: epicmaxco/vuestic-admin Vuestic Admin is an open-source, ready-to-use admin template suite designed for rapid development, easy maintenance, and high accessibility. Built on Vuestic UI, Vue 3, Vite, Pinia, and Tailwind CSS. Maintained by Epicmax (@epicmaxco). stars: 10953
-[card_a21616f0fbf75d7f#c0] (github) avo-hq/avo. The Essential Toolkit for building Internal Tools and admin panels with Ruby on Rails",4.0,"Developing a no‐code admin panel will expose the student to web frameworks (e.g., React, Node.js) and UI design, aligning with their interests and adding valuable, in‐demand skills to their portfolio.",3.0,No interest overlap (finance vs admin panels); matches skills only. Rubric 3.,,,
+[card_a21616f0fbf75d7f#c0] (github) avo-hq/avo. The Essential Toolkit for building Internal Tools and admin panels with Ruby on Rails",4.0,"Developing a no‐code admin panel will expose the student to web frameworks (e.g., React, Node.js) and UI design, aligning with their interests and adding valuable, in‐demand skills to their portfolio.",3.0,No interest overlap (finance vs admin panels); matches skills only. Rubric 3.,3,Fahad,
 card_7a003d6b0d4de5d3:demand_pain,demand_pain,"IDEA: Iranian MIT student goes home over break, denied return for spring semester
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 2, ""n_sources"": 7}
 EVIDENCE:
@@ -127,7 +127,7 @@ EVIDENCE:
 [card_38419cbf645f6cee#c0] (hackernews) Everybody’s home. No one’s coming over. Everybody’s home. No one’s coming over
 [card_ea20294dd194e51c#c0] (github) chillzhuang/SpringBlade. SpringBlade 是一个由商业级项目升级优化而来的微服务架构,采用Spring Boot 4 、Spring Cloud 2025、Java 21 等核心技术构建,完全遵循阿里巴巴编码规范。提供基于React和Vue的两个前端框架用于快速搭建企业级的SaaS多租户微服务平台。
 [card_3fdfd70ad74f3442#c0] (github) missing-semester/missing-semester. The Missing Semester of Your CS Education 📚
-[card_0c60fc59df5fbd84#c0] (github) lsgwr/spring-boot-online-exam. 基于Spring Boot的在线考试系统(预览地址 http://129.211.88.191 ,账户分别是admin、teacher、student,密码是admin123),也有Python实现",3.0,"Two independent Hackernews posts discuss student visa denial and related challenges, indicating a recurring problem, though recency and growth are unclear.",3.0,agree,,,
+[card_0c60fc59df5fbd84#c0] (github) lsgwr/spring-boot-online-exam. 基于Spring Boot的在线考试系统(预览地址 http://129.211.88.191 ,账户分别是admin、teacher、student,密码是admin123),也有Python实现",3.0,"Two independent Hackernews posts discuss student visa denial and related challenges, indicating a recurring problem, though recency and growth are unclear.",3.0,agree,3,Fahad,
 card_7a003d6b0d4de5d3:competition,competition,"IDEA: Iranian MIT student goes home over break, denied return for spring semester
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 0, ""n_platforms"": 2, ""n_products"": 6, ""n_sources"": 7, ""top_similarity"": 0.182}
 EVIDENCE:
@@ -138,7 +138,7 @@ EVIDENCE:
 [card_38419cbf645f6cee#c0] (hackernews) Everybody’s home. No one’s coming over. Everybody’s home. No one’s coming over
 [card_ea20294dd194e51c#c0] (github) chillzhuang/SpringBlade. SpringBlade 是一个由商业级项目升级优化而来的微服务架构,采用Spring Boot 4 、Spring Cloud 2025、Java 21 等核心技术构建,完全遵循阿里巴巴编码规范。提供基于React和Vue的两个前端框架用于快速搭建企业级的SaaS多租户微服务平台。
 [card_3fdfd70ad74f3442#c0] (github) missing-semester/missing-semester. The Missing Semester of Your CS Education 📚
-[card_0c60fc59df5fbd84#c0] (github) lsgwr/spring-boot-online-exam. 基于Spring Boot的在线考试系统(预览地址 http://129.211.88.191 ,账户分别是admin、teacher、student,密码是admin123),也有Python实现",5.0,"No direct competitor is mentioned in the evidence; the problem appears unaddressed by existing products, leaving a clear niche.",5.0,agree,,,
+[card_0c60fc59df5fbd84#c0] (github) lsgwr/spring-boot-online-exam. 基于Spring Boot的在线考试系统(预览地址 http://129.211.88.191 ,账户分别是admin、teacher、student,密码是admin123),也有Python实现",5.0,"No direct competitor is mentioned in the evidence; the problem appears unaddressed by existing products, leaving a clear niche.",5.0,agree,5,Fahad,
 card_7a003d6b0d4de5d3:differentiation,differentiation,"IDEA: Iranian MIT student goes home over break, denied return for spring semester
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 0, ""n_platforms"": 2, ""n_products"": 6, ""n_sources"": 7, ""top_similarity"": 0.182}
 EVIDENCE:
@@ -149,7 +149,7 @@ EVIDENCE:
 [card_38419cbf645f6cee#c0] (hackernews) Everybody’s home. No one’s coming over. Everybody’s home. No one’s coming over
 [card_ea20294dd194e51c#c0] (github) chillzhuang/SpringBlade. SpringBlade 是一个由商业级项目升级优化而来的微服务架构,采用Spring Boot 4 、Spring Cloud 2025、Java 21 等核心技术构建,完全遵循阿里巴巴编码规范。提供基于React和Vue的两个前端框架用于快速搭建企业级的SaaS多租户微服务平台。
 [card_3fdfd70ad74f3442#c0] (github) missing-semester/missing-semester. The Missing Semester of Your CS Education 📚
-[card_0c60fc59df5fbd84#c0] (github) lsgwr/spring-boot-online-exam. 基于Spring Boot的在线考试系统(预览地址 http://129.211.88.191 ,账户分别是admin、teacher、student,密码是admin123),也有Python实现",5.0,"The evidence shows a gap in solutions for students denied return, with no product currently addressing this specific pain.",3.0,"complaint_count is 0, so no documented gap; rubric 5 needs complaints. Suggest 3.",,,
+[card_0c60fc59df5fbd84#c0] (github) lsgwr/spring-boot-online-exam. 基于Spring Boot的在线考试系统(预览地址 http://129.211.88.191 ,账户分别是admin、teacher、student,密码是admin123),也有Python实现",5.0,"The evidence shows a gap in solutions for students denied return, with no product currently addressing this specific pain.",3.0,"complaint_count is 0, so no documented gap; rubric 5 needs complaints. Suggest 3.",3,Fahad,
 card_7a003d6b0d4de5d3:feasibility,feasibility,"IDEA: Iranian MIT student goes home over break, denied return for spring semester
 PROFILE: skills=java,android; interests=finance; team=3; hours=540; compute=laptop; goal=startup
 FEATURES: {""available_hours"": 540.0, ""complaint_count"": 0, ""compute"": ""laptop"", ""effort_ratio"": 0.111, ""estimated_effort_hours"": 60.0, ""n_platforms"": 2, ""n_sources"": 7, ""needs_gpu"": false, ""skill_match"": 1.0}
@@ -161,7 +161,7 @@ EVIDENCE:
 [card_38419cbf645f6cee#c0] (hackernews) Everybody’s home. No one’s coming over. Everybody’s home. No one’s coming over
 [card_ea20294dd194e51c#c0] (github) chillzhuang/SpringBlade. SpringBlade 是一个由商业级项目升级优化而来的微服务架构,采用Spring Boot 4 、Spring Cloud 2025、Java 21 等核心技术构建,完全遵循阿里巴巴编码规范。提供基于React和Vue的两个前端框架用于快速搭建企业级的SaaS多租户微服务平台。
 [card_3fdfd70ad74f3442#c0] (github) missing-semester/missing-semester. The Missing Semester of Your CS Education 📚
-[card_0c60fc59df5fbd84#c0] (github) lsgwr/spring-boot-online-exam. 基于Spring Boot的在线考试系统(预览地址 http://129.211.88.191 ,账户分别是admin、teacher、student,密码是admin123),也有Python实现",5.0,"The student has Java and Android skills, a 3‐person team, 540 hours, and laptop compute—sufficient to build a web or mobile platform using Spring Boot and related technologies.",4.0,"Effort ratio 0.11, but the idea is vague and web skills are a gap. Suggest 4.",,,
+[card_0c60fc59df5fbd84#c0] (github) lsgwr/spring-boot-online-exam. 基于Spring Boot的在线考试系统(预览地址 http://129.211.88.191 ,账户分别是admin、teacher、student,密码是admin123),也有Python实现",5.0,"The student has Java and Android skills, a 3‐person team, 540 hours, and laptop compute—sufficient to build a web or mobile platform using Spring Boot and related technologies.",4.0,"Effort ratio 0.11, but the idea is vague and web skills are a gap. Suggest 4.",4,Fahad,
 card_7a003d6b0d4de5d3:risk,risk,"IDEA: Iranian MIT student goes home over break, denied return for spring semester
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 2, ""n_sources"": 7, ""personal_data"": false, ""platform_dependency"": false, ""regulated_domain"": false, ""risk_terms"": """"}
 EVIDENCE:
@@ -172,7 +172,7 @@ EVIDENCE:
 [card_38419cbf645f6cee#c0] (hackernews) Everybody’s home. No one’s coming over. Everybody’s home. No one’s coming over
 [card_ea20294dd194e51c#c0] (github) chillzhuang/SpringBlade. SpringBlade 是一个由商业级项目升级优化而来的微服务架构,采用Spring Boot 4 、Spring Cloud 2025、Java 21 等核心技术构建,完全遵循阿里巴巴编码规范。提供基于React和Vue的两个前端框架用于快速搭建企业级的SaaS多租户微服务平台。
 [card_3fdfd70ad74f3442#c0] (github) missing-semester/missing-semester. The Missing Semester of Your CS Education 📚
-[card_0c60fc59df5fbd84#c0] (github) lsgwr/spring-boot-online-exam. 基于Spring Boot的在线考试系统(预览地址 http://129.211.88.191 ,账户分别是admin、teacher、student,密码是admin123),也有Python实现",5.0,"The idea involves no regulated domain or sensitive personal data; standard data handling suffices, minimizing legal or privacy risks.",2.0,Visa and immigration status is sensitive personal data. Rubric 2.,,,
+[card_0c60fc59df5fbd84#c0] (github) lsgwr/spring-boot-online-exam. 基于Spring Boot的在线考试系统(预览地址 http://129.211.88.191 ,账户分别是admin、teacher、student,密码是admin123),也有Python实现",5.0,"The idea involves no regulated domain or sensitive personal data; standard data handling suffices, minimizing legal or privacy risks.",2.0,Visa and immigration status is sensitive personal data. Rubric 2.,2,Fahad,
 card_7a003d6b0d4de5d3:learning,learning,"IDEA: Iranian MIT student goes home over break, denied return for spring semester
 PROFILE: skills=java,android; interests=finance; team=3; hours=540; compute=laptop; goal=startup
 FEATURES: {""complaint_count"": 0, ""goal"": ""startup"", ""interest_overlap"": 0, ""n_platforms"": 2, ""n_sources"": 7, ""new_skills"": 0, ""skill_overlap"": 0}
@@ -184,7 +184,7 @@ EVIDENCE:
 [card_38419cbf645f6cee#c0] (hackernews) Everybody’s home. No one’s coming over. Everybody’s home. No one’s coming over
 [card_ea20294dd194e51c#c0] (github) chillzhuang/SpringBlade. SpringBlade 是一个由商业级项目升级优化而来的微服务架构,采用Spring Boot 4 、Spring Cloud 2025、Java 21 等核心技术构建,完全遵循阿里巴巴编码规范。提供基于React和Vue的两个前端框架用于快速搭建企业级的SaaS多租户微服务平台。
 [card_3fdfd70ad74f3442#c0] (github) missing-semester/missing-semester. The Missing Semester of Your CS Education 📚
-[card_0c60fc59df5fbd84#c0] (github) lsgwr/spring-boot-online-exam. 基于Spring Boot的在线考试系统(预览地址 http://129.211.88.191 ,账户分别是admin、teacher、student,密码是admin123),也有Python实现",4.0,"Building the solution will expand the student’s Java and web development skills, aligning with their interests and adding new, in‐demand capabilities.",3.0,Interests are finance; little overlap. Rubric 3.,,,
+[card_0c60fc59df5fbd84#c0] (github) lsgwr/spring-boot-online-exam. 基于Spring Boot的在线考试系统(预览地址 http://129.211.88.191 ,账户分别是admin、teacher、student,密码是admin123),也有Python实现",4.0,"Building the solution will expand the student’s Java and web development skills, aligning with their interests and adding new, in‐demand capabilities.",3.0,Interests are finance; little overlap. Rubric 3.,3,Fahad,
 card_fdd8dda129bd8594:demand_pain,demand_pain,"IDEA: A list of over 4000 fintech startups and companies
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 1, ""n_sources"": 7}
 EVIDENCE:
@@ -195,7 +195,7 @@ EVIDENCE:
 [card_0d61279f775627ec#c0] (hackernews) Fintech in Chains. Fintech in Chains
 [card_ca4859402f6abaf8#c0] (github) Kaustubh-Natuskar/moreThanFAANGM. This repository contains opportunities for you to apply to more than 400 product base companies(NOT JUST FAANGM) & good start-ups.
 [card_1dc5f0594ee23e07#c1] (github) kuchin/awesome-cto: kuchin/awesome-cto A curated and opinionated list of resources for Chief Technology Officers, with the emphasis on startups stars: 35817
-[card_f066e8d5a42185be#c0] (github) formancehq/ledger. The programmable open source core ledger for fintech",2.0,"The evidence shows frequent discussion of fintech on Hacker News, indicating interest, but it does not explicitly state a recurring problem of needing a comprehensive startup list. The posts are recent but lack clear pain signals, so the score is moderate.",2.0,agree,,,
+[card_f066e8d5a42185be#c0] (github) formancehq/ledger. The programmable open source core ledger for fintech",2.0,"The evidence shows frequent discussion of fintech on Hacker News, indicating interest, but it does not explicitly state a recurring problem of needing a comprehensive startup list. The posts are recent but lack clear pain signals, so the score is moderate.",2.0,agree,2,Fahad,
 card_fdd8dda129bd8594:competition,competition,"IDEA: A list of over 4000 fintech startups and companies
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 3, ""n_platforms"": 1, ""n_products"": 6, ""n_sources"": 7, ""top_similarity"": 0.333}
 EVIDENCE:
@@ -206,7 +206,7 @@ EVIDENCE:
 [card_0d61279f775627ec#c0] (hackernews) Fintech in Chains. Fintech in Chains
 [card_ca4859402f6abaf8#c0] (github) Kaustubh-Natuskar/moreThanFAANGM. This repository contains opportunities for you to apply to more than 400 product base companies(NOT JUST FAANGM) & good start-ups.
 [card_1dc5f0594ee23e07#c1] (github) kuchin/awesome-cto: kuchin/awesome-cto A curated and opinionated list of resources for Chief Technology Officers, with the emphasis on startups stars: 35817
-[card_f066e8d5a42185be#c0] (github) formancehq/ledger. The programmable open source core ledger for fintech",4.0,"There are a few related repositories (e.g., a list of product companies and a CTO resource list) but no direct, large-scale fintech startup directory. These competitors are small or inactive, so the competition level is low.",3.0,Three close products (top similarity 0.33): a few direct competitors. Rubric 3.,,,
+[card_f066e8d5a42185be#c0] (github) formancehq/ledger. The programmable open source core ledger for fintech",4.0,"There are a few related repositories (e.g., a list of product companies and a CTO resource list) but no direct, large-scale fintech startup directory. These competitors are small or inactive, so the competition level is low.",3.0,Three close products (top similarity 0.33): a few direct competitors. Rubric 3.,3,Fahad,
 card_fdd8dda129bd8594:differentiation,differentiation,"IDEA: A list of over 4000 fintech startups and companies
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 3, ""n_platforms"": 1, ""n_products"": 6, ""n_sources"": 7, ""top_similarity"": 0.333}
 EVIDENCE:
@@ -217,7 +217,7 @@ EVIDENCE:
 [card_0d61279f775627ec#c0] (hackernews) Fintech in Chains. Fintech in Chains
 [card_ca4859402f6abaf8#c0] (github) Kaustubh-Natuskar/moreThanFAANGM. This repository contains opportunities for you to apply to more than 400 product base companies(NOT JUST FAANGM) & good start-ups.
 [card_1dc5f0594ee23e07#c1] (github) kuchin/awesome-cto: kuchin/awesome-cto A curated and opinionated list of resources for Chief Technology Officers, with the emphasis on startups stars: 35817
-[card_f066e8d5a42185be#c0] (github) formancehq/ledger. The programmable open source core ledger for fintech",4.0,Existing lists are either not fintech-specific or incomplete. The proposed list of over 4000 fintech startups would fill a gap that current products only partially address.,3.0,No complaints in the evidence; some difference only. Rubric 3.,,,
+[card_f066e8d5a42185be#c0] (github) formancehq/ledger. The programmable open source core ledger for fintech",4.0,Existing lists are either not fintech-specific or incomplete. The proposed list of over 4000 fintech startups would fill a gap that current products only partially address.,3.0,No complaints in the evidence; some difference only. Rubric 3.,3,Fahad,
 card_fdd8dda129bd8594:feasibility,feasibility,"IDEA: A list of over 4000 fintech startups and companies
 PROFILE: skills=java,android; interests=finance; team=3; hours=540; compute=laptop; goal=startup
 FEATURES: {""available_hours"": 540.0, ""complaint_count"": 0, ""compute"": ""laptop"", ""effort_ratio"": 0.111, ""estimated_effort_hours"": 60.0, ""n_platforms"": 1, ""n_sources"": 7, ""needs_gpu"": false, ""skill_match"": 1.0}
@@ -229,7 +229,7 @@ EVIDENCE:
 [card_0d61279f775627ec#c0] (hackernews) Fintech in Chains. Fintech in Chains
 [card_ca4859402f6abaf8#c0] (github) Kaustubh-Natuskar/moreThanFAANGM. This repository contains opportunities for you to apply to more than 400 product base companies(NOT JUST FAANGM) & good start-ups.
 [card_1dc5f0594ee23e07#c1] (github) kuchin/awesome-cto: kuchin/awesome-cto A curated and opinionated list of resources for Chief Technology Officers, with the emphasis on startups stars: 35817
-[card_f066e8d5a42185be#c0] (github) formancehq/ledger. The programmable open source core ledger for fintech",5.0,"With 540 hours, Java/Android skills, and a laptop, building a data collection pipeline, database, and Android UI is well within scope. No special compute or advanced ML is required.",5.0,agree,,,
+[card_f066e8d5a42185be#c0] (github) formancehq/ledger. The programmable open source core ledger for fintech",5.0,"With 540 hours, Java/Android skills, and a laptop, building a data collection pipeline, database, and Android UI is well within scope. No special compute or advanced ML is required.",5.0,agree,5,Fahad,
 card_fdd8dda129bd8594:risk,risk,"IDEA: A list of over 4000 fintech startups and companies
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 1, ""n_sources"": 7, ""personal_data"": false, ""platform_dependency"": false, ""regulated_domain"": false, ""risk_terms"": """"}
 EVIDENCE:
@@ -240,7 +240,7 @@ EVIDENCE:
 [card_0d61279f775627ec#c0] (hackernews) Fintech in Chains. Fintech in Chains
 [card_ca4859402f6abaf8#c0] (github) Kaustubh-Natuskar/moreThanFAANGM. This repository contains opportunities for you to apply to more than 400 product base companies(NOT JUST FAANGM) & good start-ups.
 [card_1dc5f0594ee23e07#c1] (github) kuchin/awesome-cto: kuchin/awesome-cto A curated and opinionated list of resources for Chief Technology Officers, with the emphasis on startups stars: 35817
-[card_f066e8d5a42185be#c0] (github) formancehq/ledger. The programmable open source core ledger for fintech",5.0,"The project involves no personal or sensitive data, operates in an unregulated domain, and does not depend on a single platform’s goodwill. Thus, risk is minimal.",5.0,agree,,,
+[card_f066e8d5a42185be#c0] (github) formancehq/ledger. The programmable open source core ledger for fintech",5.0,"The project involves no personal or sensitive data, operates in an unregulated domain, and does not depend on a single platform’s goodwill. Thus, risk is minimal.",5.0,agree,5,Fahad,
 card_fdd8dda129bd8594:learning,learning,"IDEA: A list of over 4000 fintech startups and companies
 PROFILE: skills=java,android; interests=finance; team=3; hours=540; compute=laptop; goal=startup
 FEATURES: {""complaint_count"": 0, ""goal"": ""startup"", ""interest_overlap"": 0, ""n_platforms"": 1, ""n_sources"": 7, ""new_skills"": 0, ""skill_overlap"": 0}
@@ -252,7 +252,7 @@ EVIDENCE:
 [card_0d61279f775627ec#c0] (hackernews) Fintech in Chains. Fintech in Chains
 [card_ca4859402f6abaf8#c0] (github) Kaustubh-Natuskar/moreThanFAANGM. This repository contains opportunities for you to apply to more than 400 product base companies(NOT JUST FAANGM) & good start-ups.
 [card_1dc5f0594ee23e07#c1] (github) kuchin/awesome-cto: kuchin/awesome-cto A curated and opinionated list of resources for Chief Technology Officers, with the emphasis on startups stars: 35817
-[card_f066e8d5a42185be#c0] (github) formancehq/ledger. The programmable open source core ledger for fintech",5.0,"Developing the app will teach web scraping, database design, API integration, and Android UI development—skills aligned with the student’s interests and that showcase a portfolio-worthy product.",5.0,agree,,,
+[card_f066e8d5a42185be#c0] (github) formancehq/ledger. The programmable open source core ledger for fintech",5.0,"Developing the app will teach web scraping, database design, API integration, and Android UI development—skills aligned with the student’s interests and that showcase a portfolio-worthy product.",5.0,agree,5,Fahad,
 card_b09e0d9d5364f9c7:demand_pain,demand_pain,"IDEA: The Ultimate Guide to Health and Fitness for Busy Entrepreneurs
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 1, ""n_sources"": 7}
 EVIDENCE:
@@ -263,7 +263,7 @@ EVIDENCE:
 [card_99fbd7ddba4b3bd3#c1] (hackernews) Show HN: Finally a health and fitness app that gives you more: Show HN: Finally a health and fitness app that gives you more Hey guys me and my partner have been working for the last year on this project. I quit my job and have been living off my credit cards and overdraft as I am deeply passionate 
 [card_ecf20acfbac3476b#c0] (github) dilshankarunarathne/personalized-fitness-recommender-system. A fitness recommendation system addresses individual fitness needs efficiently by delivering personalized workout and diet plans. It optimizes health journeys, providing tailored guidance and motivation for improved results.
 [card_864ba69460495737#c0] (github) rifqieh/health-and-fitness-app. rifqieh/health-and-fitness-app
-[card_16c4fb688d87a8fb#c0] (github) Dieterbe/awesome-health-fitness-oss. overview of interesting health and fitness OSS/FOSS apps and tools",3.0,"Four independent sources on Hacker News discuss health and fitness guides, but only one platform and no clear recent growth, fitting rubric 3.",3.0,agree,,,
+[card_16c4fb688d87a8fb#c0] (github) Dieterbe/awesome-health-fitness-oss. overview of interesting health and fitness OSS/FOSS apps and tools",3.0,"Four independent sources on Hacker News discuss health and fitness guides, but only one platform and no clear recent growth, fitting rubric 3.",3.0,agree,3,Fahad,
 card_b09e0d9d5364f9c7:competition,competition,"IDEA: The Ultimate Guide to Health and Fitness for Busy Entrepreneurs
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 5, ""n_platforms"": 1, ""n_products"": 6, ""n_sources"": 7, ""top_similarity"": 0.333}
 EVIDENCE:
@@ -274,7 +274,7 @@ EVIDENCE:
 [card_99fbd7ddba4b3bd3#c1] (hackernews) Show HN: Finally a health and fitness app that gives you more: Show HN: Finally a health and fitness app that gives you more Hey guys me and my partner have been working for the last year on this project. I quit my job and have been living off my credit cards and overdraft as I am deeply passionate 
 [card_ecf20acfbac3476b#c0] (github) dilshankarunarathne/personalized-fitness-recommender-system. A fitness recommendation system addresses individual fitness needs efficiently by delivering personalized workout and diet plans. It optimizes health journeys, providing tailored guidance and motivation for improved results.
 [card_864ba69460495737#c0] (github) rifqieh/health-and-fitness-app. rifqieh/health-and-fitness-app
-[card_16c4fb688d87a8fb#c0] (github) Dieterbe/awesome-health-fitness-oss. overview of interesting health and fitness OSS/FOSS apps and tools",4.0,"Evidence shows a few small health‐fitness apps and recommendation systems, but no dominant product; rubric 4.",2.0,Five close products for the same users: several active competitors. Rubric 2.,,,
+[card_16c4fb688d87a8fb#c0] (github) Dieterbe/awesome-health-fitness-oss. overview of interesting health and fitness OSS/FOSS apps and tools",4.0,"Evidence shows a few small health‐fitness apps and recommendation systems, but no dominant product; rubric 4.",2.0,Five close products for the same users: several active competitors. Rubric 2.,2,Fahad,
 card_b09e0d9d5364f9c7:differentiation,differentiation,"IDEA: The Ultimate Guide to Health and Fitness for Busy Entrepreneurs
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 5, ""n_platforms"": 1, ""n_products"": 6, ""n_sources"": 7, ""top_similarity"": 0.333}
 EVIDENCE:
@@ -285,7 +285,7 @@ EVIDENCE:
 [card_99fbd7ddba4b3bd3#c1] (hackernews) Show HN: Finally a health and fitness app that gives you more: Show HN: Finally a health and fitness app that gives you more Hey guys me and my partner have been working for the last year on this project. I quit my job and have been living off my credit cards and overdraft as I am deeply passionate 
 [card_ecf20acfbac3476b#c0] (github) dilshankarunarathne/personalized-fitness-recommender-system. A fitness recommendation system addresses individual fitness needs efficiently by delivering personalized workout and diet plans. It optimizes health journeys, providing tailored guidance and motivation for improved results.
 [card_864ba69460495737#c0] (github) rifqieh/health-and-fitness-app. rifqieh/health-and-fitness-app
-[card_16c4fb688d87a8fb#c0] (github) Dieterbe/awesome-health-fitness-oss. overview of interesting health and fitness OSS/FOSS apps and tools",5.0,"Sources highlight a lack of personalized guidance for entrepreneurs, a documented gap not addressed by existing products; rubric 5.",3.0,complaint_count 0: the gap is not documented. Rubric 3 at most.,,,
+[card_16c4fb688d87a8fb#c0] (github) Dieterbe/awesome-health-fitness-oss. overview of interesting health and fitness OSS/FOSS apps and tools",5.0,"Sources highlight a lack of personalized guidance for entrepreneurs, a documented gap not addressed by existing products; rubric 5.",3.0,complaint_count 0: the gap is not documented. Rubric 3 at most.,3,Fahad,
 card_b09e0d9d5364f9c7:feasibility,feasibility,"IDEA: The Ultimate Guide to Health and Fitness for Busy Entrepreneurs
 PROFILE: skills=python,react; interests=productivity; team=2; hours=240; compute=laptop; goal=portfolio
 FEATURES: {""available_hours"": 240.0, ""complaint_count"": 0, ""compute"": ""laptop"", ""effort_ratio"": 0.25, ""estimated_effort_hours"": 60.0, ""n_platforms"": 1, ""n_sources"": 7, ""needs_gpu"": false, ""skill_match"": 1.0}
@@ -297,7 +297,7 @@ EVIDENCE:
 [card_99fbd7ddba4b3bd3#c1] (hackernews) Show HN: Finally a health and fitness app that gives you more: Show HN: Finally a health and fitness app that gives you more Hey guys me and my partner have been working for the last year on this project. I quit my job and have been living off my credit cards and overdraft as I am deeply passionate 
 [card_ecf20acfbac3476b#c0] (github) dilshankarunarathne/personalized-fitness-recommender-system. A fitness recommendation system addresses individual fitness needs efficiently by delivering personalized workout and diet plans. It optimizes health journeys, providing tailored guidance and motivation for improved results.
 [card_864ba69460495737#c0] (github) rifqieh/health-and-fitness-app. rifqieh/health-and-fitness-app
-[card_16c4fb688d87a8fb#c0] (github) Dieterbe/awesome-health-fitness-oss. overview of interesting health and fitness OSS/FOSS apps and tools",5.0,Project can be built with Python/React in <120h on a laptop; skills match and no special compute; rubric 5.,5.0,agree,,,
+[card_16c4fb688d87a8fb#c0] (github) Dieterbe/awesome-health-fitness-oss. overview of interesting health and fitness OSS/FOSS apps and tools",5.0,Project can be built with Python/React in <120h on a laptop; skills match and no special compute; rubric 5.,5.0,agree,5,Fahad,
 card_7d976894c883d78e:demand_pain,demand_pain,"IDEA: Mirraa: AI Interviewer for Recruiters & Hiring Teams
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 2, ""n_sources"": 7}
 EVIDENCE:
@@ -305,7 +305,7 @@ EVIDENCE:
 [card_04ec146d96c898af#c1] (producthunt) Talenry: Talenry Agentic Suite for Recruitment and Hiring An AI career agent that finds matching jobs, tailors your resume and cover letter to each one, applies with your approval, emails recruiters and hiring managers directly, tracks replies and runs voice mock interviews, with E-Verify and visa s
 [card_e862085231dd1713#c0] (github) interviewstreet/hiring-agent. AI agent to evaluate and score resumes.
 [card_8663ef6682048acd#c1] (producthunt) Haira: Haira AI resume screening, phone screens and video interviews Haira runs your first round of hiring. Build the job description with AI, rank every resume against it, and let an AI phone screen and an AI video interview with follow-up questions handle the first conversations. Each candidate ge
-[card_a336997bdbdc312d#c0] (github) FoloUp/FoloUp. 💼 Your own AI-powered voice interviewer for hiring.",5.0,"Multiple recent producthunt posts and GitHub projects demonstrate a recurring need for AI‐powered screening, phone and video interviews, indicating strong demand.",5.0,agree,,,
+[card_a336997bdbdc312d#c0] (github) FoloUp/FoloUp. 💼 Your own AI-powered voice interviewer for hiring.",5.0,"Multiple recent producthunt posts and GitHub projects demonstrate a recurring need for AI‐powered screening, phone and video interviews, indicating strong demand.",5.0,agree,5,Fahad,
 card_7d976894c883d78e:competition,competition,"IDEA: Mirraa: AI Interviewer for Recruiters & Hiring Teams
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 5, ""n_platforms"": 2, ""n_products"": 5, ""n_sources"": 7, ""top_similarity"": 0.5}
 EVIDENCE:
@@ -313,7 +313,7 @@ EVIDENCE:
 [card_04ec146d96c898af#c1] (producthunt) Talenry: Talenry Agentic Suite for Recruitment and Hiring An AI career agent that finds matching jobs, tailors your resume and cover letter to each one, applies with your approval, emails recruiters and hiring managers directly, tracks replies and runs voice mock interviews, with E-Verify and visa s
 [card_e862085231dd1713#c0] (github) interviewstreet/hiring-agent. AI agent to evaluate and score resumes.
 [card_8663ef6682048acd#c1] (producthunt) Haira: Haira AI resume screening, phone screens and video interviews Haira runs your first round of hiring. Build the job description with AI, rank every resume against it, and let an AI phone screen and an AI video interview with follow-up questions handle the first conversations. Each candidate ge
-[card_a336997bdbdc312d#c0] (github) FoloUp/FoloUp. 💼 Your own AI-powered voice interviewer for hiring.",2.0,"Several active AI interview tools exist (HRthroo, Haira, Talenry), creating moderate competition for a new entrant.",2.0,agree,,,
+[card_a336997bdbdc312d#c0] (github) FoloUp/FoloUp. 💼 Your own AI-powered voice interviewer for hiring.",2.0,"Several active AI interview tools exist (HRthroo, Haira, Talenry), creating moderate competition for a new entrant.",2.0,agree,2,Fahad,
 card_7d976894c883d78e:differentiation,differentiation,"IDEA: Mirraa: AI Interviewer for Recruiters & Hiring Teams
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 5, ""n_platforms"": 2, ""n_products"": 5, ""n_sources"": 7, ""top_similarity"": 0.5}
 EVIDENCE:
@@ -321,7 +321,7 @@ EVIDENCE:
 [card_04ec146d96c898af#c1] (producthunt) Talenry: Talenry Agentic Suite for Recruitment and Hiring An AI career agent that finds matching jobs, tailors your resume and cover letter to each one, applies with your approval, emails recruiters and hiring managers directly, tracks replies and runs voice mock interviews, with E-Verify and visa s
 [card_e862085231dd1713#c0] (github) interviewstreet/hiring-agent. AI agent to evaluate and score resumes.
 [card_8663ef6682048acd#c1] (producthunt) Haira: Haira AI resume screening, phone screens and video interviews Haira runs your first round of hiring. Build the job description with AI, rank every resume against it, and let an AI phone screen and an AI video interview with follow-up questions handle the first conversations. Each candidate ge
-[card_a336997bdbdc312d#c0] (github) FoloUp/FoloUp. 💼 Your own AI-powered voice interviewer for hiring.",2.0,Existing products already cover the core features; no clear documented gap or unique value proposition is evident.,2.0,agree,,,
+[card_a336997bdbdc312d#c0] (github) FoloUp/FoloUp. 💼 Your own AI-powered voice interviewer for hiring.",2.0,Existing products already cover the core features; no clear documented gap or unique value proposition is evident.,2.0,agree,2,Jahanzaeb,
 card_7d976894c883d78e:feasibility,feasibility,"IDEA: Mirraa: AI Interviewer for Recruiters & Hiring Teams
 PROFILE: skills=python,react; interests=productivity; team=2; hours=240; compute=laptop; goal=portfolio
 FEATURES: {""available_hours"": 240.0, ""complaint_count"": 0, ""compute"": ""laptop"", ""effort_ratio"": 0.458, ""estimated_effort_hours"": 110.0, ""n_platforms"": 2, ""n_sources"": 7, ""needs_gpu"": false, ""skill_match"": 1.0}
@@ -330,7 +330,7 @@ EVIDENCE:
 [card_04ec146d96c898af#c1] (producthunt) Talenry: Talenry Agentic Suite for Recruitment and Hiring An AI career agent that finds matching jobs, tailors your resume and cover letter to each one, applies with your approval, emails recruiters and hiring managers directly, tracks replies and runs voice mock interviews, with E-Verify and visa s
 [card_e862085231dd1713#c0] (github) interviewstreet/hiring-agent. AI agent to evaluate and score resumes.
 [card_8663ef6682048acd#c1] (producthunt) Haira: Haira AI resume screening, phone screens and video interviews Haira runs your first round of hiring. Build the job description with AI, rank every resume against it, and let an AI phone screen and an AI video interview with follow-up questions handle the first conversations. Each candidate ge
-[card_a336997bdbdc312d#c0] (github) FoloUp/FoloUp. 💼 Your own AI-powered voice interviewer for hiring.",4.0,"With Python and React skills, 240 hours, and a laptop, building a prototype using LLM APIs is feasible and aligns with the student’s resources.",5.0,Effort ratio 0.458 is under half the hours and skills match: anchor 5 (borderline).,,,
+[card_a336997bdbdc312d#c0] (github) FoloUp/FoloUp. 💼 Your own AI-powered voice interviewer for hiring.",4.0,"With Python and React skills, 240 hours, and a laptop, building a prototype using LLM APIs is feasible and aligns with the student’s resources.",5.0,Effort ratio 0.458 is under half the hours and skills match: anchor 5 (borderline).,5,Jahanzaeb,
 card_7d976894c883d78e:risk,risk,"IDEA: Mirraa: AI Interviewer for Recruiters & Hiring Teams
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 2, ""n_sources"": 7, ""personal_data"": false, ""platform_dependency"": false, ""regulated_domain"": false, ""risk_terms"": """"}
 EVIDENCE:
@@ -338,7 +338,7 @@ EVIDENCE:
 [card_04ec146d96c898af#c1] (producthunt) Talenry: Talenry Agentic Suite for Recruitment and Hiring An AI career agent that finds matching jobs, tailors your resume and cover letter to each one, applies with your approval, emails recruiters and hiring managers directly, tracks replies and runs voice mock interviews, with E-Verify and visa s
 [card_e862085231dd1713#c0] (github) interviewstreet/hiring-agent. AI agent to evaluate and score resumes.
 [card_8663ef6682048acd#c1] (producthunt) Haira: Haira AI resume screening, phone screens and video interviews Haira runs your first round of hiring. Build the job description with AI, rank every resume against it, and let an AI phone screen and an AI video interview with follow-up questions handle the first conversations. Each candidate ge
-[card_a336997bdbdc312d#c0] (github) FoloUp/FoloUp. 💼 Your own AI-powered voice interviewer for hiring.",4.0,"The project handles personal data (resumes, interview recordings) but stays within ordinary privacy concerns, not regulated domains.",2.0,"Resumes, interview recordings and automated hiring decisions are sensitive and regulated in places. Rubric 2.",,,
+[card_a336997bdbdc312d#c0] (github) FoloUp/FoloUp. 💼 Your own AI-powered voice interviewer for hiring.",4.0,"The project handles personal data (resumes, interview recordings) but stays within ordinary privacy concerns, not regulated domains.",2.0,"Resumes, interview recordings and automated hiring decisions are sensitive and regulated in places. Rubric 2.",2,Jahanzaeb,
 card_7d976894c883d78e:learning,learning,"IDEA: Mirraa: AI Interviewer for Recruiters & Hiring Teams
 PROFILE: skills=python,react; interests=productivity; team=2; hours=240; compute=laptop; goal=portfolio
 FEATURES: {""complaint_count"": 0, ""goal"": ""portfolio"", ""interest_overlap"": 0, ""n_platforms"": 2, ""n_sources"": 7, ""new_skills"": 0, ""skill_overlap"": 0}
@@ -347,7 +347,7 @@ EVIDENCE:
 [card_04ec146d96c898af#c1] (producthunt) Talenry: Talenry Agentic Suite for Recruitment and Hiring An AI career agent that finds matching jobs, tailors your resume and cover letter to each one, applies with your approval, emails recruiters and hiring managers directly, tracks replies and runs voice mock interviews, with E-Verify and visa s
 [card_e862085231dd1713#c0] (github) interviewstreet/hiring-agent. AI agent to evaluate and score resumes.
 [card_8663ef6682048acd#c1] (producthunt) Haira: Haira AI resume screening, phone screens and video interviews Haira runs your first round of hiring. Build the job description with AI, rank every resume against it, and let an AI phone screen and an AI video interview with follow-up questions handle the first conversations. Each candidate ge
-[card_a336997bdbdc312d#c0] (github) FoloUp/FoloUp. 💼 Your own AI-powered voice interviewer for hiring.",5.0,"Developing an AI interviewer will involve Python backend, React frontend, and LLM integration—skills the student wants and will showcase well in a portfolio.",5.0,agree,,,
+[card_a336997bdbdc312d#c0] (github) FoloUp/FoloUp. 💼 Your own AI-powered voice interviewer for hiring.",5.0,"Developing an AI interviewer will involve Python backend, React frontend, and LLM integration—skills the student wants and will showcase well in a portfolio.",5.0,agree,5,Jahanzaeb,
 card_3c834b14d1a32499:demand_pain,demand_pain,"IDEA: Where is “Who is hiring?” hiring?
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 1, ""n_sources"": 7}
 EVIDENCE:
@@ -358,7 +358,7 @@ EVIDENCE:
 [card_3f93ffb716b5cec2#c1] (hackernews) Ask HN: Who is hiring? (October 2016): Ask HN: Who is hiring? (October 2016) Please lead with the location of the position and include the keywords REMOTE, INTERNS and/or VISA when the corresponding sort of candidate is welcome. When remote work is not an option, please include ONSITE. A one-sentenc
 [card_df5ad236540426ba#c0] (github) rebase-network/who-is-hiring. 这个仓库是由 Rebase 社区创建的,为区块链行业以及其他各行各业的企业和团队提供招聘信息披露机会,所有招聘信息都将在 Rebase 社区的所有媒体上进行发表。这都是免费的!
 [card_e2e552fadf3efc29#c0] (producthunt) HiringNow. AI job agent that finds & apply for jobs before anyone else.
-[card_dfd9fd392ef0c5aa#c0] (github) hacker-job/hacker-job. Play with hackernews' ""who is hiring""",3.0,"Multiple Ask HN posts (five sources) indicate a recurring problem, but all are from the same platform and not recent, fitting the rubric for a score of 3.",3.0,agree,,,
+[card_dfd9fd392ef0c5aa#c0] (github) hacker-job/hacker-job. Play with hackernews' ""who is hiring""",3.0,"Multiple Ask HN posts (five sources) indicate a recurring problem, but all are from the same platform and not recent, fitting the rubric for a score of 3.",3.0,agree,3,Jahanzaeb,
 card_3c834b14d1a32499:competition,competition,"IDEA: Where is “Who is hiring?” hiring?
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 5, ""n_platforms"": 1, ""n_products"": 6, ""n_sources"": 7, ""top_similarity"": 0.5}
 EVIDENCE:
@@ -369,7 +369,7 @@ EVIDENCE:
 [card_3f93ffb716b5cec2#c1] (hackernews) Ask HN: Who is hiring? (October 2016): Ask HN: Who is hiring? (October 2016) Please lead with the location of the position and include the keywords REMOTE, INTERNS and/or VISA when the corresponding sort of candidate is welcome. When remote work is not an option, please include ONSITE. A one-sentenc
 [card_df5ad236540426ba#c0] (github) rebase-network/who-is-hiring. 这个仓库是由 Rebase 社区创建的,为区块链行业以及其他各行各业的企业和团队提供招聘信息披露机会,所有招聘信息都将在 Rebase 社区的所有媒体上进行发表。这都是免费的!
 [card_e2e552fadf3efc29#c0] (producthunt) HiringNow. AI job agent that finds & apply for jobs before anyone else.
-[card_dfd9fd392ef0c5aa#c0] (github) hacker-job/hacker-job. Play with hackernews' ""who is hiring""",3.0,"There are several direct competitors (Show HN map, rebase-network/who-is-hiring, hacker-job/hacker-job) but none appear dominant, matching a score of 3.",2.0,Several open-source direct competitors exist in the evidence. Rubric 2.,,,
+[card_dfd9fd392ef0c5aa#c0] (github) hacker-job/hacker-job. Play with hackernews' ""who is hiring""",3.0,"There are several direct competitors (Show HN map, rebase-network/who-is-hiring, hacker-job/hacker-job) but none appear dominant, matching a score of 3.",2.0,Several open-source direct competitors exist in the evidence. Rubric 2.,2,Jahanzaeb,
 card_3c834b14d1a32499:differentiation,differentiation,"IDEA: Where is “Who is hiring?” hiring?
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 5, ""n_platforms"": 1, ""n_products"": 6, ""n_sources"": 7, ""top_similarity"": 0.5}
 EVIDENCE:
@@ -380,7 +380,7 @@ EVIDENCE:
 [card_3f93ffb716b5cec2#c1] (hackernews) Ask HN: Who is hiring? (October 2016): Ask HN: Who is hiring? (October 2016) Please lead with the location of the position and include the keywords REMOTE, INTERNS and/or VISA when the corresponding sort of candidate is welcome. When remote work is not an option, please include ONSITE. A one-sentenc
 [card_df5ad236540426ba#c0] (github) rebase-network/who-is-hiring. 这个仓库是由 Rebase 社区创建的,为区块链行业以及其他各行各业的企业和团队提供招聘信息披露机会,所有招聘信息都将在 Rebase 社区的所有媒体上进行发表。这都是免费的!
 [card_e2e552fadf3efc29#c0] (producthunt) HiringNow. AI job agent that finds & apply for jobs before anyone else.
-[card_dfd9fd392ef0c5aa#c0] (github) hacker-job/hacker-job. Play with hackernews' ""who is hiring""",2.0,"The idea may offer a map view, but evidence does not clearly show a documented gap; it appears to be a minor difference from existing tools, warranting a score of 2.",2.0,agree,,,
+[card_dfd9fd392ef0c5aa#c0] (github) hacker-job/hacker-job. Play with hackernews' ""who is hiring""",2.0,"The idea may offer a map view, but evidence does not clearly show a documented gap; it appears to be a minor difference from existing tools, warranting a score of 2.",2.0,agree,2,Jahanzaeb,
 card_3c834b14d1a32499:feasibility,feasibility,"IDEA: Where is “Who is hiring?” hiring?
 PROFILE: skills=java,android; interests=finance; team=3; hours=540; compute=laptop; goal=startup
 FEATURES: {""available_hours"": 540.0, ""complaint_count"": 0, ""compute"": ""laptop"", ""effort_ratio"": 0.111, ""estimated_effort_hours"": 60.0, ""n_platforms"": 1, ""n_sources"": 7, ""needs_gpu"": false, ""skill_match"": 1.0}
@@ -392,7 +392,7 @@ EVIDENCE:
 [card_3f93ffb716b5cec2#c1] (hackernews) Ask HN: Who is hiring? (October 2016): Ask HN: Who is hiring? (October 2016) Please lead with the location of the position and include the keywords REMOTE, INTERNS and/or VISA when the corresponding sort of candidate is welcome. When remote work is not an option, please include ONSITE. A one-sentenc
 [card_df5ad236540426ba#c0] (github) rebase-network/who-is-hiring. 这个仓库是由 Rebase 社区创建的,为区块链行业以及其他各行各业的企业和团队提供招聘信息披露机会,所有招聘信息都将在 Rebase 社区的所有媒体上进行发表。这都是免费的!
 [card_e2e552fadf3efc29#c0] (producthunt) HiringNow. AI job agent that finds & apply for jobs before anyone else.
-[card_dfd9fd392ef0c5aa#c0] (github) hacker-job/hacker-job. Play with hackernews' ""who is hiring""",4.0,"With 540 hours, a Java/Android skill set, and laptop compute, building a map-based hiring tool is feasible within about 75% of the available hours, fitting a score of 4.",4.0,agree,,,
+[card_dfd9fd392ef0c5aa#c0] (github) hacker-job/hacker-job. Play with hackernews' ""who is hiring""",4.0,"With 540 hours, a Java/Android skill set, and laptop compute, building a map-based hiring tool is feasible within about 75% of the available hours, fitting a score of 4.",4.0,agree,4,Jahanzaeb,
 card_3c834b14d1a32499:risk,risk,"IDEA: Where is “Who is hiring?” hiring?
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 1, ""n_sources"": 7, ""personal_data"": false, ""platform_dependency"": false, ""regulated_domain"": false, ""risk_terms"": """"}
 EVIDENCE:
@@ -403,7 +403,7 @@ EVIDENCE:
 [card_3f93ffb716b5cec2#c1] (hackernews) Ask HN: Who is hiring? (October 2016): Ask HN: Who is hiring? (October 2016) Please lead with the location of the position and include the keywords REMOTE, INTERNS and/or VISA when the corresponding sort of candidate is welcome. When remote work is not an option, please include ONSITE. A one-sentenc
 [card_df5ad236540426ba#c0] (github) rebase-network/who-is-hiring. 这个仓库是由 Rebase 社区创建的,为区块链行业以及其他各行各业的企业和团队提供招聘信息披露机会,所有招聘信息都将在 Rebase 社区的所有媒体上进行发表。这都是免费的!
 [card_e2e552fadf3efc29#c0] (producthunt) HiringNow. AI job agent that finds & apply for jobs before anyone else.
-[card_dfd9fd392ef0c5aa#c0] (github) hacker-job/hacker-job. Play with hackernews' ""who is hiring""",5.0,"The project uses publicly available job data, involves no sensitive personal data, and does not rely on a single platform’s goodwill, indicating minimal risk (score 5).",4.0,"Depends on one platform's data (HN 'Who is hiring'). Rubric 4, not 5.",,,
+[card_dfd9fd392ef0c5aa#c0] (github) hacker-job/hacker-job. Play with hackernews' ""who is hiring""",5.0,"The project uses publicly available job data, involves no sensitive personal data, and does not rely on a single platform’s goodwill, indicating minimal risk (score 5).",4.0,"Depends on one platform's data (HN 'Who is hiring'). Rubric 4, not 5.",4,Jahanzaeb,
 card_3c834b14d1a32499:learning,learning,"IDEA: Where is “Who is hiring?” hiring?
 PROFILE: skills=java,android; interests=finance; team=3; hours=540; compute=laptop; goal=startup
 FEATURES: {""complaint_count"": 0, ""goal"": ""startup"", ""interest_overlap"": 0, ""n_platforms"": 1, ""n_sources"": 7, ""new_skills"": 0, ""skill_overlap"": 0}
@@ -415,7 +415,7 @@ EVIDENCE:
 [card_3f93ffb716b5cec2#c1] (hackernews) Ask HN: Who is hiring? (October 2016): Ask HN: Who is hiring? (October 2016) Please lead with the location of the position and include the keywords REMOTE, INTERNS and/or VISA when the corresponding sort of candidate is welcome. When remote work is not an option, please include ONSITE. A one-sentenc
 [card_df5ad236540426ba#c0] (github) rebase-network/who-is-hiring. 这个仓库是由 Rebase 社区创建的,为区块链行业以及其他各行各业的企业和团队提供招聘信息披露机会,所有招聘信息都将在 Rebase 社区的所有媒体上进行发表。这都是免费的!
 [card_e2e552fadf3efc29#c0] (producthunt) HiringNow. AI job agent that finds & apply for jobs before anyone else.
-[card_dfd9fd392ef0c5aa#c0] (github) hacker-job/hacker-job. Play with hackernews' ""who is hiring""",4.0,"The project aligns with the student’s Java/Android skills while adding new skills in mapping and data integration, matching interests and adding one new skill (score 4).",3.0,No overlap with finance interests. Rubric 3.,,,
+[card_dfd9fd392ef0c5aa#c0] (github) hacker-job/hacker-job. Play with hackernews' ""who is hiring""",4.0,"The project aligns with the student’s Java/Android skills while adding new skills in mapping and data integration, matching interests and adding one new skill (score 4).",3.0,No overlap with finance interests. Rubric 3.,3,Jahanzaeb,
 card_6c6b3688d674884a:demand_pain,demand_pain,"IDEA: Protect student privacy: ban eproctoring
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 2, ""n_sources"": 7}
 EVIDENCE:
@@ -425,7 +425,7 @@ EVIDENCE:
 [card_60921804d8a69664#c0] (hackernews) EU age verification app to ban any Android system not licensed by Google. EU age verification app to ban any Android system not licensed by Google
 [card_9ab85c4362a24f09#c0] (hackernews) Denmark's government aims to ban access to social media for children under 15. Denmark's government aims to ban access to social media for children under 15
 [card_ff5b02d1d503fff6#c1] (github) lissy93/personal-security-checklist: lissy93/personal-security-checklist 🔒 A compiled checklist of 300+ tips for protecting digital security and privacy in 2026 stars: 22929
-[card_b18204aeac441917#c0] (producthunt) Fompi. Personal security & privacy companion that calls out risks",1.0,"Only one source (HackerNews article) reports student data being shared without consent, indicating a pain but lacking multiple independent confirmations.",2.0,Seven sources on two platforms mention the topic; pain is real but not recurring in the evidence. Rubric 2.,,,
+[card_b18204aeac441917#c0] (producthunt) Fompi. Personal security & privacy companion that calls out risks",1.0,"Only one source (HackerNews article) reports student data being shared without consent, indicating a pain but lacking multiple independent confirmations.",2.0,Seven sources on two platforms mention the topic; pain is real but not recurring in the evidence. Rubric 2.,2,Jahanzaeb,
 card_6c6b3688d674884a:competition,competition,"IDEA: Protect student privacy: ban eproctoring
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 0, ""n_platforms"": 2, ""n_products"": 6, ""n_sources"": 7, ""top_similarity"": 0.2}
 EVIDENCE:
@@ -435,7 +435,7 @@ EVIDENCE:
 [card_60921804d8a69664#c0] (hackernews) EU age verification app to ban any Android system not licensed by Google. EU age verification app to ban any Android system not licensed by Google
 [card_9ab85c4362a24f09#c0] (hackernews) Denmark's government aims to ban access to social media for children under 15. Denmark's government aims to ban access to social media for children under 15
 [card_ff5b02d1d503fff6#c1] (github) lissy93/personal-security-checklist: lissy93/personal-security-checklist 🔒 A compiled checklist of 300+ tips for protecting digital security and privacy in 2026 stars: 22929
-[card_b18204aeac441917#c0] (producthunt) Fompi. Personal security & privacy companion that calls out risks",4.0,"Only one small competitor (Fompi) is documented; no dominant product exists, leaving room for a new entrant.",4.0,agree,,,
+[card_b18204aeac441917#c0] (producthunt) Fompi. Personal security & privacy companion that calls out risks",4.0,"Only one small competitor (Fompi) is documented; no dominant product exists, leaving room for a new entrant.",4.0,agree,4,Jahanzaeb,
 card_6c6b3688d674884a:differentiation,differentiation,"IDEA: Protect student privacy: ban eproctoring
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 0, ""n_platforms"": 2, ""n_products"": 6, ""n_sources"": 7, ""top_similarity"": 0.2}
 EVIDENCE:
@@ -445,7 +445,7 @@ EVIDENCE:
 [card_60921804d8a69664#c0] (hackernews) EU age verification app to ban any Android system not licensed by Google. EU age verification app to ban any Android system not licensed by Google
 [card_9ab85c4362a24f09#c0] (hackernews) Denmark's government aims to ban access to social media for children under 15. Denmark's government aims to ban access to social media for children under 15
 [card_ff5b02d1d503fff6#c1] (github) lissy93/personal-security-checklist: lissy93/personal-security-checklist 🔒 A compiled checklist of 300+ tips for protecting digital security and privacy in 2026 stars: 22929
-[card_b18204aeac441917#c0] (producthunt) Fompi. Personal security & privacy companion that calls out risks",3.0,"Existing privacy tools focus on data protection, not specifically banning e‐proctoring, creating a partial gap.",3.0,agree,,,
+[card_b18204aeac441917#c0] (producthunt) Fompi. Personal security & privacy companion that calls out risks",3.0,"Existing privacy tools focus on data protection, not specifically banning e‐proctoring, creating a partial gap.",3.0,agree,3,Jahanzaeb,
 card_6c6b3688d674884a:feasibility,feasibility,"IDEA: Protect student privacy: ban eproctoring
 PROFILE: skills=python,react; interests=productivity; team=2; hours=240; compute=laptop; goal=portfolio
 FEATURES: {""available_hours"": 240.0, ""complaint_count"": 0, ""compute"": ""laptop"", ""effort_ratio"": 0.25, ""estimated_effort_hours"": 60.0, ""n_platforms"": 2, ""n_sources"": 7, ""needs_gpu"": false, ""skill_match"": 1.0}
@@ -456,7 +456,7 @@ EVIDENCE:
 [card_60921804d8a69664#c0] (hackernews) EU age verification app to ban any Android system not licensed by Google. EU age verification app to ban any Android system not licensed by Google
 [card_9ab85c4362a24f09#c0] (hackernews) Denmark's government aims to ban access to social media for children under 15. Denmark's government aims to ban access to social media for children under 15
 [card_ff5b02d1d503fff6#c1] (github) lissy93/personal-security-checklist: lissy93/personal-security-checklist 🔒 A compiled checklist of 300+ tips for protecting digital security and privacy in 2026 stars: 22929
-[card_b18204aeac441917#c0] (producthunt) Fompi. Personal security & privacy companion that calls out risks",3.0,"With 240 hours, Python and React skills, a browser‐extension prototype is achievable on a laptop, though some skill gaps may exist.",4.0,Effort ratio 0.25 with matching skills; a browser extension is modest. Rubric 4.,,,
+[card_b18204aeac441917#c0] (producthunt) Fompi. Personal security & privacy companion that calls out risks",3.0,"With 240 hours, Python and React skills, a browser‐extension prototype is achievable on a laptop, though some skill gaps may exist.",4.0,Effort ratio 0.25 with matching skills; a browser extension is modest. Rubric 4.,4,Jahanzaeb,
 card_6c6b3688d674884a:risk,risk,"IDEA: Protect student privacy: ban eproctoring
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 2, ""n_sources"": 7, ""personal_data"": false, ""platform_dependency"": false, ""regulated_domain"": false, ""risk_terms"": """"}
 EVIDENCE:
@@ -466,7 +466,7 @@ EVIDENCE:
 [card_60921804d8a69664#c0] (hackernews) EU age verification app to ban any Android system not licensed by Google. EU age verification app to ban any Android system not licensed by Google
 [card_9ab85c4362a24f09#c0] (hackernews) Denmark's government aims to ban access to social media for children under 15. Denmark's government aims to ban access to social media for children under 15
 [card_ff5b02d1d503fff6#c1] (github) lissy93/personal-security-checklist: lissy93/personal-security-checklist 🔒 A compiled checklist of 300+ tips for protecting digital security and privacy in 2026 stars: 22929
-[card_b18204aeac441917#c0] (producthunt) Fompi. Personal security & privacy companion that calls out risks",2.0,"Blocking e‐proctoring could violate school or platform terms, posing legal and compliance risks.",2.0,agree,,,
+[card_b18204aeac441917#c0] (producthunt) Fompi. Personal security & privacy companion that calls out risks",2.0,"Blocking e‐proctoring could violate school or platform terms, posing legal and compliance risks.",2.0,agree,2,Jahanzaeb,
 card_6c6b3688d674884a:learning,learning,"IDEA: Protect student privacy: ban eproctoring
 PROFILE: skills=python,react; interests=productivity; team=2; hours=240; compute=laptop; goal=portfolio
 FEATURES: {""complaint_count"": 0, ""goal"": ""portfolio"", ""interest_overlap"": 0, ""n_platforms"": 2, ""n_sources"": 7, ""new_skills"": 0, ""skill_overlap"": 0}
@@ -477,7 +477,7 @@ EVIDENCE:
 [card_60921804d8a69664#c0] (hackernews) EU age verification app to ban any Android system not licensed by Google. EU age verification app to ban any Android system not licensed by Google
 [card_9ab85c4362a24f09#c0] (hackernews) Denmark's government aims to ban access to social media for children under 15. Denmark's government aims to ban access to social media for children under 15
 [card_ff5b02d1d503fff6#c1] (github) lissy93/personal-security-checklist: lissy93/personal-security-checklist 🔒 A compiled checklist of 300+ tips for protecting digital security and privacy in 2026 stars: 22929
-[card_b18204aeac441917#c0] (producthunt) Fompi. Personal security & privacy companion that calls out risks",5.0,"The project will teach web‐extension development, security practices, and product design—skills aligned with the student’s interests and portfolio goals.",4.0,No interest overlap recorded; adds new skills. Rubric 4.,,,
+[card_b18204aeac441917#c0] (producthunt) Fompi. Personal security & privacy companion that calls out risks",5.0,"The project will teach web‐extension development, security practices, and product design—skills aligned with the student’s interests and portfolio goals.",4.0,No interest overlap recorded; adds new skills. Rubric 4.,4,Jahanzaeb,
 card_38419cbf645f6cee:demand_pain,demand_pain,"IDEA: Everybody’s home. No one’s coming over
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 3, ""n_sources"": 7}
 EVIDENCE:
@@ -488,7 +488,7 @@ EVIDENCE:
 [card_8a482861afffe249#c0] (hackernews) Let Snowden Come Home. Let Snowden Come Home
 [card_8a2646c78a048241#c1] (github) bcakmakoglu/vue-flow: bcakmakoglu/vue-flow Vue Flow has a new home! We just joind xyflow and you can find us over there from now on. stars: 6933
 [card_9c5479d3a7d27609#c1] (producthunt) Livion: Livion Find a home that likes you back Find a new place to call home, your people, a roommate or a tenant, without the endless hunting. Tell Livion once what you need and how you want to live. It shows you who and what fits, and why. When both sides say yes, you chat, plan a viewing and deci
-[card_c1d41797db2d8aae#c1] (producthunt) Hoy for Mac: Hoy for Mac Walkie-talkie meets AirDrop meets Messages Hoy puts your people in your Mac's menu bar, on top of everything you do. Drop a file on a face. Hold to talk, and Hoy writes it down as you speak. Show your screen. Hand over a to-do. Every face is a channel, with one person or a g",1.0,"Only one producthunt listing indicates a need to find a home, but no multiple independent sources or recent posts. The pain is not strongly evidenced.",1.0,agree,,,
+[card_c1d41797db2d8aae#c1] (producthunt) Hoy for Mac: Hoy for Mac Walkie-talkie meets AirDrop meets Messages Hoy puts your people in your Mac's menu bar, on top of everything you do. Drop a file on a face. Hold to talk, and Hoy writes it down as you speak. Show your screen. Hand over a to-do. Every face is a channel, with one person or a g",1.0,"Only one producthunt listing indicates a need to find a home, but no multiple independent sources or recent posts. The pain is not strongly evidenced.",1.0,agree,1,Jahanzaeb,
 card_38419cbf645f6cee:competition,competition,"IDEA: Everybody’s home. No one’s coming over
 FEATURES: {""complaint_count"": 0, ""duplicate_product"": ""Hoy for Mac: Hoy for Mac Walkie-talkie meets AirDrop meets Messages Hoy puts you"", ""n_close_products"": 3, ""n_platforms"": 3, ""n_products"": 6, ""n_sources"": 7, ""top_similarity"": 0.6}
 EVIDENCE:
@@ -499,7 +499,7 @@ EVIDENCE:
 [card_8a482861afffe249#c0] (hackernews) Let Snowden Come Home. Let Snowden Come Home
 [card_8a2646c78a048241#c1] (github) bcakmakoglu/vue-flow: bcakmakoglu/vue-flow Vue Flow has a new home! We just joind xyflow and you can find us over there from now on. stars: 6933
 [card_9c5479d3a7d27609#c1] (producthunt) Livion: Livion Find a home that likes you back Find a new place to call home, your people, a roommate or a tenant, without the endless hunting. Tell Livion once what you need and how you want to live. It shows you who and what fits, and why. When both sides say yes, you chat, plan a viewing and deci
-[card_c1d41797db2d8aae#c1] (producthunt) Hoy for Mac: Hoy for Mac Walkie-talkie meets AirDrop meets Messages Hoy puts your people in your Mac's menu bar, on top of everything you do. Drop a file on a face. Hold to talk, and Hoy writes it down as you speak. Show your screen. Hand over a to-do. Every face is a channel, with one person or a g",4.0,"Livion appears to be a small, active competitor in the home search space, with no dominant players. No large star count or funding noted.",2.0,A duplicate product is named in the features. Rubric 2.,,,
+[card_c1d41797db2d8aae#c1] (producthunt) Hoy for Mac: Hoy for Mac Walkie-talkie meets AirDrop meets Messages Hoy puts your people in your Mac's menu bar, on top of everything you do. Drop a file on a face. Hold to talk, and Hoy writes it down as you speak. Show your screen. Hand over a to-do. Every face is a channel, with one person or a g",4.0,"Livion appears to be a small, active competitor in the home search space, with no dominant players. No large star count or funding noted.",2.0,A duplicate product is named in the features. Rubric 2.,2,Jahanzaeb,
 card_38419cbf645f6cee:differentiation,differentiation,"IDEA: Everybody’s home. No one’s coming over
 FEATURES: {""complaint_count"": 0, ""duplicate_product"": ""Hoy for Mac: Hoy for Mac Walkie-talkie meets AirDrop meets Messages Hoy puts you"", ""n_close_products"": 3, ""n_platforms"": 3, ""n_products"": 6, ""n_sources"": 7, ""top_similarity"": 0.6}
 EVIDENCE:
@@ -510,7 +510,7 @@ EVIDENCE:
 [card_8a482861afffe249#c0] (hackernews) Let Snowden Come Home. Let Snowden Come Home
 [card_8a2646c78a048241#c1] (github) bcakmakoglu/vue-flow: bcakmakoglu/vue-flow Vue Flow has a new home! We just joind xyflow and you can find us over there from now on. stars: 6933
 [card_9c5479d3a7d27609#c1] (producthunt) Livion: Livion Find a home that likes you back Find a new place to call home, your people, a roommate or a tenant, without the endless hunting. Tell Livion once what you need and how you want to live. It shows you who and what fits, and why. When both sides say yes, you chat, plan a viewing and deci
-[card_c1d41797db2d8aae#c1] (producthunt) Hoy for Mac: Hoy for Mac Walkie-talkie meets AirDrop meets Messages Hoy puts your people in your Mac's menu bar, on top of everything you do. Drop a file on a face. Hold to talk, and Hoy writes it down as you speak. Show your screen. Hand over a to-do. Every face is a channel, with one person or a g",1.0,The idea seems very similar to Livion; no clear gap or unique feature is documented.,1.0,agree,,,
+[card_c1d41797db2d8aae#c1] (producthunt) Hoy for Mac: Hoy for Mac Walkie-talkie meets AirDrop meets Messages Hoy puts your people in your Mac's menu bar, on top of everything you do. Drop a file on a face. Hold to talk, and Hoy writes it down as you speak. Show your screen. Hand over a to-do. Every face is a channel, with one person or a g",1.0,The idea seems very similar to Livion; no clear gap or unique feature is documented.,1.0,agree,1,Jahanzaeb,
 card_38419cbf645f6cee:feasibility,feasibility,"IDEA: Everybody’s home. No one’s coming over
 PROFILE: skills=python,ml,pytorch; interests=ai,health; team=2; hours=640; compute=free_gpu; goal=startup
 FEATURES: {""available_hours"": 640.0, ""complaint_count"": 0, ""compute"": ""free_gpu"", ""effort_ratio"": 0.094, ""estimated_effort_hours"": 60.0, ""n_platforms"": 3, ""n_sources"": 7, ""needs_gpu"": false, ""skill_match"": 1.0}
@@ -522,7 +522,7 @@ EVIDENCE:
 [card_8a482861afffe249#c0] (hackernews) Let Snowden Come Home. Let Snowden Come Home
 [card_8a2646c78a048241#c1] (github) bcakmakoglu/vue-flow: bcakmakoglu/vue-flow Vue Flow has a new home! We just joind xyflow and you can find us over there from now on. stars: 6933
 [card_9c5479d3a7d27609#c1] (producthunt) Livion: Livion Find a home that likes you back Find a new place to call home, your people, a roommate or a tenant, without the endless hunting. Tell Livion once what you need and how you want to live. It shows you who and what fits, and why. When both sides say yes, you chat, plan a viewing and deci
-[card_c1d41797db2d8aae#c1] (producthunt) Hoy for Mac: Hoy for Mac Walkie-talkie meets AirDrop meets Messages Hoy puts your people in your Mac's menu bar, on top of everything you do. Drop a file on a face. Hold to talk, and Hoy writes it down as you speak. Show your screen. Hand over a to-do. Every face is a channel, with one person or a g",5.0,"With 640 hours, Python, ML, PyTorch skills, and free GPU, building a prototype of a home search platform is feasible within the time and compute constraints.",5.0,agree,,,
+[card_c1d41797db2d8aae#c1] (producthunt) Hoy for Mac: Hoy for Mac Walkie-talkie meets AirDrop meets Messages Hoy puts your people in your Mac's menu bar, on top of everything you do. Drop a file on a face. Hold to talk, and Hoy writes it down as you speak. Show your screen. Hand over a to-do. Every face is a channel, with one person or a g",5.0,"With 640 hours, Python, ML, PyTorch skills, and free GPU, building a prototype of a home search platform is feasible within the time and compute constraints.",5.0,agree,5,Jahanzaeb,
 card_38419cbf645f6cee:risk,risk,"IDEA: Everybody’s home. No one’s coming over
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 3, ""n_sources"": 7, ""personal_data"": false, ""platform_dependency"": false, ""regulated_domain"": false, ""risk_terms"": """"}
 EVIDENCE:
@@ -533,7 +533,7 @@ EVIDENCE:
 [card_8a482861afffe249#c0] (hackernews) Let Snowden Come Home. Let Snowden Come Home
 [card_8a2646c78a048241#c1] (github) bcakmakoglu/vue-flow: bcakmakoglu/vue-flow Vue Flow has a new home! We just joind xyflow and you can find us over there from now on. stars: 6933
 [card_9c5479d3a7d27609#c1] (producthunt) Livion: Livion Find a home that likes you back Find a new place to call home, your people, a roommate or a tenant, without the endless hunting. Tell Livion once what you need and how you want to live. It shows you who and what fits, and why. When both sides say yes, you chat, plan a viewing and deci
-[card_c1d41797db2d8aae#c1] (producthunt) Hoy for Mac: Hoy for Mac Walkie-talkie meets AirDrop meets Messages Hoy puts your people in your Mac's menu bar, on top of everything you do. Drop a file on a face. Hold to talk, and Hoy writes it down as you speak. Show your screen. Hand over a to-do. Every face is a channel, with one person or a g",4.0,"The product deals with ordinary personal data (user profiles, listings). No regulated domain or illegal activity.",4.0,agree,,,
+[card_c1d41797db2d8aae#c1] (producthunt) Hoy for Mac: Hoy for Mac Walkie-talkie meets AirDrop meets Messages Hoy puts your people in your Mac's menu bar, on top of everything you do. Drop a file on a face. Hold to talk, and Hoy writes it down as you speak. Show your screen. Hand over a to-do. Every face is a channel, with one person or a g",4.0,"The product deals with ordinary personal data (user profiles, listings). No regulated domain or illegal activity.",4.0,agree,4,Jahanzaeb,
 card_38419cbf645f6cee:learning,learning,"IDEA: Everybody’s home. No one’s coming over
 PROFILE: skills=python,ml,pytorch; interests=ai,health; team=2; hours=640; compute=free_gpu; goal=startup
 FEATURES: {""complaint_count"": 0, ""goal"": ""startup"", ""interest_overlap"": 0, ""n_platforms"": 3, ""n_sources"": 7, ""new_skills"": 0, ""skill_overlap"": 0}
@@ -545,7 +545,7 @@ EVIDENCE:
 [card_8a482861afffe249#c0] (hackernews) Let Snowden Come Home. Let Snowden Come Home
 [card_8a2646c78a048241#c1] (github) bcakmakoglu/vue-flow: bcakmakoglu/vue-flow Vue Flow has a new home! We just joind xyflow and you can find us over there from now on. stars: 6933
 [card_9c5479d3a7d27609#c1] (producthunt) Livion: Livion Find a home that likes you back Find a new place to call home, your people, a roommate or a tenant, without the endless hunting. Tell Livion once what you need and how you want to live. It shows you who and what fits, and why. When both sides say yes, you chat, plan a viewing and deci
-[card_c1d41797db2d8aae#c1] (producthunt) Hoy for Mac: Hoy for Mac Walkie-talkie meets AirDrop meets Messages Hoy puts your people in your Mac's menu bar, on top of everything you do. Drop a file on a face. Hold to talk, and Hoy writes it down as you speak. Show your screen. Hand over a to-do. Every face is a channel, with one person or a g",4.0,"The project will involve AI for matching users to homes, aligning with the student's interests in AI and providing portfolio-worthy work.",4.0,agree,,,
+[card_c1d41797db2d8aae#c1] (producthunt) Hoy for Mac: Hoy for Mac Walkie-talkie meets AirDrop meets Messages Hoy puts your people in your Mac's menu bar, on top of everything you do. Drop a file on a face. Hold to talk, and Hoy writes it down as you speak. Show your screen. Hand over a to-do. Every face is a channel, with one person or a g",4.0,"The project will involve AI for matching users to homes, aligning with the student's interests in AI and providing portfolio-worthy work.",4.0,agree,4,Jahanzaeb,
 card_58a578c81ebed9ea:demand_pain,demand_pain,"IDEA: crxjs/chrome-extension-tools: Build cross-browser extensions with native HMR and zero-config setup
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 2, ""n_sources"": 7}
 EVIDENCE:
@@ -554,7 +554,7 @@ EVIDENCE:
 [card_95d3cfb9e026389a#c0] (github) lxieyang/chrome-extension-boilerplate-react. A Chrome Extensions boilerplate using React 18 and Webpack 5.
 [card_0a33128127f2a7b5#c0] (hackernews) PonyDebugger: Chrome Developer Tools for Native iOS Apps. PonyDebugger: Chrome Developer Tools for Native iOS Apps
 [card_2d2a80afaf496822#c0] (hackernews) Show HN: Little Rat – Chrome extension monitors network calls of all extensions. Hi HN I needed a way to monitor network calls made by chrome extensions so I made a small extension. You can install it by dropping the zip or crx into the extensions page. It'll be on the chrome store whenever/if it ge
-[card_8d7ecb0b37068abe#c0] (github) Jonghakseo/chrome-extension-boilerplate-react-vite. Chrome Extension Boilerplate with React + Vite + Typescript",2.0,"The evidence shows multiple boilerplate projects and frameworks for Chrome extensions, indicating that developers are actively looking for tools to simplify extension development. However, the posts do not explicitly state a recurring pain point; they merely present solutions. Thus, the pain is weak but present, fitting a score of 2.",2.0,agree,,,
+[card_8d7ecb0b37068abe#c0] (github) Jonghakseo/chrome-extension-boilerplate-react-vite. Chrome Extension Boilerplate with React + Vite + Typescript",2.0,"The evidence shows multiple boilerplate projects and frameworks for Chrome extensions, indicating that developers are actively looking for tools to simplify extension development. However, the posts do not explicitly state a recurring pain point; they merely present solutions. Thus, the pain is weak but present, fitting a score of 2.",2.0,agree,2,Jahanzaeb,
 card_58a578c81ebed9ea:competition,competition,"IDEA: crxjs/chrome-extension-tools: Build cross-browser extensions with native HMR and zero-config setup
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 1, ""n_platforms"": 2, ""n_products"": 5, ""n_sources"": 7, ""top_similarity"": 0.312}
 EVIDENCE:
@@ -563,7 +563,7 @@ EVIDENCE:
 [card_95d3cfb9e026389a#c0] (github) lxieyang/chrome-extension-boilerplate-react. A Chrome Extensions boilerplate using React 18 and Webpack 5.
 [card_0a33128127f2a7b5#c0] (hackernews) PonyDebugger: Chrome Developer Tools for Native iOS Apps. PonyDebugger: Chrome Developer Tools for Native iOS Apps
 [card_2d2a80afaf496822#c0] (hackernews) Show HN: Little Rat – Chrome extension monitors network calls of all extensions. Hi HN I needed a way to monitor network calls made by chrome extensions so I made a small extension. You can install it by dropping the zip or crx into the extensions page. It'll be on the chrome store whenever/if it ge
-[card_8d7ecb0b37068abe#c0] (github) Jonghakseo/chrome-extension-boilerplate-react-vite. Chrome Extension Boilerplate with React + Vite + Typescript",2.0,"There are several active competitors such as EmailThis/extension-boilerplate, Plasmo, and chrome-extension-boilerplate-react. None dominate the space, but the presence of multiple tools indicates a competitive environment. This aligns with a score of 2.",2.0,agree,,,
+[card_8d7ecb0b37068abe#c0] (github) Jonghakseo/chrome-extension-boilerplate-react-vite. Chrome Extension Boilerplate with React + Vite + Typescript",2.0,"There are several active competitors such as EmailThis/extension-boilerplate, Plasmo, and chrome-extension-boilerplate-react. None dominate the space, but the presence of multiple tools indicates a competitive environment. This aligns with a score of 2.",2.0,agree,2,Jahanzaeb,
 card_58a578c81ebed9ea:differentiation,differentiation,"IDEA: crxjs/chrome-extension-tools: Build cross-browser extensions with native HMR and zero-config setup
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 1, ""n_platforms"": 2, ""n_products"": 5, ""n_sources"": 7, ""top_similarity"": 0.312}
 EVIDENCE:
@@ -572,7 +572,7 @@ EVIDENCE:
 [card_95d3cfb9e026389a#c0] (github) lxieyang/chrome-extension-boilerplate-react. A Chrome Extensions boilerplate using React 18 and Webpack 5.
 [card_0a33128127f2a7b5#c0] (hackernews) PonyDebugger: Chrome Developer Tools for Native iOS Apps. PonyDebugger: Chrome Developer Tools for Native iOS Apps
 [card_2d2a80afaf496822#c0] (hackernews) Show HN: Little Rat – Chrome extension monitors network calls of all extensions. Hi HN I needed a way to monitor network calls made by chrome extensions so I made a small extension. You can install it by dropping the zip or crx into the extensions page. It'll be on the chrome store whenever/if it ge
-[card_8d7ecb0b37068abe#c0] (github) Jonghakseo/chrome-extension-boilerplate-react-vite. Chrome Extension Boilerplate with React + Vite + Typescript",4.0,"Existing boilerplates and frameworks provide basic scaffolding but lack native HMR and a truly zero‐config setup. The proposed tool would fill this partial gap, offering a clear differentiation that is only partially addressed by current products.",3.0,complaint_count 0: difference not backed by requests. Rubric 3.,,,
+[card_8d7ecb0b37068abe#c0] (github) Jonghakseo/chrome-extension-boilerplate-react-vite. Chrome Extension Boilerplate with React + Vite + Typescript",4.0,"Existing boilerplates and frameworks provide basic scaffolding but lack native HMR and a truly zero‐config setup. The proposed tool would fill this partial gap, offering a clear differentiation that is only partially addressed by current products.",3.0,complaint_count 0: difference not backed by requests. Rubric 3.,3,Jahanzaeb,
 card_58a578c81ebed9ea:feasibility,feasibility,"IDEA: crxjs/chrome-extension-tools: Build cross-browser extensions with native HMR and zero-config setup
 PROFILE: skills=javascript; interests=education; team=1; hours=40; compute=laptop; goal=course_project
 FEATURES: {""available_hours"": 40.0, ""complaint_count"": 0, ""compute"": ""laptop"", ""effort_ratio"": 1.75, ""estimated_effort_hours"": 70.0, ""n_platforms"": 2, ""n_sources"": 7, ""needs_gpu"": false, ""skill_match"": 1.0}
@@ -582,7 +582,7 @@ EVIDENCE:
 [card_95d3cfb9e026389a#c0] (github) lxieyang/chrome-extension-boilerplate-react. A Chrome Extensions boilerplate using React 18 and Webpack 5.
 [card_0a33128127f2a7b5#c0] (hackernews) PonyDebugger: Chrome Developer Tools for Native iOS Apps. PonyDebugger: Chrome Developer Tools for Native iOS Apps
 [card_2d2a80afaf496822#c0] (hackernews) Show HN: Little Rat – Chrome extension monitors network calls of all extensions. Hi HN I needed a way to monitor network calls made by chrome extensions so I made a small extension. You can install it by dropping the zip or crx into the extensions page. It'll be on the chrome store whenever/if it ge
-[card_8d7ecb0b37068abe#c0] (github) Jonghakseo/chrome-extension-boilerplate-react-vite. Chrome Extension Boilerplate with React + Vite + Typescript",4.0,"Building a lightweight HMR‐enabled, zero‐config extension toolkit is within the scope of 40 hours for a JavaScript developer on a laptop. The effort is estimated to fit within about 75% of the available hours, with no special compute or skills beyond the student's current expertise.",1.0,"Effort ratio 1.75 (70 h for 40 h available): nearly double. Rubric 1, not 4.",,,
+[card_8d7ecb0b37068abe#c0] (github) Jonghakseo/chrome-extension-boilerplate-react-vite. Chrome Extension Boilerplate with React + Vite + Typescript",4.0,"Building a lightweight HMR‐enabled, zero‐config extension toolkit is within the scope of 40 hours for a JavaScript developer on a laptop. The effort is estimated to fit within about 75% of the available hours, with no special compute or skills beyond the student's current expertise.",1.0,"Effort ratio 1.75 (70 h for 40 h available): nearly double. Rubric 1, not 4.",1,Jahanzaeb,
 card_58a578c81ebed9ea:risk,risk,"IDEA: crxjs/chrome-extension-tools: Build cross-browser extensions with native HMR and zero-config setup
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 2, ""n_sources"": 7, ""personal_data"": false, ""platform_dependency"": false, ""regulated_domain"": false, ""risk_terms"": """"}
 EVIDENCE:
@@ -591,7 +591,7 @@ EVIDENCE:
 [card_95d3cfb9e026389a#c0] (github) lxieyang/chrome-extension-boilerplate-react. A Chrome Extensions boilerplate using React 18 and Webpack 5.
 [card_0a33128127f2a7b5#c0] (hackernews) PonyDebugger: Chrome Developer Tools for Native iOS Apps. PonyDebugger: Chrome Developer Tools for Native iOS Apps
 [card_2d2a80afaf496822#c0] (hackernews) Show HN: Little Rat – Chrome extension monitors network calls of all extensions. Hi HN I needed a way to monitor network calls made by chrome extensions so I made a small extension. You can install it by dropping the zip or crx into the extensions page. It'll be on the chrome store whenever/if it ge
-[card_8d7ecb0b37068abe#c0] (github) Jonghakseo/chrome-extension-boilerplate-react-vite. Chrome Extension Boilerplate with React + Vite + Typescript",5.0,"The project involves only public APIs and open‐source tooling, with no handling of personal or sensitive data. It poses no legal, privacy, or safety risks, and is not dependent on a single platform’s goodwill.",5.0,agree,,,
+[card_8d7ecb0b37068abe#c0] (github) Jonghakseo/chrome-extension-boilerplate-react-vite. Chrome Extension Boilerplate with React + Vite + Typescript",5.0,"The project involves only public APIs and open‐source tooling, with no handling of personal or sensitive data. It poses no legal, privacy, or safety risks, and is not dependent on a single platform’s goodwill.",5.0,agree,5,Jahanzaeb,
 card_58a578c81ebed9ea:learning,learning,"IDEA: crxjs/chrome-extension-tools: Build cross-browser extensions with native HMR and zero-config setup
 PROFILE: skills=javascript; interests=education; team=1; hours=40; compute=laptop; goal=course_project
 FEATURES: {""complaint_count"": 0, ""goal"": ""course_project"", ""interest_overlap"": 0, ""n_platforms"": 2, ""n_sources"": 7, ""new_skills"": 0, ""skill_overlap"": 0}
@@ -601,7 +601,7 @@ EVIDENCE:
 [card_95d3cfb9e026389a#c0] (github) lxieyang/chrome-extension-boilerplate-react. A Chrome Extensions boilerplate using React 18 and Webpack 5.
 [card_0a33128127f2a7b5#c0] (hackernews) PonyDebugger: Chrome Developer Tools for Native iOS Apps. PonyDebugger: Chrome Developer Tools for Native iOS Apps
 [card_2d2a80afaf496822#c0] (hackernews) Show HN: Little Rat – Chrome extension monitors network calls of all extensions. Hi HN I needed a way to monitor network calls made by chrome extensions so I made a small extension. You can install it by dropping the zip or crx into the extensions page. It'll be on the chrome store whenever/if it ge
-[card_8d7ecb0b37068abe#c0] (github) Jonghakseo/chrome-extension-boilerplate-react-vite. Chrome Extension Boilerplate with React + Vite + Typescript",5.0,"Developing this toolkit will deepen the student's JavaScript skills in bundling, HMR, and modern build tooling (Vite/Webpack), while also producing a portfolio‐ready product that showcases advanced extension development concepts.",4.0,No interest overlap; strong new skills. Rubric 4.,,,
+[card_8d7ecb0b37068abe#c0] (github) Jonghakseo/chrome-extension-boilerplate-react-vite. Chrome Extension Boilerplate with React + Vite + Typescript",5.0,"Developing this toolkit will deepen the student's JavaScript skills in bundling, HMR, and modern build tooling (Vite/Webpack), while also producing a portfolio‐ready product that showcases advanced extension development concepts.",4.0,No interest overlap; strong new skills. Rubric 4.,4,Jahanzaeb,
 card_cfbd362e00dac304:demand_pain,demand_pain,"IDEA: khuedoan/homelab: Fully automated self-hosting platform, from empty disks to running services with a single command
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 3, ""n_sources"": 7}
 EVIDENCE:
@@ -609,7 +609,7 @@ EVIDENCE:
 [card_5f8f9882a1eea056#c0] (producthunt) OpenBot. Grok Bot alternative: self-host, fully customize, any stack
 [card_bdce0e5a408bc1b4#c0] (github) brightbeanxyz/brightbean-studio. Open-source, self-hostable social media management platform. Schedule, publish, and manage content across 10+ platforms from a single dashboard. Free alternative to Buffer, Sendible, and SocialPilot.
 [card_915b305fc772c2e2#c1] (github) mikeroyal/Self-Hosting-Guide: mikeroyal/Self-Hosting-Guide Self-Hosting Guide. Learn all about locally hosting (on premises & private web servers) and managing software applications by yourself or your organization. Including Cloud, LLMs, WireGuard, Automation, Home Assistant, and Networking. stars:
-[card_1f1ed68f3626e468#c0] (github) rustdesk/rustdesk. An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",3.0,"Multiple self‐hosting tools (coolify, OpenBot, brightbean) indicate a recurring need for easy self‐hosting solutions, but the evidence does not show a strong, quantified pain point or recent surge in demand.",3.0,agree,,,
+[card_1f1ed68f3626e468#c0] (github) rustdesk/rustdesk. An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",3.0,"Multiple self‐hosting tools (coolify, OpenBot, brightbean) indicate a recurring need for easy self‐hosting solutions, but the evidence does not show a strong, quantified pain point or recent surge in demand.",3.0,agree,3,Jahanzaeb,
 card_cfbd362e00dac304:competition,competition,"IDEA: khuedoan/homelab: Fully automated self-hosting platform, from empty disks to running services with a single command
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 0, ""n_platforms"": 3, ""n_products"": 5, ""n_sources"": 7, ""top_similarity"": 0.214}
 EVIDENCE:
@@ -617,7 +617,7 @@ EVIDENCE:
 [card_5f8f9882a1eea056#c0] (producthunt) OpenBot. Grok Bot alternative: self-host, fully customize, any stack
 [card_bdce0e5a408bc1b4#c0] (github) brightbeanxyz/brightbean-studio. Open-source, self-hostable social media management platform. Schedule, publish, and manage content across 10+ platforms from a single dashboard. Free alternative to Buffer, Sendible, and SocialPilot.
 [card_915b305fc772c2e2#c1] (github) mikeroyal/Self-Hosting-Guide: mikeroyal/Self-Hosting-Guide Self-Hosting Guide. Learn all about locally hosting (on premises & private web servers) and managing software applications by yourself or your organization. Including Cloud, LLMs, WireGuard, Automation, Home Assistant, and Networking. stars:
-[card_1f1ed68f3626e468#c0] (github) rustdesk/rustdesk. An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",2.0,"Coolify has a large user base (67k stars) and serves the same market, making it a strong competitor. Other tools exist but are smaller or niche, so the space is not crowded but has a dominant player.",2.0,agree,,,
+[card_1f1ed68f3626e468#c0] (github) rustdesk/rustdesk. An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",2.0,"Coolify has a large user base (67k stars) and serves the same market, making it a strong competitor. Other tools exist but are smaller or niche, so the space is not crowded but has a dominant player.",2.0,agree,2,Jahanzaeb,
 card_cfbd362e00dac304:differentiation,differentiation,"IDEA: khuedoan/homelab: Fully automated self-hosting platform, from empty disks to running services with a single command
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 0, ""n_platforms"": 3, ""n_products"": 5, ""n_sources"": 7, ""top_similarity"": 0.214}
 EVIDENCE:
@@ -625,7 +625,7 @@ EVIDENCE:
 [card_5f8f9882a1eea056#c0] (producthunt) OpenBot. Grok Bot alternative: self-host, fully customize, any stack
 [card_bdce0e5a408bc1b4#c0] (github) brightbeanxyz/brightbean-studio. Open-source, self-hostable social media management platform. Schedule, publish, and manage content across 10+ platforms from a single dashboard. Free alternative to Buffer, Sendible, and SocialPilot.
 [card_915b305fc772c2e2#c1] (github) mikeroyal/Self-Hosting-Guide: mikeroyal/Self-Hosting-Guide Self-Hosting Guide. Learn all about locally hosting (on premises & private web servers) and managing software applications by yourself or your organization. Including Cloud, LLMs, WireGuard, Automation, Home Assistant, and Networking. stars:
-[card_1f1ed68f3626e468#c0] (github) rustdesk/rustdesk. An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",3.0,"Existing platforms require manual setup steps; the proposed idea promises a single‐command, fully automated workflow, which is a clear but not fully unique gap.",3.0,agree,,,
+[card_1f1ed68f3626e468#c0] (github) rustdesk/rustdesk. An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",3.0,"Existing platforms require manual setup steps; the proposed idea promises a single‐command, fully automated workflow, which is a clear but not fully unique gap.",3.0,agree,3,Jahanzaeb,
 card_cfbd362e00dac304:feasibility,feasibility,"IDEA: khuedoan/homelab: Fully automated self-hosting platform, from empty disks to running services with a single command
 PROFILE: skills=java,android; interests=finance; team=3; hours=540; compute=laptop; goal=startup
 FEATURES: {""available_hours"": 540.0, ""complaint_count"": 0, ""compute"": ""laptop"", ""effort_ratio"": 0.185, ""estimated_effort_hours"": 100.0, ""n_platforms"": 3, ""n_sources"": 7, ""needs_gpu"": false, ""skill_match"": 1.0}
@@ -634,7 +634,7 @@ EVIDENCE:
 [card_5f8f9882a1eea056#c0] (producthunt) OpenBot. Grok Bot alternative: self-host, fully customize, any stack
 [card_bdce0e5a408bc1b4#c0] (github) brightbeanxyz/brightbean-studio. Open-source, self-hostable social media management platform. Schedule, publish, and manage content across 10+ platforms from a single dashboard. Free alternative to Buffer, Sendible, and SocialPilot.
 [card_915b305fc772c2e2#c1] (github) mikeroyal/Self-Hosting-Guide: mikeroyal/Self-Hosting-Guide Self-Hosting Guide. Learn all about locally hosting (on premises & private web servers) and managing software applications by yourself or your organization. Including Cloud, LLMs, WireGuard, Automation, Home Assistant, and Networking. stars:
-[card_1f1ed68f3626e468#c0] (github) rustdesk/rustdesk. An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",3.0,"Building a full automation stack (disk provisioning, container orchestration, service deployment) is a large effort that likely matches the 540 available hours, with some skill gaps (e.g., Kubernetes, CI/CD) but no prohibitive compute needs.",3.0,agree,,,
+[card_1f1ed68f3626e468#c0] (github) rustdesk/rustdesk. An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",3.0,"Building a full automation stack (disk provisioning, container orchestration, service deployment) is a large effort that likely matches the 540 available hours, with some skill gaps (e.g., Kubernetes, CI/CD) but no prohibitive compute needs.",3.0,agree,3,Jahanzaeb,
 card_cfbd362e00dac304:risk,risk,"IDEA: khuedoan/homelab: Fully automated self-hosting platform, from empty disks to running services with a single command
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 3, ""n_sources"": 7, ""personal_data"": false, ""platform_dependency"": false, ""regulated_domain"": false, ""risk_terms"": """"}
 EVIDENCE:
@@ -642,7 +642,7 @@ EVIDENCE:
 [card_5f8f9882a1eea056#c0] (producthunt) OpenBot. Grok Bot alternative: self-host, fully customize, any stack
 [card_bdce0e5a408bc1b4#c0] (github) brightbeanxyz/brightbean-studio. Open-source, self-hostable social media management platform. Schedule, publish, and manage content across 10+ platforms from a single dashboard. Free alternative to Buffer, Sendible, and SocialPilot.
 [card_915b305fc772c2e2#c1] (github) mikeroyal/Self-Hosting-Guide: mikeroyal/Self-Hosting-Guide Self-Hosting Guide. Learn all about locally hosting (on premises & private web servers) and managing software applications by yourself or your organization. Including Cloud, LLMs, WireGuard, Automation, Home Assistant, and Networking. stars:
-[card_1f1ed68f3626e468#c0] (github) rustdesk/rustdesk. An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",5.0,"The project deals with non‐sensitive data, is open‐source, and does not rely on a single platform’s goodwill or regulated domain.",5.0,agree,,,
+[card_1f1ed68f3626e468#c0] (github) rustdesk/rustdesk. An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",5.0,"The project deals with non‐sensitive data, is open‐source, and does not rely on a single platform’s goodwill or regulated domain.",5.0,agree,5,Jahanzaeb,
 card_cfbd362e00dac304:learning,learning,"IDEA: khuedoan/homelab: Fully automated self-hosting platform, from empty disks to running services with a single command
 PROFILE: skills=java,android; interests=finance; team=3; hours=540; compute=laptop; goal=startup
 FEATURES: {""complaint_count"": 0, ""goal"": ""startup"", ""interest_overlap"": 0, ""n_platforms"": 3, ""n_sources"": 7, ""new_skills"": 0, ""skill_overlap"": 0}
@@ -651,7 +651,7 @@ EVIDENCE:
 [card_5f8f9882a1eea056#c0] (producthunt) OpenBot. Grok Bot alternative: self-host, fully customize, any stack
 [card_bdce0e5a408bc1b4#c0] (github) brightbeanxyz/brightbean-studio. Open-source, self-hostable social media management platform. Schedule, publish, and manage content across 10+ platforms from a single dashboard. Free alternative to Buffer, Sendible, and SocialPilot.
 [card_915b305fc772c2e2#c1] (github) mikeroyal/Self-Hosting-Guide: mikeroyal/Self-Hosting-Guide Self-Hosting Guide. Learn all about locally hosting (on premises & private web servers) and managing software applications by yourself or your organization. Including Cloud, LLMs, WireGuard, Automation, Home Assistant, and Networking. stars:
-[card_1f1ed68f3626e468#c0] (github) rustdesk/rustdesk. An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",4.0,"The student will apply Java skills to backend services, learn Docker/Kubernetes, and gain DevOps experience—skills that are in demand and showcase a portfolioable product.",4.0,agree,,,
+[card_1f1ed68f3626e468#c0] (github) rustdesk/rustdesk. An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",4.0,"The student will apply Java skills to backend services, learn Docker/Kubernetes, and gain DevOps experience—skills that are in demand and showcase a portfolioable product.",4.0,agree,4,Jahanzaeb,
 card_306eef66848d8f02:competition,competition,"IDEA: Will low and no code tools ever truly disrupt tech development?
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 1, ""n_platforms"": 2, ""n_products"": 6, ""n_sources"": 7, ""top_similarity"": 0.375}
 EVIDENCE:
@@ -662,7 +662,7 @@ EVIDENCE:
 [card_62b0b07d4f60033b#c0] (hackernews) Tell HN: Enterprises spend 10x more to build no-code solutions than coded ones. Code less sounds great for toy projects.
 [card_c86f1589d41e3bee#c0] (github) illacloud/illa-builder. Low-code platform allows you to build business apps, enables you to quickly create internal tools such as dashboard, crud app, admin panel, crm, cms, etc. Supports PostgreSQL, MySQL, Supabase, GraphQL, MongoDB, MSSQL, Rest API, Hugging Face, Redis, etc. Automate workflows wit
 [card_e9da785066006254#c0] (github) frappe/frappe. Low code web framework for real world applications, in Python and Javascript
-[card_6b7c51a8e476e81c#c0] (github) Chalarangelo/30-seconds-of-code. Coding articles to level up your development skills",5.0,"No direct competitor product exists in the evidence; only adjacent low‐code tools are discussed, leaving a clear entry space.",5.0,agree,,,
+[card_6b7c51a8e476e81c#c0] (github) Chalarangelo/30-seconds-of-code. Coding articles to level up your development skills",5.0,"No direct competitor product exists in the evidence; only adjacent low‐code tools are discussed, leaving a clear entry space.",5.0,agree,5,Jahanzaeb,
 card_306eef66848d8f02:demand_pain,demand_pain,"IDEA: Will low and no code tools ever truly disrupt tech development?
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 2, ""n_sources"": 7}
 EVIDENCE:
@@ -673,7 +673,7 @@ EVIDENCE:
 [card_62b0b07d4f60033b#c0] (hackernews) Tell HN: Enterprises spend 10x more to build no-code solutions than coded ones. Code less sounds great for toy projects.
 [card_c86f1589d41e3bee#c0] (github) illacloud/illa-builder. Low-code platform allows you to build business apps, enables you to quickly create internal tools such as dashboard, crud app, admin panel, crm, cms, etc. Supports PostgreSQL, MySQL, Supabase, GraphQL, MongoDB, MSSQL, Rest API, Hugging Face, Redis, etc. Automate workflows wit
 [card_e9da785066006254#c0] (github) frappe/frappe. Low code web framework for real world applications, in Python and Javascript
-[card_6b7c51a8e476e81c#c0] (github) Chalarangelo/30-seconds-of-code. Coding articles to level up your development skills",4.0,"Multiple HackerNews posts highlight recurring pain—enterprises spending far more on no‐code solutions than coded ones—indicating a strong, recent demand.",4.0,agree,,,
+[card_6b7c51a8e476e81c#c0] (github) Chalarangelo/30-seconds-of-code. Coding articles to level up your development skills",4.0,"Multiple HackerNews posts highlight recurring pain—enterprises spending far more on no‐code solutions than coded ones—indicating a strong, recent demand.",4.0,agree,4,Jahanzaeb,
 card_306eef66848d8f02:differentiation,differentiation,"IDEA: Will low and no code tools ever truly disrupt tech development?
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 1, ""n_platforms"": 2, ""n_products"": 6, ""n_sources"": 7, ""top_similarity"": 0.375}
 EVIDENCE:
@@ -684,7 +684,7 @@ EVIDENCE:
 [card_62b0b07d4f60033b#c0] (hackernews) Tell HN: Enterprises spend 10x more to build no-code solutions than coded ones. Code less sounds great for toy projects.
 [card_c86f1589d41e3bee#c0] (github) illacloud/illa-builder. Low-code platform allows you to build business apps, enables you to quickly create internal tools such as dashboard, crud app, admin panel, crm, cms, etc. Supports PostgreSQL, MySQL, Supabase, GraphQL, MongoDB, MSSQL, Rest API, Hugging Face, Redis, etc. Automate workflows wit
 [card_e9da785066006254#c0] (github) frappe/frappe. Low code web framework for real world applications, in Python and Javascript
-[card_6b7c51a8e476e81c#c0] (github) Chalarangelo/30-seconds-of-code. Coding articles to level up your development skills",5.0,The idea addresses a documented gap: no existing product offers a comprehensive analysis of whether low‐code tools will truly disrupt tech development.,3.0,"complaint_count 0; a discussion topic, not a documented gap. Rubric 3.",,,
+[card_6b7c51a8e476e81c#c0] (github) Chalarangelo/30-seconds-of-code. Coding articles to level up your development skills",5.0,The idea addresses a documented gap: no existing product offers a comprehensive analysis of whether low‐code tools will truly disrupt tech development.,3.0,"complaint_count 0; a discussion topic, not a documented gap. Rubric 3.",3,Jahanzaeb,
 card_306eef66848d8f02:feasibility,feasibility,"IDEA: Will low and no code tools ever truly disrupt tech development?
 PROFILE: skills=python,react; interests=productivity; team=2; hours=240; compute=laptop; goal=portfolio
 FEATURES: {""available_hours"": 240.0, ""complaint_count"": 0, ""compute"": ""laptop"", ""effort_ratio"": 0.25, ""estimated_effort_hours"": 60.0, ""n_platforms"": 2, ""n_sources"": 7, ""needs_gpu"": false, ""skill_match"": 1.0}
@@ -696,7 +696,7 @@ EVIDENCE:
 [card_62b0b07d4f60033b#c0] (hackernews) Tell HN: Enterprises spend 10x more to build no-code solutions than coded ones. Code less sounds great for toy projects.
 [card_c86f1589d41e3bee#c0] (github) illacloud/illa-builder. Low-code platform allows you to build business apps, enables you to quickly create internal tools such as dashboard, crud app, admin panel, crm, cms, etc. Supports PostgreSQL, MySQL, Supabase, GraphQL, MongoDB, MSSQL, Rest API, Hugging Face, Redis, etc. Automate workflows wit
 [card_e9da785066006254#c0] (github) frappe/frappe. Low code web framework for real world applications, in Python and Javascript
-[card_6b7c51a8e476e81c#c0] (github) Chalarangelo/30-seconds-of-code. Coding articles to level up your development skills",5.0,"With 240 hours, Python/React skills, and a laptop, building a research blog or lightweight web app is well within scope and requires no special compute.",5.0,agree,,,
+[card_6b7c51a8e476e81c#c0] (github) Chalarangelo/30-seconds-of-code. Coding articles to level up your development skills",5.0,"With 240 hours, Python/React skills, and a laptop, building a research blog or lightweight web app is well within scope and requires no special compute.",5.0,agree,5,Jahanzaeb,
 card_306eef66848d8f02:risk,risk,"IDEA: Will low and no code tools ever truly disrupt tech development?
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 2, ""n_sources"": 7, ""personal_data"": false, ""platform_dependency"": false, ""regulated_domain"": false, ""risk_terms"": """"}
 EVIDENCE:
@@ -707,7 +707,7 @@ EVIDENCE:
 [card_62b0b07d4f60033b#c0] (hackernews) Tell HN: Enterprises spend 10x more to build no-code solutions than coded ones. Code less sounds great for toy projects.
 [card_c86f1589d41e3bee#c0] (github) illacloud/illa-builder. Low-code platform allows you to build business apps, enables you to quickly create internal tools such as dashboard, crud app, admin panel, crm, cms, etc. Supports PostgreSQL, MySQL, Supabase, GraphQL, MongoDB, MSSQL, Rest API, Hugging Face, Redis, etc. Automate workflows wit
 [card_e9da785066006254#c0] (github) frappe/frappe. Low code web framework for real world applications, in Python and Javascript
-[card_6b7c51a8e476e81c#c0] (github) Chalarangelo/30-seconds-of-code. Coding articles to level up your development skills",5.0,"The project involves no personal or regulated data and does not depend on a single platform’s goodwill, posing minimal legal or privacy risk.",5.0,agree,,,
+[card_6b7c51a8e476e81c#c0] (github) Chalarangelo/30-seconds-of-code. Coding articles to level up your development skills",5.0,"The project involves no personal or regulated data and does not depend on a single platform’s goodwill, posing minimal legal or privacy risk.",5.0,agree,5,Jahanzaeb,
 card_306eef66848d8f02:learning,learning,"IDEA: Will low and no code tools ever truly disrupt tech development?
 PROFILE: skills=python,react; interests=productivity; team=2; hours=240; compute=laptop; goal=portfolio
 FEATURES: {""complaint_count"": 0, ""goal"": ""portfolio"", ""interest_overlap"": 0, ""n_platforms"": 2, ""n_sources"": 7, ""new_skills"": 0, ""skill_overlap"": 0}
@@ -719,7 +719,7 @@ EVIDENCE:
 [card_62b0b07d4f60033b#c0] (hackernews) Tell HN: Enterprises spend 10x more to build no-code solutions than coded ones. Code less sounds great for toy projects.
 [card_c86f1589d41e3bee#c0] (github) illacloud/illa-builder. Low-code platform allows you to build business apps, enables you to quickly create internal tools such as dashboard, crud app, admin panel, crm, cms, etc. Supports PostgreSQL, MySQL, Supabase, GraphQL, MongoDB, MSSQL, Rest API, Hugging Face, Redis, etc. Automate workflows wit
 [card_e9da785066006254#c0] (github) frappe/frappe. Low code web framework for real world applications, in Python and Javascript
-[card_6b7c51a8e476e81c#c0] (github) Chalarangelo/30-seconds-of-code. Coding articles to level up your development skills",4.0,The project will leverage the student’s Python and React skills while adding content‐creation and research analysis—skills that align with productivity interests and showcase a portfolio piece.,4.0,agree,,,
+[card_6b7c51a8e476e81c#c0] (github) Chalarangelo/30-seconds-of-code. Coding articles to level up your development skills",4.0,The project will leverage the student’s Python and React skills while adding content‐creation and research analysis—skills that align with productivity interests and showcase a portfolio piece.,4.0,agree,4,Jahanzaeb,
 card_f0d89345219725c2:demand_pain,demand_pain,"IDEA: Autodesk to Acquire PlanGrid (YC W12) to Accelerate Construction Productivity
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 1, ""n_sources"": 7}
 EVIDENCE:
@@ -730,7 +730,7 @@ EVIDENCE:
 [card_baa47656c6fdb602#c0] (hackernews) Productivity. Productivity
 [card_060f170715277b20#c0] (producthunt) simplido. Complete personal productivity solution inspired by GTD®
 [card_a9df2d311b4e4c1d#c0] (github) automatisch/automatisch. The open source Zapier alternative. Build workflow automation without spending time and money.
-[card_fa80832ea1da388f#c0] (github) React-Proto/react-proto. :art: React application prototyping tool for developers and designers :building_construction:",0.0,No evidence of a recurring problem in construction productivity; the provided evidence refers to unrelated tools.,1.0,Seven sources on one platform; weak and unrelated mentions. Rubric 1.,,,
+[card_fa80832ea1da388f#c0] (github) React-Proto/react-proto. :art: React application prototyping tool for developers and designers :building_construction:",0.0,No evidence of a recurring problem in construction productivity; the provided evidence refers to unrelated tools.,1.0,Seven sources on one platform; weak and unrelated mentions. Rubric 1.,1,Jahanzaeb,
 card_f0d89345219725c2:competition,competition,"IDEA: Autodesk to Acquire PlanGrid (YC W12) to Accelerate Construction Productivity
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 0, ""n_platforms"": 1, ""n_products"": 6, ""n_sources"": 7, ""top_similarity"": 0.125}
 EVIDENCE:
@@ -741,7 +741,7 @@ EVIDENCE:
 [card_baa47656c6fdb602#c0] (hackernews) Productivity. Productivity
 [card_060f170715277b20#c0] (producthunt) simplido. Complete personal productivity solution inspired by GTD®
 [card_a9df2d311b4e4c1d#c0] (github) automatisch/automatisch. The open source Zapier alternative. Build workflow automation without spending time and money.
-[card_fa80832ea1da388f#c0] (github) React-Proto/react-proto. :art: React application prototyping tool for developers and designers :building_construction:",1.0,Construction productivity tools are numerous and mature; no evidence of a dominant product that exactly matches the idea.,1.0,agree,,,
+[card_fa80832ea1da388f#c0] (github) React-Proto/react-proto. :art: React application prototyping tool for developers and designers :building_construction:",1.0,Construction productivity tools are numerous and mature; no evidence of a dominant product that exactly matches the idea.,1.0,agree,1,Jahanzaeb,
 card_f0d89345219725c2:differentiation,differentiation,"IDEA: Autodesk to Acquire PlanGrid (YC W12) to Accelerate Construction Productivity
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 0, ""n_platforms"": 1, ""n_products"": 6, ""n_sources"": 7, ""top_similarity"": 0.125}
 EVIDENCE:
@@ -752,7 +752,7 @@ EVIDENCE:
 [card_baa47656c6fdb602#c0] (hackernews) Productivity. Productivity
 [card_060f170715277b20#c0] (producthunt) simplido. Complete personal productivity solution inspired by GTD®
 [card_a9df2d311b4e4c1d#c0] (github) automatisch/automatisch. The open source Zapier alternative. Build workflow automation without spending time and money.
-[card_fa80832ea1da388f#c0] (github) React-Proto/react-proto. :art: React application prototyping tool for developers and designers :building_construction:",0.0,No documented gap or user complaints indicating a missing feature that the idea would address.,1.0,"No documented gap, but not a renamed copy. Rubric 1.",,,
+[card_fa80832ea1da388f#c0] (github) React-Proto/react-proto. :art: React application prototyping tool for developers and designers :building_construction:",0.0,No documented gap or user complaints indicating a missing feature that the idea would address.,1.0,"No documented gap, but not a renamed copy. Rubric 1.",1,Jahanzaeb,
 card_f0d89345219725c2:feasibility,feasibility,"IDEA: Autodesk to Acquire PlanGrid (YC W12) to Accelerate Construction Productivity
 PROFILE: skills=javascript; interests=education; team=1; hours=40; compute=laptop; goal=course_project
 FEATURES: {""available_hours"": 40.0, ""complaint_count"": 0, ""compute"": ""laptop"", ""effort_ratio"": 1.5, ""estimated_effort_hours"": 60.0, ""n_platforms"": 1, ""n_sources"": 7, ""needs_gpu"": false, ""skill_match"": 1.0}
@@ -764,7 +764,7 @@ EVIDENCE:
 [card_baa47656c6fdb602#c0] (hackernews) Productivity. Productivity
 [card_060f170715277b20#c0] (producthunt) simplido. Complete personal productivity solution inspired by GTD®
 [card_a9df2d311b4e4c1d#c0] (github) automatisch/automatisch. The open source Zapier alternative. Build workflow automation without spending time and money.
-[card_fa80832ea1da388f#c0] (github) React-Proto/react-proto. :art: React application prototyping tool for developers and designers :building_construction:",0.0,"The student has limited hours, a single developer, and a laptop; building an acquisition or a complex construction tool is beyond scope.",2.0,"Effort ratio 1.5: exceeds the hours by 50%. Rubric 2, not 0.",,,
+[card_fa80832ea1da388f#c0] (github) React-Proto/react-proto. :art: React application prototyping tool for developers and designers :building_construction:",0.0,"The student has limited hours, a single developer, and a laptop; building an acquisition or a complex construction tool is beyond scope.",2.0,"Effort ratio 1.5: exceeds the hours by 50%. Rubric 2, not 0.",2,Jahanzaeb,
 card_f0d89345219725c2:risk,risk,"IDEA: Autodesk to Acquire PlanGrid (YC W12) to Accelerate Construction Productivity
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 1, ""n_sources"": 7, ""personal_data"": false, ""platform_dependency"": false, ""regulated_domain"": false, ""risk_terms"": """"}
 EVIDENCE:
@@ -775,7 +775,7 @@ EVIDENCE:
 [card_baa47656c6fdb602#c0] (hackernews) Productivity. Productivity
 [card_060f170715277b20#c0] (producthunt) simplido. Complete personal productivity solution inspired by GTD®
 [card_a9df2d311b4e4c1d#c0] (github) automatisch/automatisch. The open source Zapier alternative. Build workflow automation without spending time and money.
-[card_fa80832ea1da388f#c0] (github) React-Proto/react-proto. :art: React application prototyping tool for developers and designers :building_construction:",0.0,"No evidence of legal, privacy, or safety risks; the idea involves corporate acquisition rather than user data.",5.0,"The reason finds no legal, privacy or safety risk, yet the draft says 0. Rubric 5.",,,
+[card_fa80832ea1da388f#c0] (github) React-Proto/react-proto. :art: React application prototyping tool for developers and designers :building_construction:",0.0,"No evidence of legal, privacy, or safety risks; the idea involves corporate acquisition rather than user data.",5.0,"The reason finds no legal, privacy or safety risk, yet the draft says 0. Rubric 5.",5,Jahanzaeb,
 card_f0d89345219725c2:learning,learning,"IDEA: Autodesk to Acquire PlanGrid (YC W12) to Accelerate Construction Productivity
 PROFILE: skills=javascript; interests=education; team=1; hours=40; compute=laptop; goal=course_project
 FEATURES: {""complaint_count"": 0, ""goal"": ""course_project"", ""interest_overlap"": 0, ""n_platforms"": 1, ""n_sources"": 7, ""new_skills"": 0, ""skill_overlap"": 0}
@@ -787,7 +787,7 @@ EVIDENCE:
 [card_baa47656c6fdb602#c0] (hackernews) Productivity. Productivity
 [card_060f170715277b20#c0] (producthunt) simplido. Complete personal productivity solution inspired by GTD®
 [card_a9df2d311b4e4c1d#c0] (github) automatisch/automatisch. The open source Zapier alternative. Build workflow automation without spending time and money.
-[card_fa80832ea1da388f#c0] (github) React-Proto/react-proto. :art: React application prototyping tool for developers and designers :building_construction:",0.0,The idea does not provide a clear opportunity to learn new skills or showcase a portfolio.,1.0,"Little to learn and hard to show, but not zero. Rubric 1.",,,
+[card_fa80832ea1da388f#c0] (github) React-Proto/react-proto. :art: React application prototyping tool for developers and designers :building_construction:",0.0,The idea does not provide a clear opportunity to learn new skills or showcase a portfolio.,1.0,"Little to learn and hard to show, but not zero. Rubric 1.",1,Jahanzaeb,
 card_7fbe230903bb750a:competition,competition,"IDEA: joschan21/digitalhippo: A Modern Fullstack E-Commerce Marketplace for Digital Products
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 2, ""n_platforms"": 1, ""n_products"": 5, ""n_sources"": 7, ""top_similarity"": 0.333}
 EVIDENCE:
@@ -796,7 +796,7 @@ EVIDENCE:
 [card_7048f6fd283d1c9a#c1] (github) jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website: jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website E-commerce company owners of today have the challenge of picking the best online payment system from among hundreds of options available to them. Whe
 [card_8d2ecbf7c44209ca#c0] (github) aimeos/aimeos-core. Aimeos PHP e-commerce framework for ultra fast online shops, scalable marketplaces, complex B2B applications and #gigacommerce
 [card_8db9be6ae1ce111a#c0] (github) lunarphp/lunar. An open-source package that brings the power of modern headless e-commerce functionality to Laravel.
-[card_7048f6fd283d1c9a#c0] (github) jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website. E-commerce company owners of today have the challenge of picking the best online payment system from among hundreds of options available to them. When it comes to making online, most customers resort to a solution that opera",3.0,"Several e‐commerce frameworks exist but none specifically target a digital‐product marketplace, so competition is moderate.",3.0,agree,,,
+[card_7048f6fd283d1c9a#c0] (github) jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website. E-commerce company owners of today have the challenge of picking the best online payment system from among hundreds of options available to them. When it comes to making online, most customers resort to a solution that opera",3.0,"Several e‐commerce frameworks exist but none specifically target a digital‐product marketplace, so competition is moderate.",3.0,agree,3,Jahanzaeb,
 card_7fbe230903bb750a:demand_pain,demand_pain,"IDEA: joschan21/digitalhippo: A Modern Fullstack E-Commerce Marketplace for Digital Products
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 1, ""n_sources"": 7}
 EVIDENCE:
@@ -805,7 +805,7 @@ EVIDENCE:
 [card_7048f6fd283d1c9a#c1] (github) jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website: jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website E-commerce company owners of today have the challenge of picking the best online payment system from among hundreds of options available to them. Whe
 [card_8d2ecbf7c44209ca#c0] (github) aimeos/aimeos-core. Aimeos PHP e-commerce framework for ultra fast online shops, scalable marketplaces, complex B2B applications and #gigacommerce
 [card_8db9be6ae1ce111a#c0] (github) lunarphp/lunar. An open-source package that brings the power of modern headless e-commerce functionality to Laravel.
-[card_7048f6fd283d1c9a#c0] (github) jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website. E-commerce company owners of today have the challenge of picking the best online payment system from among hundreds of options available to them. When it comes to making online, most customers resort to a solution that opera",1.0,"Only one source discusses payment‐solution pain, indicating weak evidence of a recurring problem.",1.0,agree,,,
+[card_7048f6fd283d1c9a#c0] (github) jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website. E-commerce company owners of today have the challenge of picking the best online payment system from among hundreds of options available to them. When it comes to making online, most customers resort to a solution that opera",1.0,"Only one source discusses payment‐solution pain, indicating weak evidence of a recurring problem.",1.0,agree,1,Jahanzaeb,
 card_7fbe230903bb750a:differentiation,differentiation,"IDEA: joschan21/digitalhippo: A Modern Fullstack E-Commerce Marketplace for Digital Products
 FEATURES: {""complaint_count"": 0, ""n_close_products"": 2, ""n_platforms"": 1, ""n_products"": 5, ""n_sources"": 7, ""top_similarity"": 0.333}
 EVIDENCE:
@@ -814,7 +814,7 @@ EVIDENCE:
 [card_7048f6fd283d1c9a#c1] (github) jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website: jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website E-commerce company owners of today have the challenge of picking the best online payment system from among hundreds of options available to them. Whe
 [card_8d2ecbf7c44209ca#c0] (github) aimeos/aimeos-core. Aimeos PHP e-commerce framework for ultra fast online shops, scalable marketplaces, complex B2B applications and #gigacommerce
 [card_8db9be6ae1ce111a#c0] (github) lunarphp/lunar. An open-source package that brings the power of modern headless e-commerce functionality to Laravel.
-[card_7048f6fd283d1c9a#c0] (github) jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website. E-commerce company owners of today have the challenge of picking the best online payment system from among hundreds of options available to them. When it comes to making online, most customers resort to a solution that opera",5.0,No existing product offers a dedicated digital‐product marketplace; the cited frameworks provide general e‐commerce functionality.,3.0,complaint_count 0: no documented gap. Rubric 3.,,,
+[card_7048f6fd283d1c9a#c0] (github) jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website. E-commerce company owners of today have the challenge of picking the best online payment system from among hundreds of options available to them. When it comes to making online, most customers resort to a solution that opera",5.0,No existing product offers a dedicated digital‐product marketplace; the cited frameworks provide general e‐commerce functionality.,3.0,complaint_count 0: no documented gap. Rubric 3.,3,Jahanzaeb,
 card_7fbe230903bb750a:feasibility,feasibility,"IDEA: joschan21/digitalhippo: A Modern Fullstack E-Commerce Marketplace for Digital Products
 PROFILE: skills=javascript; interests=education; team=1; hours=40; compute=laptop; goal=course_project
 FEATURES: {""available_hours"": 40.0, ""complaint_count"": 0, ""compute"": ""laptop"", ""effort_ratio"": 2.5, ""estimated_effort_hours"": 100.0, ""n_platforms"": 1, ""n_sources"": 7, ""needs_gpu"": false, ""skill_match"": 1.0}
@@ -824,7 +824,7 @@ EVIDENCE:
 [card_7048f6fd283d1c9a#c1] (github) jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website: jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website E-commerce company owners of today have the challenge of picking the best online payment system from among hundreds of options available to them. Whe
 [card_8d2ecbf7c44209ca#c0] (github) aimeos/aimeos-core. Aimeos PHP e-commerce framework for ultra fast online shops, scalable marketplaces, complex B2B applications and #gigacommerce
 [card_8db9be6ae1ce111a#c0] (github) lunarphp/lunar. An open-source package that brings the power of modern headless e-commerce functionality to Laravel.
-[card_7048f6fd283d1c9a#c0] (github) jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website. E-commerce company owners of today have the challenge of picking the best online payment system from among hundreds of options available to them. When it comes to making online, most customers resort to a solution that opera",3.0,Building a full‐stack marketplace in 40 hours is challenging but possible using headless frameworks and the student’s JavaScript skills.,1.0,Effort ratio 2.5: more than double the hours. Rubric 1.,,,
+[card_7048f6fd283d1c9a#c0] (github) jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website. E-commerce company owners of today have the challenge of picking the best online payment system from among hundreds of options available to them. When it comes to making online, most customers resort to a solution that opera",3.0,Building a full‐stack marketplace in 40 hours is challenging but possible using headless frameworks and the student’s JavaScript skills.,1.0,Effort ratio 2.5: more than double the hours. Rubric 1.,1,Jahanzaeb,
 card_7fbe230903bb750a:risk,risk,"IDEA: joschan21/digitalhippo: A Modern Fullstack E-Commerce Marketplace for Digital Products
 FEATURES: {""complaint_count"": 0, ""n_platforms"": 1, ""n_sources"": 7, ""personal_data"": false, ""platform_dependency"": false, ""regulated_domain"": false, ""risk_terms"": """"}
 EVIDENCE:
@@ -833,7 +833,7 @@ EVIDENCE:
 [card_7048f6fd283d1c9a#c1] (github) jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website: jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website E-commerce company owners of today have the challenge of picking the best online payment system from among hundreds of options available to them. Whe
 [card_8d2ecbf7c44209ca#c0] (github) aimeos/aimeos-core. Aimeos PHP e-commerce framework for ultra fast online shops, scalable marketplaces, complex B2B applications and #gigacommerce
 [card_8db9be6ae1ce111a#c0] (github) lunarphp/lunar. An open-source package that brings the power of modern headless e-commerce functionality to Laravel.
-[card_7048f6fd283d1c9a#c0] (github) jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website. E-commerce company owners of today have the challenge of picking the best online payment system from among hundreds of options available to them. When it comes to making online, most customers resort to a solution that opera",3.0,Handling payments introduces third‐party API risk and requires careful integration.,3.0,agree,,,
+[card_7048f6fd283d1c9a#c0] (github) jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website. E-commerce company owners of today have the challenge of picking the best online payment system from among hundreds of options available to them. When it comes to making online, most customers resort to a solution that opera",3.0,Handling payments introduces third‐party API risk and requires careful integration.,3.0,agree,3,Jahanzaeb,
 card_7fbe230903bb750a:learning,learning,"IDEA: joschan21/digitalhippo: A Modern Fullstack E-Commerce Marketplace for Digital Products
 PROFILE: skills=javascript; interests=education; team=1; hours=40; compute=laptop; goal=course_project
 FEATURES: {""complaint_count"": 0, ""goal"": ""course_project"", ""interest_overlap"": 0, ""n_platforms"": 1, ""n_sources"": 7, ""new_skills"": 0, ""skill_overlap"": 0}
@@ -843,4 +843,4 @@ EVIDENCE:
 [card_7048f6fd283d1c9a#c1] (github) jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website: jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website E-commerce company owners of today have the challenge of picking the best online payment system from among hundreds of options available to them. Whe
 [card_8d2ecbf7c44209ca#c0] (github) aimeos/aimeos-core. Aimeos PHP e-commerce framework for ultra fast online shops, scalable marketplaces, complex B2B applications and #gigacommerce
 [card_8db9be6ae1ce111a#c0] (github) lunarphp/lunar. An open-source package that brings the power of modern headless e-commerce functionality to Laravel.
-[card_7048f6fd283d1c9a#c0] (github) jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website. E-commerce company owners of today have the challenge of picking the best online payment system from among hundreds of options available to them. When it comes to making online, most customers resort to a solution that opera",4.0,"The project will extend JavaScript skills and introduce payment integration, aligning with the student’s interests.",3.0,Interests are education; payments add one skill. Rubric 3.,,,
+[card_7048f6fd283d1c9a#c0] (github) jennywelson123/8-Best-Online-Payment-Solutions-For-Your-E-Commerce-Website. E-commerce company owners of today have the challenge of picking the best online payment system from among hundreds of options available to them. When it comes to making online, most customers resort to a solution that opera",4.0,"The project will extend JavaScript skills and introduce payment integration, aligning with the student’s interests.",3.0,Interests are education; payments add one skill. Rubric 3.,3,Jahanzaeb,
