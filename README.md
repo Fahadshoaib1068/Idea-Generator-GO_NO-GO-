@@ -240,7 +240,7 @@ Item 1 and item 4 (except the cluster deploy) are done in Phase 9. Item 2 is `do
 
 ## Team
 
-- Fahad ([@Fahadshoaib1068](https://github.com/Fahadshoaib1068)): repository owner and developer
+- Fahad ([@Fahadshoaib1068](https://github.com/Fahadshoaib1068)): repository owner and developer; manages branch protection and releases to `main`
 - Jahanzaib ([@jahanzeb-niazi](https://github.com/jahanzeb-niazi)): developer
 
 AI coding tools are used and logged in [docs/ai-usage-log.md](docs/ai-usage-log.md).
