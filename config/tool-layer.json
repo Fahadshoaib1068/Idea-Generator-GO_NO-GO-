@@ -59,6 +59,7 @@
     },
     "generativelanguage.googleapis.com": {
       "purpose": "model",
+      "max_retry_after_seconds": 5,
       "min_interval_seconds": 6.0,
       "robots": false,
       "allow_post": true,
@@ -67,6 +68,7 @@
     },
     "api.groq.com": {
       "purpose": "model",
+      "max_retry_after_seconds": 5,
       "min_interval_seconds": 2.5,
       "robots": false,
       "allow_post": true,

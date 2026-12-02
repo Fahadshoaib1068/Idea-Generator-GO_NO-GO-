@@ -1,0 +1,26 @@
+# Build context is the repository root; keep images small and secret-free.
+.git
+.github
+.venv
+.run
+.env
+.env.*
+!.env.example
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+data/
+traces/
+eval/results/
+models/
+*.db
+*.gguf
+docs/
+tests/
+jobs/
+eval/
+services/ui/node_modules
+services/ui/dist
+services/ui/

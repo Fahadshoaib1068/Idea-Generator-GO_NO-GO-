@@ -35,6 +35,10 @@ class DomainRateLimiter:
                 now = self._clock()
             self._next_allowed[host] = max(now, ready_at) + min_interval
 
+    def pause_remaining(self, host: str) -> float:
+        """Seconds until ``host`` may be called again (0 when it is free now)."""
+        return max(0.0, self._next_allowed.get(host, 0.0) - self._clock())
+
     def back_off(self, host: str, seconds: float) -> None:
         """After 429: nobody calls this host again for ``seconds``."""
         until = self._clock() + seconds

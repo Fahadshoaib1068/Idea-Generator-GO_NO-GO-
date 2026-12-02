@@ -197,6 +197,11 @@ class ToolLayer:
         extra_headers: dict[str, str] | None = None,
         json_body: dict[str, Any] | None = None,
     ) -> tuple[httpx.Response, bytes]:
+        cap = checked.rule.max_retry_after_seconds
+        if cap is not None and self.limiter.pause_remaining(checked.host) > cap:
+            # A model host still paused by an earlier 429: fail fast so the agent
+            # uses its rules instead of queueing behind a long Retry-After.
+            raise BlockedError("rate_limited", "host paused after 429")
         await self.limiter.acquire(checked.host, checked.rule.min_interval_seconds)
         headers = dict(extra_headers or {})
         try:
@@ -262,7 +267,9 @@ class ToolLayer:
                 wait = parse_retry_after(response.headers.get("retry-after"))
                 wait = self.config.retry_backoff_seconds if wait is None else wait
                 self.limiter.back_off(current.host, wait)
-                if attempt >= self.config.max_retries or wait > self.config.max_retry_after_seconds:
+                cap = current.rule.max_retry_after_seconds
+                cap = self.config.max_retry_after_seconds if cap is None else cap
+                if attempt >= self.config.max_retries or wait > cap:
                     raise BlockedError("rate_limited", f"retry after {wait:.0f}s")
                 attempt += 1
                 continue

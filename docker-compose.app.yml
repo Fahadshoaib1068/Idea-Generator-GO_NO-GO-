@@ -1,0 +1,94 @@
+# The whole system from the module images (TAG, REGISTRY), for the Jenkins smoke
+# test and for anyone who wants to run it in containers. Development only: the
+# deployment target is Kubernetes (platform phase).
+#   TAG=abc1234 REGISTRY=localhost:5000 docker compose -f docker-compose.app.yml up -d
+# The gateway is published on 18001 and the UI on 18080. Keys (GROQ_API_KEY ...)
+# are read from the environment, never written here.
+name: iv-app
+
+x-service: &service
+  restart: unless-stopped
+  environment: &env
+    LOG_JSON: "true"
+    DATABASE_URL: postgresql+asyncpg://app:app@postgres:5432/idea_validator
+    DB_AUTO_CREATE: "false"
+    REDIS_URL: redis://redis:6379/0
+    KB_URL: http://kb:8000
+    TOOLS_URL: http://tools:8000
+    SCORER_URL: http://scorer:8000
+
+services:
+  postgres:
+    image: postgres:16.6-alpine
+    environment: { POSTGRES_USER: app, POSTGRES_PASSWORD: app, POSTGRES_DB: idea_validator }
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U app -d idea_validator"], interval: 5s, retries: 20 }
+  redis:
+    image: redis:7.4-alpine
+  chroma:
+    image: chromadb/chroma:1.5.9
+  migrate:
+    image: ${REGISTRY}/gateway:${TAG}
+    command: ["alembic", "upgrade", "head"]
+    environment: *env
+    depends_on: { postgres: { condition: service_healthy } }
+    restart: "no"
+  tools:
+    <<: *service
+    image: ${REGISTRY}/tools:${TAG}
+    environment: { <<: *env, GROQ_API_KEY: "${GROQ_API_KEY:-}", PRODUCTHUNT_TOKEN: "${PRODUCTHUNT_TOKEN:-}" }
+  kb:
+    <<: *service
+    image: ${REGISTRY}/kb:${TAG}
+    environment: { <<: *env, CHROMA_HOST: chroma, CHROMA_PORT: "8000" }
+    depends_on: [migrate, chroma]
+  analyst:
+    <<: *service
+    image: ${REGISTRY}/analyst:${TAG}
+    depends_on: [migrate]
+  ideation:
+    <<: *service
+    image: ${REGISTRY}/ideation:${TAG}
+    environment: { <<: *env, LLM_ENABLED: "${LLM_ENABLED:-false}", LLM_TOOLS_MODE: http }
+  scorer:
+    <<: *service
+    image: ${REGISTRY}/scorer:${TAG}
+    environment: { <<: *env, SCORER_FALLBACK_ENABLED: "${LLM_ENABLED:-false}", LLM_TOOLS_MODE: http }
+  validators:
+    <<: *service
+    image: ${REGISTRY}/validators:${TAG}
+  verdict:
+    <<: *service
+    image: ${REGISTRY}/verdict:${TAG}
+  critic:
+    <<: *service
+    image: ${REGISTRY}/critic:${TAG}
+  agentops:
+    <<: *service
+    image: ${REGISTRY}/agentops:${TAG}
+    environment: { <<: *env, TRACES_DIR: /tmp/traces }
+  gateway:
+    <<: *service
+    image: ${REGISTRY}/gateway:${TAG}
+    ports: ["18001:8000"]
+    depends_on: [migrate, kb, analyst, ideation, validators, verdict, critic, agentops]
+    environment:
+      <<: *env
+      JWT_SECRET: "${JWT_SECRET:-smoke-test-secret-not-for-production-use-0123456789}"
+      GATEWAY_CORS_ORIGINS: http://localhost:18080
+      KB_ENABLED: "true"
+      ANALYST_ENABLED: "true"
+      ANALYST_URL: http://analyst:8000
+      IDEATION_ENABLED: "true"
+      IDEATION_URL: http://ideation:8000
+      VALIDATORS_ENABLED: "true"
+      VALIDATORS_URL: http://validators:8000
+      VERDICT_ENABLED: "true"
+      VERDICT_URL: http://verdict:8000
+      CRITIC_ENABLED: "true"
+      CRITIC_URL: http://critic:8000
+      AGENTOPS_URL: http://agentops:8000
+      AGENT_TIMEOUT_SECONDS: "240"
+  ui:
+    image: ${REGISTRY}/ui:${TAG}
+    ports: ["18080:8080"]
+    environment: { API_BASE: "http://localhost:18001/api/v1" }

@@ -54,6 +54,11 @@ class DomainRule(_Strict):
     internal_only: bool = Field(
         default=False, description="Only M5 itself may call it (e.g. an OAuth token endpoint)"
     )
+    max_retry_after_seconds: float | None = Field(
+        default=None,
+        ge=0,
+        description="Per-host cap on waiting for 429 Retry-After (model APIs: fail fast to rules)",
+    )
     allow_post: bool = Field(
         default=False,
         description="Allow POST with a JSON body (GraphQL APIs such as Product Hunt)",

@@ -232,6 +232,24 @@ async def test_429_with_long_retry_after_gives_up_politely() -> None:
     assert web.calls(ALGOLIA) == 1
 
 
+async def test_host_with_a_wait_cap_fails_fast_while_paused() -> None:
+    """Model hosts (max_retry_after_seconds set): after a long 429 the next call is
+    refused at once instead of queueing behind the pause, so agents use their rules."""
+    config = tool_config()
+    domains = dict(config.domains)
+    domains["hn.algolia.com"] = DomainRule(
+        source=Source.HACKERNEWS, min_interval_seconds=0, max_retry_after_seconds=5
+    )
+    web, clock = FakeWeb(), FakeClock()
+    web.add(ALGOLIA, page(429, **{"retry-after": "240"}))
+    layer = make_layer(web, clock, config.model_copy(update={"domains": domains}))
+    first = await layer.fetch(req(ALGOLIA, use_cache=False))
+    second = await layer.fetch(req(ALGOLIA, use_cache=False))
+    assert first.blocked_reason.startswith("rate_limited")
+    assert second.blocked_reason.startswith("rate_limited")
+    assert web.calls(ALGOLIA) == 1 and clock.sleeps == []
+
+
 def test_retry_after_parsing() -> None:
     from datetime import UTC, datetime
 

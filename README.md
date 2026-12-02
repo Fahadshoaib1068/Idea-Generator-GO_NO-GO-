@@ -7,7 +7,7 @@ This is the FAST-NUCES CS4032 Software Construction and Development semester pro
 
 The language model never decides the verdict. Models produce evidence-backed scores, and a deterministic, unit-tested engine (M11) turns them into the verdict.
 
-> **Status (Phase 8):**
+> **Status (Phase 9):**
 >
 > - **Phase 1** set up the foundation: shared contracts, the service kit, the gateway skeleton and CI.
 > - **Phase 2** adds **M2**: PostgreSQL models and Alembic migrations, repositories, registration and login (Argon2id + JWT), the profile, history, run and compare endpoints with per-user isolation, and the Redis verdict and retrieval cache. See **[docs/m2-storage.md](docs/m2-storage.md)**.
@@ -21,9 +21,14 @@ The language model never decides the verdict. Models produce evidence-backed sco
 >   - **M11, the deterministic verdict engine**: gates, score, confidence, thresholds, 14-run sensitivity (BORDERLINE) and what-if. It reproduces the description's worked example.
 >   - **M12, the critic and guardrails**: claim check against evidence, injection defence, the input rail on the gateway, and the approval policy.
 >   - **M13, AgenticOps**: per-run traces with replay, a prompt and rubric registry, an evaluation harness, a drift report and a dashboard.
-> - **No web UI yet:** `services/ui` is a placeholder. Use the gateway's `/docs` page to try the API.
+> - **Phase 9** adds the following. See **[docs/m1-ui-integration-delivery.md](docs/m1-ui-integration-delivery.md)**.
+>   - **The web UI** (React + Vite + TypeScript), with every screen U1–U10, wired to the real modules.
+>   - The last two gateway endpoints, **what-if** and **challenge**, plus evidence links, CORS and rate limits.
+>   - A one-command local run (`scripts/dev.py`).
+>   - The delivery pipeline without Kubernetes: a Dockerfile per module, GitHub Actions UI checks, image builds with a Trivy scan, a Jenkinsfile and a compose smoke test.
+> - **Not yet:** Kubernetes (the platform phase) and a fine-tuned M10 model. M10 uses Groq, then rules.
 >
-> **No infrastructure is started on the development laptop.** The gateway runs with plain Python on a local SQLite file and an in-memory cache. The PostgreSQL and Redis code paths have integration tests and a `docker-compose.yml`, but they **have not yet been run against real PostgreSQL or Redis**.
+> **On the development laptop** everything runs as plain Python processes on SQLite with an in-memory cache (`scripts/dev.py`). PostgreSQL and Redis are used by the container stack (`docker-compose.app.yml`) and in CI, not on the laptop.
 
 ## Architecture
 
@@ -54,10 +59,11 @@ The decision records are in [docs/decisions/](docs/decisions/).
 ## Repository structure
 
 ```
-README.md  pyproject.toml  requirements.txt  requirements-dev.txt  requirements-kb.txt  .env.example  Jenkinsfile
+README.md  pyproject.toml  requirements.txt  requirements-dev.txt  requirements-kb.txt  .env.example  Jenkinsfile  .dockerignore
+docker-compose.app.yml  the whole system from the module images (Jenkins smoke test)
 alembic.ini          migrations config (URL comes from DATABASE_URL)
 docker-compose.yml   PostgreSQL + Redis for integration tests (not run on the dev laptop)
-docs/                architecture.md, api-contracts.md, m2-storage.md, m3-orchestrator.md, m4-m5-scouts-tools.md, m6-knowledge-base.md, m7-m8-analyst-ideation.md, m9-m10-validation-finetuning.md, decisions/, ai-usage-log.md, contribution-table.md
+docs/                architecture.md, api-contracts.md, m1-ui-integration-delivery.md, m2-storage.md, m3-orchestrator.md, m4-m5-scouts-tools.md, m6-knowledge-base.md, m7-m8-analyst-ideation.md, m9-m10-validation-finetuning.md, decisions/, ai-usage-log.md, contribution-table.md
 schemas/             shared Pydantic contracts: profile, cards, scoring, verdict, trace, api
 services/
   common/            service kit: settings, JSON logging, error format, /health /ready /metrics, app factory
@@ -72,7 +78,7 @@ services/
   scorer/            M10: POST /score (fine-tuned model, hosted fallback); M10t dataset and comparison
   llm/               shared model client: schema-checked JSON through M5, replay for tests
   kb/                M6/M6i: chunking, embeddings, Chroma store, BM25, rerank, hybrid retriever, ingestion, POST /search
-  ui/                M1 web UI (later phase)
+  ui/                M1 web UI: React + Vite + TypeScript, Dockerfile (nginx, runtime /config.js)
   orchestrator/ scouts/ tools/ kb/ analyst/ ideation/ validators/ scorer/ verdict/ critic/ agentops/
                      M3–M13: one service each (health-only in Phase 1, README lists its must-haves)
 jobs/                ingestion/ (M6i: collection query list), finetune/ (M10t: config, Colab notebook, data), evaluation/ (M13)
@@ -80,9 +86,9 @@ rubrics/             versioned rubric files, one per dimension
 config/              verdict.yaml: weights, thresholds, gates (becomes a ConfigMap)
 eval/                retrieval/ (snapshot, 26 queries, baseline, CI gate), verdict/ (labelled set), datasets/
 tests/               contracts/ (schemas), service_tests/ (gateway API, auth, runs, health), storage_tests/ (M2), orchestrator_tests/ (M3), tools_tests/ (M5), scouts_tests/ (M4), kb_tests/ (M6/M6i), analyst_tests/ (M7), ideation_tests/ (M8 + Discover end to end), validation_tests/ (M9, M10, M10t)
-scripts/             create-test-db.sql (Compose init)
+scripts/             dev.py (run everything locally), build_images.sh, push_images.sh, smoke_test.sh, check_eval.sh, create-test-db.sql
 k8s/                 manifests (platform phase)
-.github/workflows/   ci.yml (CI: lint, types, tests; retrieval quality gate)
+.github/workflows/   ci.yml (lint, types, tests; retrieval quality gate; UI checks; image build + Trivy scan)
 ```
 
 ## Prerequisites
@@ -90,6 +96,25 @@ k8s/                 manifests (platform phase)
 - Python **3.12**
 - Git and, optionally, GitHub CLI (`gh`)
 - Later phases also need Docker, kubectl and a local Kubernetes whose network plugin enforces NetworkPolicy (for example kind or minikube with Calico).
+
+## Run the whole system (web UI + every module)
+
+```powershell
+python -m venv .venv
+.venv\Scripts\pip install -r requirements-dev.txt -r requirements-kb.txt
+copy .env.example .env                       # add GROQ_API_KEY and PRODUCTHUNT_TOKEN (optional)
+.venv\Scripts\python scripts\dev.py setup     # once: knowledge base, niche analysis, UI packages (needs Node 20+)
+.venv\Scripts\python scripts\dev.py start     # starts M6-M13, the gateway and the UI, waits until healthy
+# open http://localhost:5173
+.venv\Scripts\python scripts\dev.py status
+.venv\Scripts\python scripts\dev.py stop
+```
+
+- **Ports:**
+  - UI: 5173
+  - Gateway: 8001 (`/docs`)
+  - M6–M13: 8006–8013. The M13 dashboard is at http://localhost:8013/dashboard.
+- **Logs:** `.run/logs/`. See [docs/m1-ui-integration-delivery.md](docs/m1-ui-integration-delivery.md).
 
 ## Local development (lightweight)
 
@@ -199,9 +224,9 @@ feature/<task> ──PR──▶ dev ──PR (release)──▶ main
 - When a complete version is ready, open a release PR from `dev` into **`main`**.
 - `main` is protected: PR required, 1 approving review, the `lint-type-test` check must pass, no force pushes or deletions, and this also applies to admins.
 
-## Deployment (later phases)
+## Deployment
 
-Phase 1 does not do any of this.
+Item 1 and item 4 (except the cluster deploy) are done in Phase 9. Item 2 is `docker-compose.app.yml`. Item 3 is the platform phase.
 
 1. **Docker:** each module gets a multi-stage, non-root Dockerfile with pinned versions and a `.dockerignore`, tagged by commit SHA. Images are scanned with Trivy in CI.
 2. **Local dev stack:** `docker-compose.yml` with Postgres, Redis, a vector store and the services. It is for development only.
