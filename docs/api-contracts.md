@@ -61,11 +61,11 @@ Endpoints still at 501 (`/ideas/{id}/challenge`, `/ideas/{id}/whatif`) get auth 
 | M9 Validation agents | `POST /scorers/{name}`, `GET /scorers` | `ScorerRunRequest {idea_text, profile, evidence, features}` | `ScorerRunResponse {scores: [DimensionScore], paths, tokens_in, tokens_out}` | **Done (Phase 7)** |
 | M6 Knowledge Base | `POST /search` | `SearchRequest {query, filters {sources, niches, published_after/before}, top_k}` | `SearchResponse {hits: [{evidence: EvidenceItem, score}], cache_hit}`. Also `GET /cards/{id}`, `GET /stats` | **Done (Phase 5)**. Hybrid + rerank. See m6-knowledge-base.md |
 | M10 Scoring Model | `POST /score` | `ScoreRequest {rubric_version, dimension, idea_text, profile, evidence, features}` | `ScoreResult {score: DimensionScore, path (primary/fallback/abstain), attempts, latency_ms, tokens}`. 503 when every model failed | **Done (Phase 7)**. See m9-m10-validation-finetuning.md |
-| M11 Verdict Engine | `POST /verdict` | `VerdictRequest {idea_id, version, run_id, profile, scores[], n_sources, n_platforms, estimated_effort_hours, risk_blocker?, duplicate_product?, weights?, thresholds?}` | `Verdict` | Planned |
-| M11 Verdict Engine | `POST /whatif` | `EngineWhatIfRequest {base: VerdictRequest, target}` | `Verdict` (with `what_would_make_go`) | Planned |
-| M12 Critic | `POST /check` | `CheckRequest {claims: [{claim_id, text, evidence_ids}], evidence[]}` | `CheckResponse {results: [{claim_id, supported, reason}], injection_detected}` | Planned |
-| M13 AgenticOps | `POST /trace` | `TraceRecord` | `TraceAccepted {run_id, step_id, stored}` | Planned |
-| M13 AgenticOps | `GET /runs/{id}/trace` | — | `TraceRecord[]` (ordered by `step_id`) | Planned |
+| M11 Verdict Engine | `POST /verdict` | `VerdictRequest {idea_id, version, run_id, profile, scores[], n_sources, n_platforms, estimated_effort_hours, risk_blocker?, duplicate_product?, weights?, thresholds?}` | `Verdict` | **Done (Phase 8)** |
+| M11 Verdict Engine | `POST /whatif` | `EngineWhatIfRequest {base: VerdictRequest, target}` | `Verdict` (with `what_would_make_go`) | **Done (Phase 8)** |
+| M12 Critic | `POST /check` | `CheckRequest {claims: [{claim_id, text, evidence_ids}], evidence[]}` | `CheckResponse {results: [{claim_id, supported, reason}], injection_detected}` | **Done (Phase 8)**. Also `POST /rail` (input rail) |
+| M13 AgenticOps | `POST /trace` | `TraceRecord[]` (a list) | `TraceAccepted {run_id, step_id, stored}` | **Done (Phase 8)** |
+| M13 AgenticOps | `GET /runs/{id}/trace` | — | `TraceRecord[]` (ordered by `step_id`) | **Done (Phase 8)** |
 
 ## Core records (Guide Section 2)
 

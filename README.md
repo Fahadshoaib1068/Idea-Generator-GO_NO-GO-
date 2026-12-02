@@ -7,7 +7,7 @@ This is the FAST-NUCES CS4032 Software Construction and Development semester pro
 
 The language model never decides the verdict. Models produce evidence-backed scores, and a deterministic, unit-tested engine (M11) turns them into the verdict.
 
-> **Status (Phase 7):**
+> **Status (Phase 8):**
 >
 > - **Phase 1** set up the foundation: shared contracts, the service kit, the gateway skeleton and CI.
 > - **Phase 2** adds **M2**: PostgreSQL models and Alembic migrations, repositories, registration and login (Argon2id + JWT), the profile, history, run and compare endpoints with per-user isolation, and the Redis verdict and retrieval cache. See **[docs/m2-storage.md](docs/m2-storage.md)**.
@@ -17,6 +17,10 @@ The language model never decides the verdict. Models produce evidence-backed sco
 > - **Phase 5** adds **M6, the knowledge base**, and **M6i, ingestion**. Cards go to PostgreSQL and chunk embeddings to ChromaDB under shared card ids. Search is hybrid: vector + BM25, rank fusion, then cross-encoder reranking, with source, date and niche filters. A Redis retrieval cache, freshness and coverage stats, and a CI retrieval quality gate on 26 hand-written queries complete it. **Product Hunt** (official API) joins Hacker News and GitHub as the third live source. See **[docs/m6-knowledge-base.md](docs/m6-knowledge-base.md)**.
 > - **Phase 6** adds **M7, the niche and trend analyst**: 51 named niches, monthly series, rising/flat/saturated labels and evidence-backed gaps. It also adds **M8, the debate agents** (Ideator, Gap Analyst, Skeptic), which may cite only evidence they were given. Hosted-model calls (Groq by default, or Gemini) go through M5, with a rule-based fallback. See **[docs/m7-m8-analyst-ideation.md](docs/m7-m8-analyst-ideation.md)**.
 > - **Phase 7** adds **versioned rubrics** (`rubrics/`) and **M9, the four scorers**. They compute features in code, ask M10 for a judgment, use rules as a fallback, and cite evidence or abstain. It also adds **M10, the scoring model** (a fine-tuned model via llama.cpp, schema and citation checks, retry, then a hosted fallback) and **M10t**: dataset builder, hand-check sheet, Colab QLoRA notebook and model comparison. See **[docs/m9-m10-validation-finetuning.md](docs/m9-m10-validation-finetuning.md)**.
+> - **Phase 8** adds the following. See **[docs/m11-m12-m13-verdict-guardrails-agenticops.md](docs/m11-m12-m13-verdict-guardrails-agenticops.md)**.
+>   - **M11, the deterministic verdict engine**: gates, score, confidence, thresholds, 14-run sensitivity (BORDERLINE) and what-if. It reproduces the description's worked example.
+>   - **M12, the critic and guardrails**: claim check against evidence, injection defence, the input rail on the gateway, and the approval policy.
+>   - **M13, AgenticOps**: per-run traces with replay, a prompt and rubric registry, an evaluation harness, a drift report and a dashboard.
 > - **No web UI yet:** `services/ui` is a placeholder. Use the gateway's `/docs` page to try the API.
 >
 > **No infrastructure is started on the development laptop.** The gateway runs with plain Python on a local SQLite file and an in-memory cache. The PostgreSQL and Redis code paths have integration tests and a `docker-compose.yml`, but they **have not yet been run against real PostgreSQL or Redis**.
@@ -173,6 +177,9 @@ All settings come from environment variables. Kubernetes will supply the same na
 | `LLM_ENABLED`, `LLM_PROVIDER`, `LLM_TOOLS_MODE`, `GROQ_MODEL`, `GROQ_API_KEY`, `GEMINI_MODEL`, `GEMINI_API_KEY` | M8's hosted model through M5 (Groq or Gemini). Keys are read **only** by M5. Off means rules |
 | `VALIDATORS_ENABLED`, `VALIDATORS_URL`, `SCORER_URL` | `true` = Validate scores come from M9, which calls M10 (raise `AGENT_TIMEOUT_SECONDS` to about 120) |
 | `SCORER_MODEL_URL`, `SCORER_MODEL_LABEL`, `SCORER_FALLBACK_ENABLED` | M10: the fine-tuned model server (llama.cpp) and the hosted fallback (Groq via M5) |
+| `VERDICT_ENABLED`, `VERDICT_URL` | `true` = the real M11 (in-process when `VERDICT_URL` is empty) |
+| `CRITIC_ENABLED`, `CRITIC_URL` | `true` = the M12 critic in the debate and challenge |
+| `AGENTOPS_URL`, `TRACES_DIR` | where finished runs' traces go (the M13 service, or a local directory) |
 | `KB_ENABLED`, `KB_URL` | `true` = Validate evidence search goes to M6. Default `false` (mock) |
 | `VECTOR_STORE`, `CHROMA_HOST`, `CHROMA_PORT`, `CHROMA_PATH` | Chroma server (Kubernetes) or on-disk Chroma (laptop, CI) |
 | `KB_EMBEDDER`, `KB_EMBEDDING_MODEL`, `KB_RERANKER`, `KB_RERANK_MODEL`, `KB_CANDIDATES`, `KB_RERANK_TOP` | M6 models and search sizes |

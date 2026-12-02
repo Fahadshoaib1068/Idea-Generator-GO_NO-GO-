@@ -15,13 +15,13 @@ Shows, limits and evaluates what the agents do.
 
 ## Must have (Description Section 4)
 
-- [ ] Tracing per run
-- [ ] Budgets
-- [ ] Prompt and rubric registry
-- [ ] Evaluation harness
-- [ ] Drift reports
-- [ ] Dashboard
+- [x] Tracing per run
+- [x] Budgets
+- [x] Prompt and rubric registry
+- [x] Evaluation harness
+- [x] Drift reports
+- [x] Dashboard
 
 ## Status
 
-Phase 1: skeleton only. Contracts are in `schemas/` and `docs/api-contracts.md`.
+Phase 8: implemented. See [docs/m11-m12-m13-verdict-guardrails-agenticops.md](../../docs/m11-m12-m13-verdict-guardrails-agenticops.md).

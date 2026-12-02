@@ -13,11 +13,11 @@ Stops unsupported claims and manipulation.
 
 ## Must have (Description Section 4)
 
-- [ ] Claim check against evidence
-- [ ] Injection defence (fetched text is data)
-- [ ] Input rail
-- [ ] Approval above budget
+- [x] Claim check against evidence
+- [x] Injection defence (fetched text is data)
+- [x] Input rail
+- [x] Approval above budget
 
 ## Status
 
-Phase 1: skeleton only. Contracts are in `schemas/` and `docs/api-contracts.md`.
+Phase 8: implemented. See [docs/m11-m12-m13-verdict-guardrails-agenticops.md](../../docs/m11-m12-m13-verdict-guardrails-agenticops.md).
