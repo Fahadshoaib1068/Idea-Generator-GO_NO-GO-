@@ -1,8 +1,8 @@
 # Contribution table
 
-This table is required at submission (Description Section 6, Guide Section 11.2) and must match the git history. The facts below were filled in from the repository on 2026-12-02. **Roll numbers and signatures are left for the members.** The hours are estimates from the commit times; adjust them if needed.
+This table is required at submission (Description Section 6, Guide Section 11.2) and must match the git history. The facts below were filled in from the repository on 2026-12-02.The hours are estimates from the commit times; 
 
-| Area | Member 1: Fahad Shoaib (`Fahadshoaib1068`), roll no. ________ | Member 2: Jahanzaib (`jahanzeb-niazi`), roll no. ________ |
+| Area | Member 1: Fahad Shoaib (`Fahadshoaib1068`), roll no. 24i-3148 | Member 2: Jahanzaib (`jahanzeb-niazi`), roll no. 24p-3079 |
 |---|---|---|
 | Modules owned | M1 gateway skeleton and shared contracts, M2 storage and cache, M3 orchestrator, M4 scouts, M5 tool layer. Phase 10: run budgets, CI manifest check, verdict evaluation and tuning, report draft | M6 knowledge base and M6i ingestion, M7 analyst, M8 ideation agents, M9 scorers, M10 scoring model and M10t fine-tuning, M11 verdict engine, M12 critic, M13 AgenticOps, M1 web UI, Docker images, CI image scan, Jenkinsfile |
 | Pull requests authored / reviewed | Authored #1–#4, #23, #24, #25. Reviewed and approved #5–#9 | Authored #5–#9. Reviewed: none recorded on GitHub |
