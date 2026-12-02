@@ -73,6 +73,8 @@ Job = Callable[[RunContext, StageRunner], Awaitable[Verdict | list[RankedIdea]]]
 class OrchestratorSettings:
     budget_usd: float = 0.05
     budget_tokens: int = 50_000
+    budget_steps: int = 60
+    budget_pages: int = 40
     timeout_seconds: float = 10.0
     max_attempts: int = 3
     backoff_seconds: float = 0.2
@@ -256,7 +258,10 @@ class Orchestrator:
             kind=kind,
             request=request,
             budget=Budget(
-                limit_usd=self.settings.budget_usd, limit_tokens=self.settings.budget_tokens
+                limit_usd=self.settings.budget_usd,
+                limit_tokens=self.settings.budget_tokens,
+                limit_steps=self.settings.budget_steps,
+                limit_pages=self.settings.budget_pages,
             ),
         )
         self._runs[ctx.run_id] = ctx
