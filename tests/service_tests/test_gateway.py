@@ -5,16 +5,6 @@ from fastapi.testclient import TestClient
 
 API = "/api/v1"
 
-# Contract endpoints still scheduled for later phases: they exist and answer 501.
-PENDING = [
-    (
-        "post",
-        "/ideas/idea_1/challenge",
-        {"version": 1, "dimension": "competition", "claim": "Too crowded"},
-    ),
-    ("post", "/ideas/idea_1/whatif", {"version": 1, "change": "Narrow the segment"}),
-]
-
 # Implemented (Phase 2: profile, history; Phase 3: runs) and protected: no token means 401.
 PROTECTED = [
     ("get", "/profile", None),
@@ -28,18 +18,14 @@ PROTECTED = [
     ("get", "/ideas", None),
     ("get", "/ideas/idea_1/versions", None),
     ("get", "/compare?a=idea_1&b=idea_2", None),
+    # Phase 9: the last two contract endpoints are implemented.
+    (
+        "post",
+        "/ideas/idea_1/challenge",
+        {"version": 1, "dimension": "competition", "claim": "Too crowded"},
+    ),
+    ("post", "/ideas/idea_1/whatif", {"version": 1, "change": "Narrow the segment"}),
 ]
-
-
-@pytest.mark.parametrize(("method", "path", "body"), PENDING)
-def test_pending_contract_endpoints_report_not_implemented(
-    api: TestClient, method: str, path: str, body: dict[str, object] | None
-) -> None:
-    response = api.request(method, API + path, json=body)
-    assert response.status_code == 501, response.text
-    error = response.json()["error"]
-    assert error["code"] == "not_implemented"
-    assert error["request_id"]
 
 
 @pytest.mark.parametrize(("method", "path", "body"), PROTECTED)

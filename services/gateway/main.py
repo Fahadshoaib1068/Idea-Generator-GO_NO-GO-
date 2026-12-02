@@ -14,6 +14,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import APIRouter, FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from services.agentops.client import file_trace_sink, http_trace_sink
 from services.analyst.client import AnalystNicheClient
@@ -21,7 +22,8 @@ from services.common.app import create_app
 from services.common.health import HealthService
 from services.critic.client import CriticClient
 from services.gateway.config import GatewaySettings
-from services.gateway.routes import auth, ideas, profile, runs
+from services.gateway.limits import install_rate_limit
+from services.gateway.routes import auth, evidence, ideas, profile, runs
 from services.gateway.security import PasswordHasher, TokenService
 from services.ideation.client import IdeationClient
 from services.kb.client import KbEvidenceRetriever
@@ -78,9 +80,19 @@ def create_gateway_app(
     app = create_app(
         settings,
         title="Idea Generator GO / NO-GO: API Gateway (M1)",
-        description="Public API. Endpoints returning 501 are fixed contracts for later phases.",
+        description="Public API of the Idea Generator (M1). Every capability of Guide Section 3.",
         lifespan=lifespan,
     )
+    app.state.rate_limiter = install_rate_limit(app, settings.gateway_rate_limit_per_minute)
+    origins = [o.strip() for o in settings.gateway_cors_origins.split(",") if o.strip()]
+    if origins:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=origins,
+            allow_methods=["GET", "POST", "PUT"],
+            allow_headers=["Authorization", "Content-Type", "Last-Event-ID", "X-Request-ID"],
+            expose_headers=["X-Request-ID", "Retry-After"],
+        )
 
     stats = CacheStats()
     app.state.engine = engine
@@ -149,7 +161,7 @@ def create_gateway_app(
     health.add_check("cache", cache.ping)
 
     api = APIRouter(prefix=settings.api_prefix)
-    for module in (auth, profile, runs, ideas):
+    for module in (auth, profile, runs, ideas, evidence):
         api.include_router(module.router)
     app.include_router(api)
     return app

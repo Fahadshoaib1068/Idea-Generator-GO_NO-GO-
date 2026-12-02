@@ -49,3 +49,6 @@ docs/Project_Guide.pdf
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local run (scripts/dev.py): pids and logs
+.run/

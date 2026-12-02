@@ -16,6 +16,7 @@ from services.common.errors import NotImplementedYetError, UnauthorizedError
 from services.gateway.services.auth_service import AuthService
 from services.gateway.services.ideas_service import IdeasService
 from services.gateway.services.profile_service import ProfileService
+from services.gateway.services.revise_service import ReviseService
 from services.gateway.services.runs_service import RunsService
 from services.storage.database import session_scope
 from services.storage.repositories import (
@@ -65,6 +66,14 @@ def get_runs_service(request: Request, session: AsyncSession = Depends(get_sessi
         request.app.state.orchestrator,
         ProfileRepository(session),
         get_ideas_service(session),
+    )
+
+
+def get_revise_service(
+    request: Request, session: AsyncSession = Depends(get_session)
+) -> ReviseService:
+    return ReviseService(
+        request.app.state.orchestrator, ProfileRepository(session), get_ideas_service(session)
     )
 
 
