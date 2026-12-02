@@ -57,3 +57,6 @@ Thumbs.db
 services/ui/node_modules/
 services/ui/dist/
 services/ui/*.tsbuildinfo
+
+# Local evaluation database
+eval-local.db
