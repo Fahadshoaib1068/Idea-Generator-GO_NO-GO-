@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api, ApiError } from "../api";
+import { Alert, PageHeader } from "../components/ui";
 import type { Compute, Goal, Profile } from "../types";
 
 const EMPTY: Profile = {
@@ -61,18 +62,19 @@ export function ProfilePage() {
   const set = (patch: Partial<Profile>) => setProfile({ ...profile, ...patch });
   const total = profile.hours_per_week * profile.weeks_available * profile.team_size;
   return (
-    <form className="card narrow" onSubmit={save} aria-label="Profile">
-      <h2>Your profile</h2>
-      <label>
+    <div className="page">
+      <PageHeader title="Your profile" subtitle="Feasibility and the verdict weights depend on it. Update it whenever your plans change." />
+    <form className="card form-card narrow" onSubmit={save} aria-label="Profile">
+      <label className="field">
         Skills (comma separated)
         <input value={skills} onChange={(e) => setSkills(e.target.value)} placeholder="python, react" />
       </label>
-      <label>
+      <label className="field">
         Interests (comma separated)
         <input value={interests} onChange={(e) => setInterests(e.target.value)} placeholder="education, fintech" />
       </label>
       <div className="row">
-        <label>
+        <label className="field">
           Hours per week
           <input
             type="number"
@@ -82,7 +84,7 @@ export function ProfilePage() {
             onChange={(e) => set({ hours_per_week: Number(e.target.value) })}
           />
         </label>
-        <label>
+        <label className="field">
           Weeks
           <input
             type="number"
@@ -92,7 +94,7 @@ export function ProfilePage() {
             onChange={(e) => set({ weeks_available: Number(e.target.value) })}
           />
         </label>
-        <label>
+        <label className="field">
           Team size
           <input
             type="number"
@@ -104,7 +106,7 @@ export function ProfilePage() {
         </label>
       </div>
       <div className="row">
-        <label>
+        <label className="field">
           Goal
           <select value={profile.goal} onChange={(e) => set({ goal: e.target.value as Goal })}>
             <option value="startup">Startup</option>
@@ -112,7 +114,7 @@ export function ProfilePage() {
             <option value="course_project">Course project</option>
           </select>
         </label>
-        <label>
+        <label className="field">
           Compute
           <select value={profile.compute} onChange={(e) => set({ compute: e.target.value as Compute })}>
             <option value="laptop">Laptop</option>
@@ -121,10 +123,11 @@ export function ProfilePage() {
           </select>
         </label>
       </div>
-      <p className="muted">Total time budget: {total} hours.</p>
-      {error ? <p className="error">{error}</p> : null}
-      {message ? <p className="ok">{message}</p> : null}
-      <button type="submit">Save profile</button>
+      <div className="budget"><span className="stat-label">Total time budget</span><span className="stat-value big">{total} h</span><span className="small muted">{profile.hours_per_week} h × {profile.weeks_available} weeks × {profile.team_size} {profile.team_size === 1 ? "person" : "people"}</span></div>
+      {error ? <Alert>{error}</Alert> : null}
+      {message ? <Alert tone="success">{message}</Alert> : null}
+      <button type="submit" className="btn btn-primary btn-lg">Save profile</button>
     </form>
+    </div>
   );
 }
