@@ -1,6 +1,6 @@
 {
   "version": "rq1",
-  "note": "Hand-written retrieval queries for the M6 quality gate. Each lists every card in eval/retrieval/cards.jsonl that answers it. Drafted with AI help from the collected cards, then to be checked by both members (see README).",
+  "note": "Hand-written retrieval queries for the M6 quality gate. Each lists every card in eval/retrieval/cards.jsonl that answers it. Drafted with AI help from the collected cards, then to be checked by both members (see README). Revised 2026-12-02 after a card-by-card review: 5 off-topic cards removed from q03, q13, q17 and q23 (eval/retrieval/review.md).",
   "queries": [
     {
       "id": "q01",
@@ -57,8 +57,7 @@
         "card_1f4df404e33cb493",
         "card_9cd1fa3351b566ff",
         "card_18c5fe7fea3d64f5",
-        "card_b1c44d1dbbb18aff",
-        "card_8456f1a95d84abf0"
+        "card_b1c44d1dbbb18aff"
       ]
     },
     {
@@ -226,8 +225,7 @@
         "card_3de2b935310cd1cc",
         "card_eb6f9c523b6af574",
         "card_ddf9ec747f2fcfe2",
-        "card_aa843e8effda1cff",
-        "card_2daaa9f85470c1df"
+        "card_aa843e8effda1cff"
       ]
     },
     {
@@ -274,8 +272,7 @@
         "card_db2cba4fb7ef48cc",
         "card_5fcab9f5c5611e6a",
         "card_627b760ffde31d53",
-        "card_4b33fee97ed2f165",
-        "card_a4e8a4a76e72401d"
+        "card_4b33fee97ed2f165"
       ]
     },
     {
@@ -331,9 +328,7 @@
       "relevant": [
         "card_1fa5b7f5e40b3745",
         "card_c039fadf3db597df",
-        "card_082ad555477fe637",
-        "card_21bf2123fea375fc",
-        "card_aef2f29cdc2f69b5"
+        "card_082ad555477fe637"
       ]
     },
     {

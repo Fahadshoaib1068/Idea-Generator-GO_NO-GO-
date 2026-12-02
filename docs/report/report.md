@@ -122,14 +122,14 @@ The tuned floor of 2.5 is **not** in the ConfigMap yet: it would also turn the d
 | Product Hunt | 648 | 648 | 1,296 |
 | **Total** | **5,358** | **5,273** (target 1,500 from 3 sources) | **9,081** |
 
-**Retrieval quality.** 26 queries over a 547-card snapshot. The queries are AI-drafted, with a human review sheet in `eval/retrieval/review.md`.
+**Retrieval quality.** 26 queries over a 547-card snapshot. The queries were AI-drafted, then reviewed card by card: 5 off-topic relevant cards were removed (`eval/retrieval/review.md`), and the baseline was re-measured.
 
 | Configuration | recall@5 | recall@10 | MRR@10 |
 |---|---|---|---|
-| Vector only | 0.822 | 0.888 | 0.981 |
-| Keyword (BM25) only | 0.796 | 0.821 | 0.907 |
-| Hybrid (rank fusion) | 0.868 | 0.877 | 1.000 |
-| **Hybrid + rerank (gated in CI)** | **0.880** | **0.906** | 0.981 |
+| Vector only | 0.851 | 0.911 | 0.981 |
+| Keyword (BM25) only | 0.827 | 0.844 | 0.907 |
+| Hybrid (rank fusion) | 0.895 | 0.893 | 1.000 |
+| **Hybrid + rerank (gated in CI)** | **0.892** | **0.919** | 0.981 |
 
 **Drift report (2026-12-02):**
 - Freshness: 100% of 5,273 cards were fetched in the last 30 days, from 3 sources.
