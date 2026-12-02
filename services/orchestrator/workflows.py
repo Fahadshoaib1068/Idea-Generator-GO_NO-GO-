@@ -52,11 +52,14 @@ from services.orchestrator.runtime import (
     StageRunner,
     ValidateStage,
 )
+from services.verdict.engine import load_config as load_verdict_config
 
 MAX_DEBATE_ROUNDS = 3
-CHALLENGE_PENALTY = 0.5
-CHALLENGE_MAX_PENALTY = 1.0
-CHALLENGE_CONFIDENCE_PENALTY = 0.1
+# Challenge arithmetic comes from the M11 rules (config/verdict.yaml, a ConfigMap).
+_CHALLENGE = load_verdict_config().challenge
+CHALLENGE_PENALTY = _CHALLENGE.penalty_per_objection
+CHALLENGE_MAX_PENALTY = _CHALLENGE.max_penalty
+CHALLENGE_CONFIDENCE_PENALTY = _CHALLENGE.confidence_penalty
 Features = dict[str, float | int | bool | str]
 
 
@@ -318,6 +321,8 @@ class ValidatePipeline:
                 kind=TraceKind.TOOL_CALL,
                 tool="m11_verdict",
                 parent=parent,
+                trace_input=request.model_dump(mode="json"),
+                record_output=True,
             ),
         )
 
@@ -328,23 +333,26 @@ class ValidatePipeline:
                 ctx, runner, text, request, evidence, verdict, parent, prefix
             )
 
-            # 7. Stability: ask M11 what would make it GO.
+            # 7. Stability: M11's sensitivity check (a GO can be BORDERLINE) and
+            #    what would make it GO.
             parent = enter(ValidateStage.STABILITY)
-            if verdict.verdict is not VerdictLabel.GO:
-                final_request = request.model_copy(update={"scores": verdict.scores})
-                verdict = await _once(
-                    ctx,
-                    f"{prefix}stability",
-                    lambda: runner.call(
-                        "stability",
-                        "verdict_engine",
-                        lambda: a.verdict_engine.whatif(EngineWhatIfRequest(base=final_request)),
-                        estimated_cost_usd=a.verdict_engine.estimated_cost_usd,
-                        kind=TraceKind.TOOL_CALL,
-                        tool="m11_whatif",
-                        parent=parent,
-                    ),
-                )
+            final_request = request.model_copy(update={"scores": verdict.scores})
+            whatif_request = EngineWhatIfRequest(base=final_request)
+            verdict = await _once(
+                ctx,
+                f"{prefix}stability",
+                lambda: runner.call(
+                    "stability",
+                    "verdict_engine",
+                    lambda: a.verdict_engine.whatif(whatif_request),
+                    estimated_cost_usd=a.verdict_engine.estimated_cost_usd,
+                    kind=TraceKind.TOOL_CALL,
+                    tool="m11_whatif",
+                    parent=parent,
+                    trace_input=whatif_request.model_dump(mode="json"),
+                    record_output=True,
+                ),
+            )
 
         # 8. Card: store, cache and report.
         enter(ValidateStage.CARD, verdict=verdict.verdict.value)
@@ -493,17 +501,20 @@ class ValidatePipeline:
         if not accepted:
             return verdict
         adjusted = apply_challenge(verdict.scores, accepted)
+        challenged = request.model_copy(update={"scores": adjusted})
         return await _once(
             ctx,
             f"{prefix}challenge:verdict",
             lambda: runner.call(
                 "challenge",
                 "verdict_engine",
-                lambda: a.verdict_engine.verdict(request.model_copy(update={"scores": adjusted})),
+                lambda: a.verdict_engine.verdict(challenged),
                 estimated_cost_usd=a.verdict_engine.estimated_cost_usd,
                 kind=TraceKind.TOOL_CALL,
                 tool="m11_verdict",
                 parent=parent,
+                trace_input=challenged.model_dump(mode="json"),
+                record_output=True,
             ),
         )
 
@@ -706,7 +717,7 @@ class DiscoverWorkflow:
                         claims=[
                             Claim(
                                 claim_id=i.key,
-                                text=f"{i.title} addresses an evidenced gap",
+                                text=f"{i.title} addresses an evidenced gap: {i.text}"[:2000],
                                 evidence_ids=[e for e in i.gap_evidence_ids if "#c" in e],
                             )
                             for i in ideas

@@ -18,6 +18,8 @@ from schemas.api import (
     ValidateRequest,
 )
 from schemas.common import RUN_ID_PATTERN
+from services.common.errors import InputRejectedError
+from services.critic.guard import input_rail
 from services.gateway.dependencies import current_user_id, get_runs_service
 from services.gateway.services.runs_service import RunsService
 
@@ -31,12 +33,22 @@ _errors: dict[int | str, dict[str, object]] = {
 RunIdPath = Path(pattern=RUN_ID_PATTERN, examples=["run_90"])
 
 
+def guard(*texts: str | None) -> None:
+    """M12 input rail: the student's text is checked before any agent sees it."""
+    for text in texts:
+        if text:
+            outcome = input_rail(text)
+            if not outcome.allowed:
+                raise InputRejectedError(" ".join(outcome.reasons))
+
+
 @router.post("/discover", response_model=RunCreated, status_code=202, responses=_errors)
 async def start_discover(
     body: DiscoverRequest,
     user_id: str = Depends(current_user_id),
     service: RunsService = Depends(get_runs_service),
 ) -> RunCreated:
+    guard(body.niche)
     return await service.discover(user_id, body)
 
 
@@ -46,6 +58,7 @@ async def start_validate(
     user_id: str = Depends(current_user_id),
     service: RunsService = Depends(get_runs_service),
 ) -> RunCreated:
+    guard(body.title, body.text)
     return await service.validate(user_id, body)
 
 
@@ -102,6 +115,7 @@ async def answer_question(
     user_id: str = Depends(current_user_id),
     service: RunsService = Depends(get_runs_service),
 ) -> RunStatus:
+    guard(body.answer)
     return await service.answer(user_id, run_id, body)
 
 

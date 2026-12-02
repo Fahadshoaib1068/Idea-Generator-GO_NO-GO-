@@ -15,9 +15,11 @@ from contextlib import asynccontextmanager
 
 from fastapi import APIRouter, FastAPI
 
+from services.agentops.client import file_trace_sink, http_trace_sink
 from services.analyst.client import AnalystNicheClient
 from services.common.app import create_app
 from services.common.health import HealthService
+from services.critic.client import CriticClient
 from services.gateway.config import GatewaySettings
 from services.gateway.routes import auth, ideas, profile, runs
 from services.gateway.security import PasswordHasher, TokenService
@@ -40,6 +42,7 @@ from services.storage.database import create_engine, create_session_factory, pin
 from services.storage.models import Base
 from services.validators.client import validator_scorers
 from services.validators.rubrics import load_rubrics, rubric_set_version
+from services.verdict.client import LocalVerdictEngine, VerdictClient
 
 logger = logging.getLogger(__name__)
 
@@ -110,6 +113,15 @@ def create_gateway_app(
         if settings.validators_enabled:
             agents.scorers = validator_scorers(settings.validators_url)
             agents.rubric_set_version = rubric_set_version(load_rubrics())
+        if settings.verdict_enabled:
+            # The real M11: in-process (deterministic, free) or the M11 service.
+            agents.verdict_engine = (
+                VerdictClient(settings.verdict_url, rubrics=agents.rubric_set_version)
+                if settings.verdict_url
+                else LocalVerdictEngine(agents.rubric_set_version)
+            )
+        if settings.critic_enabled:
+            agents.critic = CriticClient(settings.critic_url)
     orchestrator = Orchestrator(
         agents,
         app.state.session_factory,
@@ -123,6 +135,10 @@ def create_gateway_app(
         ),
     )
     app.state.orchestrator = orchestrator
+    if settings.agentops_url:
+        orchestrator.trace_sink = http_trace_sink(settings.agentops_url)
+    elif settings.traces_dir:
+        orchestrator.trace_sink = file_trace_sink(settings.traces_dir)
 
     health: HealthService = app.state.health
 

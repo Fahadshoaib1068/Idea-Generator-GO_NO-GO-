@@ -31,6 +31,7 @@ from schemas.api import (
 )
 from schemas.trace import TraceKind, TraceRecord
 from schemas.verdict import Verdict
+from services.critic.guard import requires_approval
 from services.orchestrator.agents import AgentError, AgentReply, TransientAgentError
 
 logger = logging.getLogger(__name__)
@@ -168,8 +169,9 @@ class Budget:
         return self.limit_usd + self.approved_extra_usd - self.spent_usd
 
     def would_exceed(self, estimated_usd: float) -> bool:
-        over_cost = (
-            self.spent_usd + estimated_usd > self.limit_usd + self.approved_extra_usd + 1e-12
+        # The policy is M12's (approval above budget); M3 enforces it before each step.
+        over_cost = requires_approval(
+            self.spent_usd, estimated_usd, self.limit_usd + self.approved_extra_usd
         )
         over_tokens = self.tokens >= self.limit_tokens
         return over_cost or over_tokens
@@ -384,6 +386,7 @@ class StageRunner:
         tool: str | None = None,
         parent: int | None = None,
         trace_input: Any = None,
+        record_output: bool = False,
     ) -> T:
         ctx = self.ctx
         self._check_budget(stage, agent, estimated_cost_usd)
@@ -433,7 +436,8 @@ class StageRunner:
                 tool=tool,
                 model=usage.model or _model_for(kind),
                 input=trace_input,
-                output=_summary(reply.value),
+                # Deterministic tool results (M11) are kept whole so a run can be replayed.
+                output=_full(reply.value) if record_output else _summary(reply.value),
                 tokens_in=usage.tokens_in,
                 tokens_out=usage.tokens_out,
                 cost_usd=usage.cost_usd,
@@ -449,6 +453,10 @@ class StageRunner:
 
 def _model_for(kind: TraceKind) -> str | None:
     return "unknown" if kind is TraceKind.LLM_CALL else None
+
+
+def _full(value: Any) -> Any:
+    return value.model_dump(mode="json") if hasattr(value, "model_dump") else value
 
 
 def _summary(value: Any) -> Any:

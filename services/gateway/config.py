@@ -55,6 +55,14 @@ class GatewaySettings(ServiceSettings):
     # Phase 7: Validate scorers from M9 (which call M10).
     validators_enabled: bool = False
     validators_url: str = "http://validators:8000"
+    # Phase 8: the real M11 engine (in-process when VERDICT_URL is empty), M12, M13.
+    verdict_enabled: bool = False
+    verdict_url: str = ""
+    critic_enabled: bool = False
+    critic_url: str = "http://critic:8000"
+    agentops_url: str = ""
+    # Without AGENTOPS_URL, traces go to this directory (empty = not exported).
+    traces_dir: str = ""
 
     # --- Auth ------------------------------------------------------------------
     jwt_secret: SecretStr | None = None
