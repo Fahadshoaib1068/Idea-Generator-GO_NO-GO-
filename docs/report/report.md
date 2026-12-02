@@ -141,7 +141,7 @@ The tuned floor of 2.5 is **not** in the ConfigMap yet: it would also turn the d
 - 401 examples (idea, evidence, dimension) from 70 knowledge-base ideas, covering all six dimensions and all score levels (skewed towards 5).
 - Labels were drafted by Groq under our rubrics. A label citing an id it was not shown was dropped.
 - Split by idea 80/20: 319 train, 82 test.
-- Hand checks: an AI pre-check suggests fixes for 32 of the 82 test rows. **The members' checks of at least 60 rows are still to do** (`jobs/finetune/data/handcheck.csv`).
+- Hand checks: all 82 test rows were checked by the members (Fahad 30, Jahanzaib 52) on 2026-12-02, starting from an AI pre-check that suggested fixes for 32 rows (`jobs/finetune/data/handcheck.csv`).
 
 **Settings.** Qwen2.5-1.5B-Instruct, 4-bit QLoRA with Unsloth on a free Colab T4: rank 16, alpha 16, learning rate 2e-4, 3 epochs, effective batch 16, cosine schedule, loss on the answer only. Final training loss 0.725. The model was exported as `scorer-lora-v1.Q4_K_M.gguf` (a release asset, not in git).
 
@@ -149,9 +149,14 @@ The tuned floor of 2.5 is **not** in the ConfigMap yet: it would also turn the d
 |---|---|---|---|---|---|
 | Base Qwen2.5-1.5B | – | 0.00 | 0.00 | 0.00 | 3.1 s (T4) |
 | **scorer-lora@v1** | **1.46** | **0.63** | **1.00** | **1.00** | 1.4 s (T4) |
-| Hosted Groq gpt-oss-20b | *pending* | | | | |
+| scorer-lora@v1, GGUF Q4_K_M on laptop CPU | 1.59 | 0.56 | 1.00 | 1.00 | 11.9 s (CPU) |
+| Hosted Groq gpt-oss-20b | *pending (free-tier quota)* | | | | |
 
-**Where fine-tuning did not help:** *to be filled from the local run of the GGUF (an example with a large error).*
+Rows 1–3 are scored against the draft labels. Against the members' hand checks (all 82 test rows), the local run scores **MAE 1.77, within 1: 0.43**: the hand checks lowered 32 optimistic draft scores, and the model had learned that optimism.
+
+**Where fine-tuning did not help:** a Chromium fork, scored on feasibility for a student with 640 hours.
+- The fine-tuned model gave **5** ("the effort fits within about 75% of available time"). The hand check says **1**.
+- The computed effort feature had said 60 hours, because no scope words matched, and the model learned to trust that feature rather than judge the scope itself. The rule fix for whole-product scope (Section 3.5) corrects the feature, not the model's habit.
 
 **Reading.**
 - Fine-tuning made a small model follow the exact output format and the evidence rule every time. That was the Guide's goal: cheaper and more consistent, not smarter.
