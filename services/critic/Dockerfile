@@ -6,7 +6,10 @@ COPY requirements.txt ./
 RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 
 FROM python:3.12.8-slim-bookworm
-RUN useradd --create-home --uid 10001 app
+# Patch OS packages: the pinned base image lags behind Debian security fixes (Trivy gate).
+RUN apt-get update && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --create-home --uid 10001 app
 WORKDIR /app
 COPY --from=build /install /usr/local
 COPY schemas/ ./schemas/
