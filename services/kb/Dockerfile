@@ -18,8 +18,12 @@ COPY services/ ./services/
 COPY config/ ./config/
 COPY rubrics/ ./rubrics/
 COPY alembic.ini ./
+# The two public models are baked in at build time, so the pod never downloads at
+# runtime: only M5 may reach the internet (NetworkPolicy).
+ENV HF_HOME=/app/.hf
+RUN python -c "from sentence_transformers import SentenceTransformer, CrossEncoder; SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2'); CrossEncoder('cross-encoder/ms-marco-MiniLM-L-6-v2')"     && chown -R app:app /app/.hf
 USER app
-ENV PYTHONUNBUFFERED=1 LOG_JSON=true
+ENV PYTHONUNBUFFERED=1 LOG_JSON=true HF_HUB_OFFLINE=1
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health').status==200 else 1)"
 CMD ["uvicorn", "services.kb.main:app", "--host", "0.0.0.0", "--port", "8000"]
