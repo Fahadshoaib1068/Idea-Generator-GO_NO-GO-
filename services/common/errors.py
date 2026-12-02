@@ -59,6 +59,13 @@ class ConflictError(ServiceError):
     code = "conflict"
 
 
+class InputRejectedError(ServiceError):
+    """The M12 input rail refused the student's text (injection or a pasted secret)."""
+
+    status_code = 422
+    code = "input_rejected"
+
+
 class NotImplementedYetError(ServiceError):
     """Endpoint is in the contract but scheduled for a later phase."""
 

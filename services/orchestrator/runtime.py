@@ -31,6 +31,7 @@ from schemas.api import (
 )
 from schemas.trace import TraceKind, TraceRecord
 from schemas.verdict import Verdict
+from services.critic.guard import requires_approval
 from services.orchestrator.agents import AgentError, AgentReply, TransientAgentError
 
 logger = logging.getLogger(__name__)
@@ -168,8 +169,9 @@ class Budget:
         return self.limit_usd + self.approved_extra_usd - self.spent_usd
 
     def would_exceed(self, estimated_usd: float) -> bool:
-        over_cost = (
-            self.spent_usd + estimated_usd > self.limit_usd + self.approved_extra_usd + 1e-12
+        # The policy is M12's (approval above budget); M3 enforces it before each step.
+        over_cost = requires_approval(
+            self.spent_usd, estimated_usd, self.limit_usd + self.approved_extra_usd
         )
         over_tokens = self.tokens >= self.limit_tokens
         return over_cost or over_tokens

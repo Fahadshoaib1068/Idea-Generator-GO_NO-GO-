@@ -356,7 +356,8 @@ class Skeptic:
                         ObjectionItem(
                             objection_id=_key("obj", request.idea_text + score.dimension.value),
                             text=f"{len(hits)} close products exist in the knowledge base, "
-                            f"so {score.dimension.value} looks overrated.",
+                            f"so {score.dimension.value} looks overrated: "
+                            + "; ".join(h.evidence.quote[:80] for h in hits[:3]),
                             evidence_ids=[h.evidence.evidence_id for h in hits[:3]],
                             dimension=score.dimension,
                         )

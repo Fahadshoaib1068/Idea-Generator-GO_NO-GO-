@@ -52,11 +52,14 @@ from services.orchestrator.runtime import (
     StageRunner,
     ValidateStage,
 )
+from services.verdict.engine import load_config as load_verdict_config
 
 MAX_DEBATE_ROUNDS = 3
-CHALLENGE_PENALTY = 0.5
-CHALLENGE_MAX_PENALTY = 1.0
-CHALLENGE_CONFIDENCE_PENALTY = 0.1
+# Challenge arithmetic comes from the M11 rules (config/verdict.yaml, a ConfigMap).
+_CHALLENGE = load_verdict_config().challenge
+CHALLENGE_PENALTY = _CHALLENGE.penalty_per_objection
+CHALLENGE_MAX_PENALTY = _CHALLENGE.max_penalty
+CHALLENGE_CONFIDENCE_PENALTY = _CHALLENGE.confidence_penalty
 Features = dict[str, float | int | bool | str]
 
 
@@ -706,7 +709,7 @@ class DiscoverWorkflow:
                         claims=[
                             Claim(
                                 claim_id=i.key,
-                                text=f"{i.title} addresses an evidenced gap",
+                                text=f"{i.title} addresses an evidenced gap: {i.text}"[:2000],
                                 evidence_ids=[e for e in i.gap_evidence_ids if "#c" in e],
                             )
                             for i in ideas
