@@ -29,7 +29,12 @@ secrets/
 
 # Data, traces and model artefacts (large files go to release assets or a registry)
 traces/
-eval/results/
+eval/results/*
+# Results the report cites are committed (Description Section 6).
+!eval/results/verdict_eval_before.json
+!eval/results/verdict_eval_after.json
+!eval/results/verdict_tuning.json
+!eval/results/finetune/
 models/
 *.safetensors
 *.gguf
