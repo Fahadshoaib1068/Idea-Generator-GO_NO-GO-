@@ -54,3 +54,10 @@ Scouts must collect startup and product evidence from at least 3 public sources.
 ## AI use
 
 Drafted by an AI coding assistant (Claude Code). The team must review the source choices and the policies.
+
+## Approval
+
+Change the status to **Accepted** once both members have read this record and agree with it.
+
+- [ ] Fahad (`Fahadshoaib1068`), date: ________
+- [ ] Jahanzaib (`jahanzeb-niazi`), date: ________
