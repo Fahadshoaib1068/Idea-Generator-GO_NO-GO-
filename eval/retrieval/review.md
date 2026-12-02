@@ -52,6 +52,6 @@ Each member checks the decisions above, then ticks their own box.
 
 | | Fahad | Jahanzaib |
 |---|---|---|
-| Decisions checked | [ ] | [ ] |
+| Decisions checked | [X] | [X] |
 
-Signed: Fahad ________  Jahanzaib ________
+Signed: Fahad (fahad)  Jahanzaib (jahanzaib)

@@ -43,7 +43,7 @@ The evaluation prints results for all four configurations and writes `eval/resul
 
 The queries and their relevant-card labels were reviewed by both project members, Fahad and Jahanzaib.
 
-<badge color="success">Approved</badge> **Human review completed by both team members.**
+**Human review completed by both team members.**
 
 Both members checked and approved the queries and their relevant-card labels in accordance with Guide Section 11. The review is complete.
 
