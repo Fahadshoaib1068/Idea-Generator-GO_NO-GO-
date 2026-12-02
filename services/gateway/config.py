@@ -52,6 +52,9 @@ class GatewaySettings(ServiceSettings):
     analyst_url: str = "http://analyst:8000"
     ideation_enabled: bool = False
     ideation_url: str = "http://ideation:8000"
+    # Phase 7: Validate scorers from M9 (which call M10).
+    validators_enabled: bool = False
+    validators_url: str = "http://validators:8000"
 
     # --- Auth ------------------------------------------------------------------
     jwt_secret: SecretStr | None = None

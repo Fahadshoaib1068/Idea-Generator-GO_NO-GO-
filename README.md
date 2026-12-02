@@ -7,7 +7,7 @@ This is the FAST-NUCES CS4032 Software Construction and Development semester pro
 
 The language model never decides the verdict. Models produce evidence-backed scores, and a deterministic, unit-tested engine (M11) turns them into the verdict.
 
-> **Status (Phase 6):**
+> **Status (Phase 7):**
 >
 > - **Phase 1** set up the foundation: shared contracts, the service kit, the gateway skeleton and CI.
 > - **Phase 2** adds **M2**: PostgreSQL models and Alembic migrations, repositories, registration and login (Argon2id + JWT), the profile, history, run and compare endpoints with per-user isolation, and the Redis verdict and retrieval cache. See **[docs/m2-storage.md](docs/m2-storage.md)**.
@@ -16,6 +16,7 @@ The language model never decides the verdict. Models produce evidence-backed sco
 > - **Phase 4** adds **M5, the tool layer** (the only exit to the internet: allow-list, URL and redirect safety, robots.txt, per-domain rate limits, 429 handling, cache, prompt-injection sanitiser) and **M4, the scouts** (Hacker News, GitHub and Reddit official APIs, de-duplicated cards, on-demand and scheduled). See **[docs/m4-m5-scouts-tools.md](docs/m4-m5-scouts-tools.md)**.
 > - **Phase 5** adds **M6, the knowledge base**, and **M6i, ingestion**. Cards go to PostgreSQL and chunk embeddings to ChromaDB under shared card ids. Search is hybrid: vector + BM25, rank fusion, then cross-encoder reranking, with source, date and niche filters. A Redis retrieval cache, freshness and coverage stats, and a CI retrieval quality gate on 26 hand-written queries complete it. **Product Hunt** (official API) joins Hacker News and GitHub as the third live source. See **[docs/m6-knowledge-base.md](docs/m6-knowledge-base.md)**.
 > - **Phase 6** adds **M7, the niche and trend analyst**: 51 named niches, monthly series, rising/flat/saturated labels and evidence-backed gaps. It also adds **M8, the debate agents** (Ideator, Gap Analyst, Skeptic), which may cite only evidence they were given. Hosted-model calls (Groq by default, or Gemini) go through M5, with a rule-based fallback. See **[docs/m7-m8-analyst-ideation.md](docs/m7-m8-analyst-ideation.md)**.
+> - **Phase 7** adds **versioned rubrics** (`rubrics/`) and **M9, the four scorers**. They compute features in code, ask M10 for a judgment, use rules as a fallback, and cite evidence or abstain. It also adds **M10, the scoring model** (a fine-tuned model via llama.cpp, schema and citation checks, retry, then a hosted fallback) and **M10t**: dataset builder, hand-check sheet, Colab QLoRA notebook and model comparison. See **[docs/m9-m10-validation-finetuning.md](docs/m9-m10-validation-finetuning.md)**.
 > - **No web UI yet:** `services/ui` is a placeholder. Use the gateway's `/docs` page to try the API.
 >
 > **No infrastructure is started on the development laptop.** The gateway runs with plain Python on a local SQLite file and an in-memory cache. The PostgreSQL and Redis code paths have integration tests and a `docker-compose.yml`, but they **have not yet been run against real PostgreSQL or Redis**.
@@ -52,7 +53,7 @@ The decision records are in [docs/decisions/](docs/decisions/).
 README.md  pyproject.toml  requirements.txt  requirements-dev.txt  requirements-kb.txt  .env.example  Jenkinsfile
 alembic.ini          migrations config (URL comes from DATABASE_URL)
 docker-compose.yml   PostgreSQL + Redis for integration tests (not run on the dev laptop)
-docs/                architecture.md, api-contracts.md, m2-storage.md, m3-orchestrator.md, m4-m5-scouts-tools.md, m6-knowledge-base.md, m7-m8-analyst-ideation.md, decisions/, ai-usage-log.md, contribution-table.md
+docs/                architecture.md, api-contracts.md, m2-storage.md, m3-orchestrator.md, m4-m5-scouts-tools.md, m6-knowledge-base.md, m7-m8-analyst-ideation.md, m9-m10-validation-finetuning.md, decisions/, ai-usage-log.md, contribution-table.md
 schemas/             shared Pydantic contracts: profile, cards, scoring, verdict, trace, api
 services/
   common/            service kit: settings, JSON logging, error format, /health /ready /metrics, app factory
@@ -63,16 +64,18 @@ services/
   scouts/            M4: source connectors, runner, de-duplicating store, job (CronJob), collect, POST /scout
   analyst/           M7: clustering, trends, gaps (job), POST /niches/select, GET /niches /gaps
   ideation/          M8: Ideator, Gap Analyst, Skeptic (model via M5 or rules), POST /ideate /enrich /object
+  validators/        M9: features, rubric rules, four scorers, POST /scorers/{name}
+  scorer/            M10: POST /score (fine-tuned model, hosted fallback); M10t dataset and comparison
   llm/               shared model client: schema-checked JSON through M5, replay for tests
   kb/                M6/M6i: chunking, embeddings, Chroma store, BM25, rerank, hybrid retriever, ingestion, POST /search
   ui/                M1 web UI (later phase)
   orchestrator/ scouts/ tools/ kb/ analyst/ ideation/ validators/ scorer/ verdict/ critic/ agentops/
                      M3–M13: one service each (health-only in Phase 1, README lists its must-haves)
-jobs/                ingestion/ (M6i: collection query list), finetune/ (M10t), evaluation/ (M13)
+jobs/                ingestion/ (M6i: collection query list), finetune/ (M10t: config, Colab notebook, data), evaluation/ (M13)
 rubrics/             versioned rubric files, one per dimension
 config/              verdict.yaml: weights, thresholds, gates (becomes a ConfigMap)
 eval/                retrieval/ (snapshot, 26 queries, baseline, CI gate), verdict/ (labelled set), datasets/
-tests/               contracts/ (schemas), service_tests/ (gateway API, auth, runs, health), storage_tests/ (M2), orchestrator_tests/ (M3), tools_tests/ (M5), scouts_tests/ (M4), kb_tests/ (M6/M6i), analyst_tests/ (M7), ideation_tests/ (M8 + Discover end to end)
+tests/               contracts/ (schemas), service_tests/ (gateway API, auth, runs, health), storage_tests/ (M2), orchestrator_tests/ (M3), tools_tests/ (M5), scouts_tests/ (M4), kb_tests/ (M6/M6i), analyst_tests/ (M7), ideation_tests/ (M8 + Discover end to end), validation_tests/ (M9, M10, M10t)
 scripts/             create-test-db.sql (Compose init)
 k8s/                 manifests (platform phase)
 .github/workflows/   ci.yml (CI: lint, types, tests; retrieval quality gate)
@@ -168,6 +171,8 @@ All settings come from environment variables. Kubernetes will supply the same na
 | `GITHUB_TOKEN`, `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`, `PRODUCTHUNT_TOKEN` | source API credentials, read **only** by M5 (Secrets in Kubernetes) |
 | `ANALYST_ENABLED`, `ANALYST_URL`, `IDEATION_ENABLED`, `IDEATION_URL` | `true` = Discover uses the real M7 and M8 (default: mocks) |
 | `LLM_ENABLED`, `LLM_PROVIDER`, `LLM_TOOLS_MODE`, `GROQ_MODEL`, `GROQ_API_KEY`, `GEMINI_MODEL`, `GEMINI_API_KEY` | M8's hosted model through M5 (Groq or Gemini). Keys are read **only** by M5. Off means rules |
+| `VALIDATORS_ENABLED`, `VALIDATORS_URL`, `SCORER_URL` | `true` = Validate scores come from M9, which calls M10 (raise `AGENT_TIMEOUT_SECONDS` to about 120) |
+| `SCORER_MODEL_URL`, `SCORER_MODEL_LABEL`, `SCORER_FALLBACK_ENABLED` | M10: the fine-tuned model server (llama.cpp) and the hosted fallback (Groq via M5) |
 | `KB_ENABLED`, `KB_URL` | `true` = Validate evidence search goes to M6. Default `false` (mock) |
 | `VECTOR_STORE`, `CHROMA_HOST`, `CHROMA_PORT`, `CHROMA_PATH` | Chroma server (Kubernetes) or on-disk Chroma (laptop, CI) |
 | `KB_EMBEDDER`, `KB_EMBEDDING_MODEL`, `KB_RERANKER`, `KB_RERANK_MODEL`, `KB_CANDIDATES`, `KB_RERANK_TOP` | M6 models and search sizes |

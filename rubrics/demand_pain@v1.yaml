@@ -1,0 +1,27 @@
+# M9 Demand and Pain scorer. Higher is better for the student.
+dimension: demand_pain
+version: 1
+scale: 0-5
+question: "Do many independent people show the same strong, recurring problem?"
+anchors:
+  5: "Five or more independent sources on 2+ platforms show the same recurring problem, with recent posts (last 12 months)."
+  4: "Four or more sources on 2+ platforms show the problem; some are recent."
+  3: "Two or three sources show the problem; no clear recency or growth."
+  2: "Sources mention the topic but the pain is weak, vague or mostly about something else."
+  1: "A single weak or old mention."
+  0: "No evidence of the problem."
+features: [n_sources, n_platforms, complaint_count]
+output_schema: score, confidence, evidence_ids, reason
+examples:
+  - input: "Chase unpaid freelance invoices automatically. Evidence: 3 Ask HN threads on unpaid invoices (2025-2026), a Product Hunt launch with many votes, 2 GitHub invoicing tools."
+    expected: { score: 5, evidence_ids: ["card_a#c0", "card_b#c0", "card_c#c0"] }
+  - input: "Spaced-repetition flashcards from lecture notes. Evidence: 2 HN posts about exam prep pain, 2 GitHub flashcard repos, 1 recent."
+    expected: { score: 4, evidence_ids: ["card_a#c0", "card_b#c0"] }
+  - input: "Group trip planner. Evidence: 2 Product Hunt launches, 1 HN discussion of trip planning, none of them complaints."
+    expected: { score: 3, evidence_ids: ["card_a#c0", "card_b#c0"] }
+  - input: "AI poem generator for pets. Evidence: 2 posts about pets that do not mention any problem."
+    expected: { score: 2, evidence_ids: ["card_a#c0"] }
+  - input: "Fax-to-email bridge. Evidence: one HN comment from 2015."
+    expected: { score: 1, evidence_ids: ["card_a#c0"] }
+  - input: "Blockchain toothbrush tracker. Evidence: nothing related was retrieved."
+    expected: { score: 0, evidence_ids: [] }

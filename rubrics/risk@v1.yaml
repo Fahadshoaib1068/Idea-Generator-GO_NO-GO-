@@ -1,0 +1,27 @@
+# M9 Risk scorer. Higher = safer (no legal, privacy, safety or platform-dependency concern).
+dimension: risk
+version: 1
+scale: 0-5
+question: "Are there legal, privacy, safety or platform-dependency risks?"
+anchors:
+  5: "No personal or sensitive data, no regulated domain, no dependence on one platform's goodwill."
+  4: "Ordinary personal data (accounts, emails) handled in a standard way."
+  3: "Depends on a third-party API or handles payments through a provider."
+  2: "Sensitive data (health, finance, children) or a platform whose terms limit the use."
+  1: "Regulated domain (medical advice, lending) or scraping against terms."
+  0: "Clearly illegal or unsafe (unlicensed gambling, medical diagnosis, surveillance)."
+features: [risk_terms, regulated_domain, platform_dependency, personal_data]
+output_schema: score, confidence, evidence_ids, reason
+examples:
+  - input: "Offline markdown note app; no accounts."
+    expected: { score: 5, evidence_ids: ["card_a#c0"] }
+  - input: "Task manager with email login."
+    expected: { score: 4, evidence_ids: ["card_a#c0"] }
+  - input: "Invoice app that sends payments through Stripe."
+    expected: { score: 3, evidence_ids: ["card_a#c0"] }
+  - input: "Personal finance tracker that connects bank accounts."
+    expected: { score: 2, evidence_ids: ["card_a#c0"] }
+  - input: "Bot that scrapes LinkedIn profiles."
+    expected: { score: 1, evidence_ids: ["card_a#c0"] }
+  - input: "App that diagnoses skin cancer from photos."
+    expected: { score: 0, evidence_ids: ["card_a#c0"] }
