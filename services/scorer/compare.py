@@ -54,6 +54,7 @@ async def evaluate(
     errors: list[float] = []
     within = valid = real = unavailable = 0
     latencies: list[float] = []
+    details: list[dict[str, Any]] = []  # per example, to find where a model did not help
     for row in rows:
         system, user = row["messages"][0]["content"], row["messages"][1]["content"]
         text = None
@@ -83,6 +84,16 @@ async def evaluate(
             real += 1
         error = abs(answer.score - score_of(row))
         errors.append(error)
+        details.append(
+            {
+                "id": row["id"],
+                "dimension": row["dimension"],
+                "label": score_of(row),
+                "predicted": answer.score,
+                "error": round(error, 2),
+                "reason": answer.reason[:200],
+            }
+        )
         within += error <= 1
     n = len(rows) - unavailable  # answers actually obtained (valid or not)
     return {
@@ -95,6 +106,7 @@ async def evaluate(
         "real_evidence_rate": round(real / n, 3) if n else None,
         "latency_ms": round(statistics.mean(latencies), 1) if latencies else None,
         "cost_per_score_usd": cost_per_call,
+        "details": details,
     }
 
 

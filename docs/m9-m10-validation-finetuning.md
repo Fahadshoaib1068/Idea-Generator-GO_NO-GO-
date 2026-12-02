@@ -82,10 +82,19 @@ Results on the 82 test examples (Colab run, 2026-12-02):
 |---|---|---|---|---|---|---|
 | base Qwen2.5-1.5B (4-bit) | – | 0.00 | **0.00** | 0.00 | 3.1 s (T4) | $0 |
 | **scorer-lora@v1** | **1.46** | **0.63** | **1.00** | **1.00** | 1.4 s (T4) | $0 |
+| scorer-lora@v1, GGUF Q4_K_M on this laptop's CPU (Ollama) | 1.59 | 0.56 | 1.00 | 1.00 | 11.9 s (4-core CPU) | $0 |
 | hosted (Groq gpt-oss-20b) | not measured yet | | | | | $0 (free tier) |
 
 - **Fine-tuning taught the format.** The base model never produced the exact JSON the schema needs (score, confidence, evidence_ids, reason), so none of its answers could be scored. The fine-tuned model always did, and it cited only evidence ids it was shown. This is the main aim of the Guide: a cheaper, more consistent model that follows the rubric format and the evidence rule.
 - **Agreement is moderate.** An MAE of 1.46 and 63% within one point is against draft labels that a hosted model wrote. The fine-tuned model learned those labels' skew towards 5 (145 of 401 examples).
+**Against the members' hand checks** (all 82 test examples checked on 2026-12-02, after the Colab run): the local GGUF run scores **MAE 1.77, within 1: 0.43**. The hand checks corrected 32 draft labels, mostly downwards, so the model's agreement drops: it learned the drafts' optimism. The Colab rows could not be re-scored, because the notebook keeps no per-example answers. `eval/results/finetune/comparison.json` has every answer of the local run.
+
+**Where fine-tuning did not help: a Chromium fork (`card_b2e8878738802e86`, feasibility).**
+- The student has 640 hours, Python and ML skills, and a free GPU.
+- **The model answered 5**: "building a Chromium fork is feasible; the effort fits within about 75% of available time". The hand check says 1, and the hosted draft said 0.
+- **Why:** the computed `estimated_effort_hours` feature was 60 h, because the rules saw no scope words, and the fine-tuned model learned to trust that ratio. It copied the feature instead of judging the scope.
+- The rule fix in Phase 10 (whole-product scope) addresses the feature. The model still repeats whatever the features say, which is the cost of a small model trained on 319 examples.
+
 - **The hosted row is missing.** On 2026-12-02 Groq's free tier returned 429 for every call after the day's evaluations. `compare.py` now waits and retries; run `python -m services.scorer.compare` when the quota resets.
 
 The labels are draft hosted-model labels until at least 60 are hand-checked, so the hosted row will look better than it is until then.
