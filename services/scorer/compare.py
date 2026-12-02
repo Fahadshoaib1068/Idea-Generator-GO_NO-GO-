@@ -33,7 +33,7 @@ from services.scorer.model import LocalModelClient
 from services.scorer.prompting import ModelScore, resolve_ids
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "eval" / "results" / "finetune_comparison.json"
+OUT = ROOT / "eval" / "results" / "finetune" / "comparison.json"
 
 
 def _shown_ids(user_content: str) -> list[str]:
