@@ -40,14 +40,15 @@ Auth, sessions, the database and the cache are described in [m2-storage.md](m2-s
 | `GET /runs/{id}/events` | — | SSE (`text/event-stream`): `id: seq`, `event: type`, `data: RunEvent JSON`. Replays after `Last-Event-ID`, then streams until the run finishes or pauses | **Done (Phase 3)**, auth |
 | `POST /runs/{id}/answer` | `AnswerRequest {question_id, answer}` | `RunStatus` (resumes the run). 409 if not waiting or wrong question | **Done (Phase 3)**, auth |
 | `POST /runs/{id}/approve` | `ApproveRequest {approval_id, decision: approve\|decline}` | `RunStatus` (resumes, or skips/cancels on decline). 409 if not waiting or wrong id | **Done (Phase 3)**, auth |
-| `POST /ideas/{id}/challenge` | `ChallengeRequest {version, dimension, claim, evidence_ids[]}` | `ChallengeResponse {outcome: defended\|removed, explanation, updated_score?, verdict}` | 501 |
-| `POST /ideas/{id}/whatif` | `WhatIfRequest {version, change}` | 202 `RunCreated` (new version) | 501 |
+| `POST /ideas/{id}/challenge` | `ChallengeRequest {version, dimension, claim, evidence_ids[]}` | `ChallengeResponse {outcome: defended\|removed, explanation, updated_score?, verdict}` | **Done (Phase 9)**. M12 claim check. When the claim is removed, the score drops and M11 decides again |
+| `POST /ideas/{id}/whatif` | `WhatIfRequest {version, change}` | 202 `RunCreated` (new version) | **Done (Phase 9)**. Creates version N+1 and re-validates |
+| `GET /cards/{id}` | none | `{card_id, name, summary, source, url, platforms}` | **Done (Phase 9)**. Evidence links for the UI, read from M6 |
 | `GET /ideas` | — | `IdeaSummary[]` (caller's ideas, newest first) | **Done (Phase 2)**, auth |
 | `GET /ideas/{id}/versions` | — | `IdeaVersion[]` with each version's latest verdict. 404 for other users' ideas | **Done (Phase 2)**, auth |
 | `GET /compare?a={id}&b={id}` | — | `CompareResponse {rows: CompareRow[6], verdict_a, verdict_b}` from each idea's latest verdict. 404 if either idea is not the caller's | **Done (Phase 2)**, auth |
 | `GET /metrics` | — | Prometheus text, plus `cache_lookups_total` | Done |
 
-Endpoints still at 501 (`/ideas/{id}/challenge`, `/ideas/{id}/whatif`) get auth when they are implemented. The orchestrator itself is described in [m3-orchestrator.md](m3-orchestrator.md).
+Every endpoint is implemented. Challenge and what-if need auth, check ownership, and pass their free text through the M12 input rail. POST, PUT and DELETE are rate-limited per client (429 with `Retry-After`). The orchestrator itself is described in [m3-orchestrator.md](m3-orchestrator.md).
 
 `RunEvent.type` values: `agent_started`, `agent_finished`, `tool_call`, `cost_update`, `question`, `approval_required`, `result`, `error`.
 
