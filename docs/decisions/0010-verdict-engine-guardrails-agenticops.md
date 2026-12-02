@@ -40,3 +40,10 @@ There is no human-labelled verdict set yet, and the laptop runs no Prometheus or
 ## AI use
 
 Drafted by AI (Claude Code), to be reviewed and changed by both members.
+
+## Approval
+
+Change the status to **Accepted** once both members have read this record and agree with it.
+
+- [ ] Fahad (`Fahadshoaib1068`), date: ________
+- [ ] Jahanzaib (`jahanzeb-niazi`), date: ________

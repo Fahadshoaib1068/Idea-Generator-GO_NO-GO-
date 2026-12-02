@@ -53,3 +53,10 @@ Groq's free tier often answers 429. Agents must not block a run while they wait 
 - One `dev.py start` brings up the whole system for testing on the laptop. Docker images are built and scanned only in CI.
 - When Groq is rate-limited, runs finish with rule-based scores and the trace shows which agents fell back. This keeps runs fast, at the cost of lower-quality scores during rate limits.
 - The Kubernetes manifests and the real deploy stage are still to do.
+
+## Approval
+
+Change the status to **Accepted** once both members have read this record and agree with it.
+
+- [ ] Fahad (`Fahadshoaib1068`), date: ________
+- [ ] Jahanzaib (`jahanzeb-niazi`), date: ________

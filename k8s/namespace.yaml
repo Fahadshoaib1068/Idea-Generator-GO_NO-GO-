@@ -1,4 +1,4 @@
-# Applied in the deployment phase, not in Phase 1.
+# The namespace every object of the system lives in.
 apiVersion: v1
 kind: Namespace
 metadata:

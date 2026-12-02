@@ -33,7 +33,7 @@ from services.scorer.model import LocalModelClient
 from services.scorer.prompting import ModelScore, resolve_ids
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "eval" / "results" / "finetune_comparison.json"
+OUT = ROOT / "eval" / "results" / "finetune" / "comparison.json"
 
 
 def _shown_ids(user_content: str) -> list[str]:
@@ -45,20 +45,32 @@ def _shown_ids(user_content: str) -> list[str]:
 
 
 async def evaluate(
-    llm: LLMClient, rows: list[dict[str, Any]], cost_per_call: float = 0.0
+    llm: LLMClient,
+    rows: list[dict[str, Any]],
+    cost_per_call: float = 0.0,
+    retries: int = 0,
+    wait_seconds: float = 10.0,
 ) -> dict[str, Any]:
     errors: list[float] = []
-    within = valid = real = 0
+    within = valid = real = unavailable = 0
     latencies: list[float] = []
     for row in rows:
         system, user = row["messages"][0]["content"], row["messages"][1]["content"]
-        started = time.perf_counter()
-        try:
-            text, *_ = await llm.generate(system, user, ModelScore)
-        except LLMError:
-            latencies.append((time.perf_counter() - started) * 1000)
-            continue
+        text = None
+        for attempt in range(retries + 1):
+            started = time.perf_counter()
+            try:
+                text, *_ = await llm.generate(system, user, ModelScore)
+                break
+            except LLMError as exc:
+                if "rate" not in str(exc).lower() or attempt == retries:
+                    break
+                # A free-tier rate limit says nothing about the model: wait and ask again.
+                await asyncio.sleep(min(60.0, wait_seconds * 2**attempt))
         latencies.append((time.perf_counter() - started) * 1000)
+        if text is None:
+            unavailable += 1  # still rate-limited: not counted as an invalid answer
+            continue
         try:
             answer = ModelScore.model_validate_json(text)
         except ValidationError:
@@ -72,10 +84,11 @@ async def evaluate(
         error = abs(answer.score - score_of(row))
         errors.append(error)
         within += error <= 1
-    n = len(rows)
+    n = len(rows) - unavailable  # answers actually obtained (valid or not)
     return {
         "model": llm.model,
         "n": n,
+        "unavailable": unavailable,
         "mae": round(statistics.mean(errors), 3) if errors else None,
         "within_1": round(within / n, 3) if n else None,
         "valid_json_rate": round(valid / n, 3) if n else None,
@@ -106,7 +119,9 @@ async def run(endpoints: dict[str, str], hosted: bool, limit: int | None = None)
 
         layer = ToolLayer(load_config())
         try:
-            results.append(await evaluate(OpenAICompatibleClient(layer, temperature=0.0), rows))
+            results.append(
+                await evaluate(OpenAICompatibleClient(layer, temperature=0.0), rows, retries=5)
+            )
         finally:
             await layer.close()
     report = {

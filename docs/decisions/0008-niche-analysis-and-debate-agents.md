@@ -63,3 +63,10 @@ The team first chose the Gemini free tier as the hosted model. Only M5 may reach
 ## AI use
 
 Drafted by AI (Claude Code). The method and the numbers are to be checked and changed by both members in PR review.
+
+## Approval
+
+Change the status to **Accepted** once both members have read this record and agree with it.
+
+- [ ] Fahad (`Fahadshoaib1068`), date: ________
+- [ ] Jahanzaib (`jahanzeb-niazi`), date: ________

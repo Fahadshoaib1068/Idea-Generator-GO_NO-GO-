@@ -63,3 +63,10 @@ The third source failed in Phase 4: Reddit refused a new app ("max clients"), an
 ## AI use
 
 Drafted by AI (Claude Code). The options, numbers and query labels are to be checked and changed by both members during PR review.
+
+## Approval
+
+Change the status to **Accepted** once both members have read this record and agree with it.
+
+- [ ] Fahad (`Fahadshoaib1068`), date: ________
+- [ ] Jahanzaib (`jahanzeb-niazi`), date: ________

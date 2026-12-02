@@ -45,3 +45,10 @@ Tests (validation phase) cover every gate, every threshold edge (69.99, 70, 49.9
 ## AI use
 
 Drafted by an AI coding assistant (Claude Code) from Description Section 5. The team must review the formula and the starting values.
+
+## Approval
+
+Change the status to **Accepted** once both members have read this record and agree with it.
+
+- [ ] Fahad (`Fahadshoaib1068`), date: ________
+- [ ] Jahanzaib (`jahanzeb-niazi`), date: ________

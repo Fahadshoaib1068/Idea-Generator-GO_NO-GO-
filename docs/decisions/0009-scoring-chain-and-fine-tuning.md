@@ -61,3 +61,10 @@ The laptop has no GPU and little disk space. Training must happen on free Colab 
 ## AI use
 
 Drafted by AI (Claude Code). The draft labels are AI-generated. The hand checks and this record must be reviewed by both members.
+
+## Approval
+
+Change the status to **Accepted** once both members have read this record and agree with it.
+
+- [ ] Fahad (`Fahadshoaib1068`), date: ________
+- [ ] Jahanzaib (`jahanzeb-niazi`), date: ________

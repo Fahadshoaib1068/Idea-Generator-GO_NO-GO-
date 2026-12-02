@@ -34,6 +34,7 @@ class Usage:
     tokens_in: int = 0
     tokens_out: int = 0
     model: str | None = None
+    pages: int = 0  # pages fetched from the internet (M4 via M5)
 
 
 @dataclass(frozen=True)

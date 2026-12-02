@@ -158,10 +158,19 @@ class StageMachine:
 
 @dataclass
 class Budget:
+    """Per-run caps (Guide Section 7): cost, tokens, agent steps and fetched pages.
+
+    Going over any cap stops the run and asks the user (U4); approving raises the
+    cost cap by the step's estimate and the other caps by half."""
+
     limit_usd: float
     limit_tokens: int
+    limit_steps: int = 60
+    limit_pages: int = 40
     spent_usd: float = 0.0
     tokens: int = 0
+    steps: int = 0
+    pages: int = 0
     approved_extra_usd: float = 0.0
 
     @property
@@ -173,16 +182,28 @@ class Budget:
         over_cost = requires_approval(
             self.spent_usd, estimated_usd, self.limit_usd + self.approved_extra_usd
         )
-        over_tokens = self.tokens >= self.limit_tokens
-        return over_cost or over_tokens
+        return over_cost or bool(self.exceeded_caps())
+
+    def exceeded_caps(self) -> list[str]:
+        """Which of the non-cost caps are used up."""
+        caps = {
+            "tokens": self.tokens >= self.limit_tokens,
+            "steps": self.steps >= self.limit_steps,
+            "pages": self.pages >= self.limit_pages,
+        }
+        return [name for name, over in caps.items() if over]
 
     def approve(self, estimated_usd: float) -> None:
         self.approved_extra_usd += max(estimated_usd, 0.0)
         self.limit_tokens += max(self.limit_tokens // 2, 1)
+        self.limit_steps += max(self.limit_steps // 2, 1)
+        self.limit_pages += max(self.limit_pages // 2, 1)
 
-    def charge(self, cost_usd: float, tokens: int) -> None:
+    def charge(self, cost_usd: float, tokens: int, pages: int = 0) -> None:
         self.spent_usd = round(self.spent_usd + cost_usd, 6)
         self.tokens += tokens
+        self.steps += 1
+        self.pages += pages
 
 
 @dataclass(frozen=True)
@@ -365,6 +386,9 @@ class StageRunner:
             approval_id=approval_id,
             estimated_cost_usd=estimated,
             spent_usd=ctx.budget.spent_usd,
+            caps_reached=ctx.budget.exceeded_caps(),
+            steps=ctx.budget.steps,
+            pages=ctx.budget.pages,
         )
         ctx.emit(
             RunEventType.APPROVAL_REQUIRED,
@@ -428,7 +452,7 @@ class StageRunner:
                 )
                 raise StageFailedError(stage, agent, str(exc)) from exc
             usage = reply.usage
-            ctx.budget.charge(usage.cost_usd, usage.tokens_in + usage.tokens_out)
+            ctx.budget.charge(usage.cost_usd, usage.tokens_in + usage.tokens_out, usage.pages)
             ctx.trace(
                 agent,
                 kind,

@@ -37,6 +37,8 @@ class GatewaySettings(ServiceSettings):
     # --- M3 orchestrator (runs in the gateway process for now) -------------------
     run_budget_usd: float = Field(default=0.05, gt=0)
     run_budget_tokens: int = Field(default=50_000, ge=1)
+    run_budget_steps: int = Field(default=60, ge=1)
+    run_budget_pages: int = Field(default=40, ge=1)
     agent_timeout_seconds: float = Field(default=10.0, gt=0)
     agent_max_attempts: int = Field(default=3, ge=1, le=10)
     agent_retry_backoff_seconds: float = Field(default=0.2, ge=0)

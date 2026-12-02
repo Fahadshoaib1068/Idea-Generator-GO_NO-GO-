@@ -70,21 +70,23 @@ The prompt format is shared with the training data (`services/scorer/prompting.p
 - Qwen2.5-1.5B-Instruct, 4-bit QLoRA (Unsloth), r 16, alpha 16, learning rate 2e-4, 3 epochs, batch 4 × accumulation 4, cosine schedule, seed 11.
 - Loss on the assistant JSON only.
 - The notebook first evaluates the **base** model on the test split, trains, evaluates the **fine-tuned** model, then merges and exports `scorer-lora-v1.Q4_K_M.gguf` (published as a release asset, not in git).
-- **It has not been run yet.** It needs a free Colab T4, about 30 min, run by a team member.
+- **Run on 2026-12-02** on a free Colab T4 by Fahad. Final training loss **0.725**. The results are in `eval/results/finetune/finetune_results.json`, and the settings match `config.yaml`.
 
 **Comparison** (`python -m services.scorer.compare`):
 - The same metrics for every model: MAE and share within 1 point against the labels, valid-JSON rate, real-evidence rate, latency and cost per score.
 - Base and fine-tuned numbers come from the Colab run (`eval/results/finetune/finetune_results.json`). The hosted model is measured here (`--limit N` for rate limits):
 
-**Not measured yet.**
-- The hosted run (`python -m services.scorer.compare --limit 15`) did not finish within 7 minutes on Groq's free tier, which is rate-limited at roughly 30–40 s per call here. It was stopped and is not reported.
-- Base and fine-tuned numbers need the Colab run. Run both, then fill this table:
+Results on the 82 test examples (Colab run, 2026-12-02):
 
 | Model | MAE | within 1 | valid JSON | real evidence ids | latency | cost/score |
 |---|---|---|---|---|---|---|
-| base Qwen2.5-1.5B | – | – | – | – | – | $0 |
-| scorer-lora@v1 | – | – | – | – | – | $0 |
-| hosted (Groq gpt-oss-20b) | – | – | – | – | – | $0 (free tier) |
+| base Qwen2.5-1.5B (4-bit) | – | 0.00 | **0.00** | 0.00 | 3.1 s (T4) | $0 |
+| **scorer-lora@v1** | **1.46** | **0.63** | **1.00** | **1.00** | 1.4 s (T4) | $0 |
+| hosted (Groq gpt-oss-20b) | not measured yet | | | | | $0 (free tier) |
+
+- **Fine-tuning taught the format.** The base model never produced the exact JSON the schema needs (score, confidence, evidence_ids, reason), so none of its answers could be scored. The fine-tuned model always did, and it cited only evidence ids it was shown. This is the main aim of the Guide: a cheaper, more consistent model that follows the rubric format and the evidence rule.
+- **Agreement is moderate.** An MAE of 1.46 and 63% within one point is against draft labels that a hosted model wrote. The fine-tuned model learned those labels' skew towards 5 (145 of 401 examples).
+- **The hosted row is missing.** On 2026-12-02 Groq's free tier returned 429 for every call after the day's evaluations. `compare.py` now waits and retries; run `python -m services.scorer.compare` when the quota resets.
 
 The labels are draft hosted-model labels until at least 60 are hand-checked, so the hosted row will look better than it is until then.
 
@@ -97,7 +99,7 @@ The labels are draft hosted-model labels until at least 60 are hand-checked, so 
 | M10: its own container | The service is done. Dockerfiles and serving the GGUF in a container come in Phase 9 |
 | ≥ 300 training examples | **401** |
 | ≥ 60 checked by hand | **Not yet.** It needs both members (CSV ready) |
-| Comparison of base, fine-tuned and hosted | **Not yet.** The script and notebook are ready. It needs the Colab run, and the hosted run is slow on the free tier |
+| Comparison of base, fine-tuned and hosted | Base and fine-tuned **done** (Colab). Hosted waits for the Groq quota |
 | Data, scripts and documented commands in the repo | Done (`jobs/finetune/`, `services/scorer/`) |
 
 ## 6. Tests (`tests/validation_tests`, 19)
