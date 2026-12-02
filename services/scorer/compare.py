@@ -93,8 +93,9 @@ def test_rows() -> tuple[list[dict[str, Any]], str]:
     return rows, "draft (hosted-model) labels: NOT hand-checked yet"
 
 
-async def run(endpoints: dict[str, str], hosted: bool) -> dict[str, Any]:
+async def run(endpoints: dict[str, str], hosted: bool, limit: int | None = None) -> dict[str, Any]:
     rows, labels = test_rows()
+    rows = rows[:limit] if limit else rows
     results = []
     for label, url in endpoints.items():
         results.append(await evaluate(LocalModelClient(url, label, timeout=300.0), rows))
@@ -126,9 +127,10 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m services.scorer.compare")
     parser.add_argument("--endpoint", action="append", default=[], help="label=base_url")
     parser.add_argument("--no-hosted", action="store_true")
+    parser.add_argument("--limit", type=int, help="only the first N test examples (rate limits)")
     args = parser.parse_args(argv)
     endpoints = dict(item.split("=", 1) for item in args.endpoint)
-    report = asyncio.run(run(endpoints, hosted=not args.no_hosted))
+    report = asyncio.run(run(endpoints, hosted=not args.no_hosted, limit=args.limit))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))

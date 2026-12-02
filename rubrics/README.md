@@ -27,4 +27,4 @@ examples:
   - { input: "...", expected: { score: 5, evidence_ids: ["..."] } }
 ```
 
-The rubrics themselves get written in the validation phase.
+**Current set: r1** (all six at `@v1`, written in Phase 7). M9 puts each scorer's computed features into the prompt, and M10 and the fine-tuning data use the same prompt format (`services/scorer/prompting.py`).

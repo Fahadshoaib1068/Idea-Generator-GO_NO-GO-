@@ -1,23 +1,20 @@
 # M10 Scoring Model
 
-Fine-tuned 1B to 3B model (LoRA / QLoRA) in its own container that applies the rubrics.
+A fine-tuned 1.5B model (QLoRA, Qwen2.5-1.5B-Instruct) that applies the rubrics. It is served by llama.cpp from a Q4_K_M GGUF, with a hosted fallback. Design: [docs/m9-m10-validation-finetuning.md](../../docs/m9-m10-validation-finetuning.md).
 
-## Interfaces
+## Interfaces (internal)
 
-- `POST /score`
-- `GET /health`, `GET /ready`, `GET /metrics` (shared service kit)
+- `POST /score`: `ScoreRequest` → `ScoreResult` (a `DimensionScore`, plus the path: primary, fallback or abstain). Returns 503 when every model failed.
+- `GET /health`, `GET /ready`, `GET /metrics` (`scorer_requests_total{path=…}`, which counts fallbacks)
 
 ## Depends on
 
-- Model weights (release asset or registry, never Git)
-- Hosted model fallback
+- The model server at `SCORER_MODEL_URL` (llama.cpp `llama-server`, OpenAI-compatible). The weights are a release asset, **never in git**.
+- The hosted fallback: Groq through M5 (`SCORER_FALLBACK_ENABLED`, `GROQ_API_KEY`)
 
-## Must have (Description Section 4)
+## Must have (Description Section 4, Guide Section 6)
 
-- [ ] At least 300 training examples, at least 60 checked by hand
-- [ ] Validate output against the schema; retry once, then fall back to the hosted model
-- [ ] Comparison of base, fine-tuned and hosted models
-
-## Status
-
-Phase 1: skeleton only. Contracts are in `schemas/` and `docs/api-contracts.md`.
+- [x] Validate output against the schema (JSON **and** cited evidence ids). Retry once, then fall back to the hosted model and log it.
+- [x] Training data: the builder makes 300+ examples, split by idea (`jobs/finetune/data/`)
+- [ ] At least 60 examples checked by hand: needs both members (`handcheck.csv`)
+- [ ] Comparison of base, fine-tuned and hosted: the script and notebook are ready, but nothing has been measured yet
