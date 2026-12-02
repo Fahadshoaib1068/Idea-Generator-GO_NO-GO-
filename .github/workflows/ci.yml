@@ -1,8 +1,9 @@
 # Runs on every pull request into dev or main, and on pushes to dev.
 # Job `lint-type-test` is a required status check on main.
 # Job `retrieval-gate` is the M6 retrieval quality gate (Guide Section 8.1).
-# Later phases add: UI component tests, docker build, Trivy image scan and
-# Kubernetes manifest validation.
+# Job `ui` runs the UI type check, component tests and build; job `docker` builds
+# one image per module (tagged by commit SHA) and scans it with Trivy.
+# The platform phase adds Kubernetes manifest validation.
 name: CI
 
 on:
@@ -71,3 +72,48 @@ jobs:
           name: retrieval-results
           path: eval/results/retrieval.json
           if-no-files-found: ignore
+
+  ui:
+    # M1 web UI: type check, component tests (Vitest + Testing Library), production build.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: services/ui/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  docker:
+    # One image per module (Guide Section 4.4), tagged by commit SHA and scanned.
+    # A CRITICAL vulnerability with a fix available fails the build.
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [gateway, orchestrator, scouts, tools, kb, analyst, ideation, validators,
+                 scorer, verdict, critic, agentops, ui]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ${{ matrix.module }}
+        run: |
+          if [ "${{ matrix.module }}" = "ui" ]; then
+            docker build -t ui:${{ github.sha }} services/ui
+          else
+            docker build -f services/${{ matrix.module }}/Dockerfile -t ${{ matrix.module }}:${{ github.sha }} .
+          fi
+      - name: Scan ${{ matrix.module }} (Trivy)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: ${{ matrix.module }}:${{ github.sha }}
+          exit-code: "1"
+          severity: CRITICAL
+          ignore-unfixed: true
+          vuln-type: os,library
