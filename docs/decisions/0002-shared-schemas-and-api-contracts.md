@@ -1,6 +1,6 @@
 # 0002: Shared schemas and API contracts
 
-- **Status:** Proposed (needs approval from both members)
+- **Status:** Accepted
 - **Date:** 2026-11-30
 
 ## Context
@@ -45,5 +45,5 @@ Drafted by an AI coding assistant (Claude Code). The field lists were checked ag
 
 Change the status to **Accepted** once both members have read this record and agree with it.
 
-- [ ] Fahad (`Fahadshoaib1068`), date: ________
-- [ ] Jahanzaib (`jahanzeb-niazi`), date: ________
+- [X] Fahad (`Fahadshoaib1068`), date: 2026-11-30
+- [X] Jahanzaib (`jahanzeb-niazi`), date: 2026-11-30

@@ -1,6 +1,6 @@
 # 0004: Persistence, authentication and cache design (M2)
 
-- **Status:** Proposed (needs approval from both members)
+- **Status:** Accepted
 - **Date:** 2026-11-30
 - **Builds on:** ADR 0001 (Python/FastAPI, layered backend) and ADR 0002 (shared schemas). Neither is changed.
 
@@ -67,5 +67,6 @@ Drafted by an AI coding assistant (Claude Code). The team must review the option
 
 Change the status to **Accepted** once both members have read this record and agree with it.
 
-- [ ] Fahad (`Fahadshoaib1068`), date: ________
-- [ ] Jahanzaib (`jahanzeb-niazi`), date: ________
+
+- [X] Fahad (`Fahadshoaib1068`), date: 2026-11-30
+- [X] Jahanzaib (`jahanzeb-niazi`), date: 2026-11-30

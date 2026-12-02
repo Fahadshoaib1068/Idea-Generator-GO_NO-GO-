@@ -1,6 +1,6 @@
 # 0010: Verdict engine rules, critic checks and AgenticOps design
 
-- **Status:** Proposed (needs approval from both members)
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Builds on:** ADR 0003 (deterministic verdict engine), ADR 0005 (orchestrator) and ADR 0009 (scoring chain).
 
@@ -45,5 +45,5 @@ Drafted by AI (Claude Code), to be reviewed and changed by both members.
 
 Change the status to **Accepted** once both members have read this record and agree with it.
 
-- [ ] Fahad (`Fahadshoaib1068`), date: ________
-- [ ] Jahanzaib (`jahanzeb-niazi`), date: ________
+- [X] Fahad (`Fahadshoaib1068`), date: 2026-12-02
+- [X] Jahanzaib (`jahanzeb-niazi`), date: 2026-12-02

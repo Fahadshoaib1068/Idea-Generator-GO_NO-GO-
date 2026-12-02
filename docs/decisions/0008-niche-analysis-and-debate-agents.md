@@ -1,6 +1,6 @@
 # 0008: Niche analysis method and evidence-bound debate agents
 
-- **Status:** Proposed (needs approval from both members)
+- **Status:** Accepted
 - **Date:** 2026-12-02
 - **Builds on:** ADR 0005 (orchestrator and the debate loop), ADR 0006 and ADR 0007 (M5 and M6). It **amends 0006**: M5 also carries hosted-model calls, as a separate `purpose`.
 
@@ -68,5 +68,5 @@ Drafted by AI (Claude Code). The method and the numbers are to be checked and ch
 
 Change the status to **Accepted** once both members have read this record and agree with it.
 
-- [ ] Fahad (`Fahadshoaib1068`), date: ________
-- [ ] Jahanzaib (`jahanzeb-niazi`), date: ________
+- [X] Fahad (`Fahadshoaib1068`), date: 2026-12-02
+- [X] Jahanzaib (`jahanzeb-niazi`), date: 2026-12-02

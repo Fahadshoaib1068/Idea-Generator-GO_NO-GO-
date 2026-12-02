@@ -1,6 +1,6 @@
 # 0001: Service architecture and technology selection
 
-- **Status:** Proposed (needs approval from both members)
+- **Status:** Accepted
 - **Date:** 2026-11-30
 
 ## Context
@@ -43,5 +43,5 @@ Drafted by an AI coding assistant (Claude Code) from the project description and
 
 Change the status to **Accepted** once both members have read this record and agree with it.
 
-- [ ] Fahad (`Fahadshoaib1068`), date: ________
-- [ ] Jahanzaib (`jahanzeb-niazi`), date: ________
+- [X] Fahad (`Fahadshoaib1068`), date: 29th November 2026
+- [X] Jahanzaib (`jahanzeb-niazi`), date: 29th November 2026

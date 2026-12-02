@@ -1,6 +1,6 @@
 # 0005: Orchestrator design (M3)
 
-- **Status:** Proposed (needs approval from both members)
+- **Status:** Accepted
 - **Date:** 2026-11-30
 - **Builds on:** ADR 0003 (the verdict comes only from M11) and ADR 0004 (M2 storage). Neither is changed.
 
@@ -55,5 +55,5 @@ Drafted by an AI coding assistant (Claude Code). The team must review the option
 
 Change the status to **Accepted** once both members have read this record and agree with it.
 
-- [ ] Fahad (`Fahadshoaib1068`), date: ________
-- [ ] Jahanzaib (`jahanzeb-niazi`), date: ________
+- [X] Fahad (`Fahadshoaib1068`), date: 2026-11-30
+- [X] Jahanzaib (`jahanzeb-niazi`), date: 2026-11-30
