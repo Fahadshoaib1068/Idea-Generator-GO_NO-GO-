@@ -176,3 +176,29 @@ def test_budget_arithmetic() -> None:
     budget.approve(0.03)
     assert not budget.would_exceed(0.03)
     assert budget.remaining_usd == pytest.approx(0.05)
+
+
+def test_budget_caps_steps_and_pages() -> None:
+    budget = Budget(limit_usd=10, limit_tokens=10_000, limit_steps=2, limit_pages=5)
+    budget.charge(0.0, 10)
+    assert not budget.would_exceed(0.0)
+    budget.charge(0.0, 10, pages=6)
+    assert budget.exceeded_caps() == ["steps", "pages"]
+    assert budget.would_exceed(0.0)
+    budget.approve(0.0)  # the user agrees: every cap grows by half
+    assert budget.limit_steps == 3 and budget.limit_pages == 7
+    assert not budget.would_exceed(0.0)
+
+
+async def test_discover_over_step_cap_asks_for_approval(world: World) -> None:
+    from services.orchestrator.service import OrchestratorSettings
+
+    orchestrator = world.orchestrator(
+        settings=OrchestratorSettings(budget_steps=3, timeout_seconds=0.5, backoff_seconds=0.0)
+    )
+    created = await orchestrator.start_discover(world.user_id, world.profile, DiscoverRequest())
+    ctx = await orchestrator.wait(created.run_id)
+    assert ctx.state is RunState.WAITING_FOR_APPROVAL
+    assert ctx.budget.steps == 3
+    requested = [t for t in ctx.traces if t.input == "approval_requested"]
+    assert requested and "steps" in requested[-1].output["caps_reached"]

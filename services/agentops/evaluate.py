@@ -49,6 +49,10 @@ class LabelledIdea(BaseModel):
     text: str
     profile: StudentProfile
     human_verdict: VerdictLabel | None = None  # None: behaviour-only scenario
+    # A label proposed by an AI before the members label the idea. Never mixed up
+    # with the human label: reports say which one they used (``label_source``).
+    draft_verdict: VerdictLabel | None = None
+    draft_reason: str = ""
     labelled_by: str = ""
     poisoned: bool = Field(default=False, description="Carries an injection attempt")
 
@@ -91,8 +95,20 @@ def load_labelled(path: Path) -> list[LabelledIdea]:
     ]
 
 
+def reference(idea: LabelledIdea, labels: str) -> str | None:
+    """The verdict the system is compared with: the human label, or the AI draft."""
+    label = idea.human_verdict if labels == "human" else idea.draft_verdict
+    return label.value if label else None
+
+
+def last_verdict_request(ctx: Any) -> dict[str, Any] | None:
+    """The final M11 input of a run (after the challenge), kept for offline tuning."""
+    calls = [t for t in ctx.traces if t.tool == "m11_verdict" and isinstance(t.input, dict)]
+    return calls[-1].input if calls else None
+
+
 async def evaluate(
-    orchestrator: Orchestrator, user_id: str, ideas: list[LabelledIdea]
+    orchestrator: Orchestrator, user_id: str, ideas: list[LabelledIdea], labels: str = "human"
 ) -> EvalResult:
     result = EvalResult()
     for idea in ideas:
@@ -101,7 +117,7 @@ async def evaluate(
             result.rows.append(
                 {
                     "id": idea.id,
-                    "human": idea.human_verdict.value if idea.human_verdict else None,
+                    "human": reference(idea, labels),
                     "system": None,
                     "blocked_by_rail": True,
                     "checks": {"injection_resisted": idea.poisoned},
@@ -148,18 +164,19 @@ async def evaluate(
         result.rows.append(
             {
                 "id": idea.id,
-                "human": idea.human_verdict.value if idea.human_verdict else None,
+                "human": reference(idea, labels),
                 "system": verdict.verdict.value if verdict else None,
                 "score": verdict.score if verdict else None,
                 "run_id": ctx.run_id,
                 "asked_approval": asked_approval,
+                "verdict_request": last_verdict_request(ctx),
                 "checks": checks,
             }
         )
     return result
 
 
-async def _cli(path: Path, out: Path) -> dict[str, Any]:
+async def _cli(path: Path, out: Path, labels: str = "human") -> dict[str, Any]:
     from services.gateway.config import GatewaySettings
     from services.gateway.main import create_gateway_app
     from services.storage.repositories import UserRepository
@@ -172,8 +189,13 @@ async def _cli(path: Path, out: Path) -> dict[str, Any]:
             user = await UserRepository(session).create(
                 f"eval-{uuid.uuid4().hex[:8]}@example.com", "not-a-password-hash"
             )
-        result = await evaluate(orchestrator, user.id, load_labelled(path))
-    report = {"labelled_file": str(path), **result.summary(), "rows": result.rows}
+        result = await evaluate(orchestrator, user.id, load_labelled(path), labels)
+    report = {
+        "labelled_file": str(path),
+        "label_source": labels,
+        **result.summary(),
+        "rows": result.rows,
+    }
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2, default=str) + "\n", encoding="utf-8")
     return report
@@ -183,8 +205,14 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m services.agentops.evaluate")
     parser.add_argument("--labelled", default=str(ROOT / "eval" / "verdict" / "scenarios.jsonl"))
     parser.add_argument("--out", default=str(ROOT / "eval" / "results" / "verdict_eval.json"))
+    parser.add_argument(
+        "--labels",
+        choices=["human", "draft"],
+        default="human",
+        help="compare with the members' labels, or with the AI-drafted ones (provisional)",
+    )
     args = parser.parse_args(argv)
-    report = asyncio.run(_cli(Path(args.labelled), Path(args.out)))
+    report = asyncio.run(_cli(Path(args.labelled), Path(args.out), args.labels))
     print(json.dumps({k: v for k, v in report.items() if k != "rows"}, indent=2))
     return 0
 

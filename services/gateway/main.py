@@ -141,6 +141,8 @@ def create_gateway_app(
         OrchestratorSettings(
             budget_usd=settings.run_budget_usd,
             budget_tokens=settings.run_budget_tokens,
+            budget_steps=settings.run_budget_steps,
+            budget_pages=settings.run_budget_pages,
             timeout_seconds=settings.agent_timeout_seconds,
             max_attempts=settings.agent_max_attempts,
             backoff_seconds=settings.agent_retry_backoff_seconds,

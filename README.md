@@ -7,7 +7,7 @@ This is the FAST-NUCES CS4032 Software Construction and Development semester pro
 
 The language model never decides the verdict. Models produce evidence-backed scores, and a deterministic, unit-tested engine (M11) turns them into the verdict.
 
-> **Status (Phase 9):**
+> **Status (Phase 10):**
 >
 > - **Phase 1** set up the foundation: shared contracts, the service kit, the gateway skeleton and CI.
 > - **Phase 2** adds **M2**: PostgreSQL models and Alembic migrations, repositories, registration and login (Argon2id + JWT), the profile, history, run and compare endpoints with per-user isolation, and the Redis verdict and retrieval cache. See **[docs/m2-storage.md](docs/m2-storage.md)**.
@@ -26,7 +26,14 @@ The language model never decides the verdict. Models produce evidence-backed sco
 >   - The last two gateway endpoints, **what-if** and **challenge**, plus evidence links, CORS and rate limits.
 >   - A one-command local run (`scripts/dev.py`).
 >   - The delivery pipeline without Kubernetes: a Dockerfile per module, GitHub Actions UI checks, image builds with a Trivy scan, a Jenkinsfile and a compose smoke test.
-> - **Not yet:** Kubernetes (the platform phase) and a fine-tuned M10 model. M10 uses Groq, then rules.
+> - **Phase 10** completes the remaining non-Kubernetes work:
+>   - page and step caps on every run, and Kubernetes manifest validation in CI
+>   - a 40-idea labelled set with an evaluation and threshold-tuning tool, and rule fixes found with it (see **[docs/verdict-tuning.md](docs/verdict-tuning.md)**)
+>   - the model comparison
+>   - review sheets for the hand checks and retrieval queries
+>
+>   The labels, hand checks and query review are **AI drafts until both members confirm them**.
+> - **Not yet:** Kubernetes (the platform phase). M10 uses Groq, then rules, until the fine-tuned model is served.
 >
 > **On the development laptop** everything runs as plain Python processes on SQLite with an in-memory cache (`scripts/dev.py`). PostgreSQL and Redis are used by the container stack (`docker-compose.app.yml`) and in CI, not on the laptop.
 
@@ -240,7 +247,7 @@ Item 1 and item 4 (except the cluster deploy) are done in Phase 9. Item 2 is `do
 
 ## Team
 
-- Fahad ([@Fahadshoaib1068](https://github.com/Fahadshoaib1068)): repository owner and developer; manages branch protection and releases to `main`
+- Fahad ([@Fahadshoaib1068](https://github.com/Fahadshoaib1068)): repository owner and developer; reviews and merges pull requests into `dev`, manages branch protection and releases to `main`
 - Jahanzaib ([@jahanzeb-niazi](https://github.com/jahanzeb-niazi)): developer
 
 AI coding tools are used and logged in [docs/ai-usage-log.md](docs/ai-usage-log.md).

@@ -39,6 +39,7 @@ from schemas.profile import StudentProfile
 from schemas.scoring import DimensionScore
 from schemas.trace import TraceKind
 from schemas.verdict import Verdict, VerdictLabel
+from services.common.evidence import relevant_hits
 from services.orchestrator.agents import AgentSet, CandidateIdea, Objection, Scorer
 from services.orchestrator.runtime import (
     DISCOVER_TRANSITIONS,
@@ -124,8 +125,9 @@ async def _once[T](ctx: RunContext, key: str, produce: Callable[[], Awaitable[T]
 
 
 def evidence_features(evidence: SearchResponse) -> Features:
-    cards = {hit.evidence.card_id for hit in evidence.hits}
-    platforms = {hit.evidence.source for hit in evidence.hits}
+    hits = relevant_hits(evidence)  # M6 always returns top_k; only relevant hits count
+    cards = {hit.evidence.card_id for hit in hits}
+    platforms = {hit.evidence.source for hit in hits}
     return {"n_sources": len(cards), "n_platforms": len(platforms)}
 
 

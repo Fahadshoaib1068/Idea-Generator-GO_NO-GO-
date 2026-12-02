@@ -103,4 +103,5 @@ class ScoutEvidenceRetriever:
             # with what it has (thin evidence means INSUFFICIENT_EVIDENCE).
             failures = "; ".join(f"{s.source}: {s.error}" for s in report.sources)
             logger.warning("deep search found no source", extra={"failures": failures})
-        return AgentReply(SearchResponse(hits=hits), Usage(cost_usd=0.0, model=None))
+        pages = sum(s.attempts for s in report.sources)
+        return AgentReply(SearchResponse(hits=hits), Usage(cost_usd=0.0, model=None, pages=pages))

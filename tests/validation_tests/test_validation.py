@@ -372,3 +372,47 @@ async def test_dataset_build_split_and_hand_check_round_trip(kb: KbRuntime, tmp_
         checked = [r for r in ds.load(tmp_path) if r["checked"]]
         assert len(checked) == 1 and ds.score_of(checked[0]) == 2.0
         assert checked[0]["checked_by"] == "member1"
+
+
+# --- rule fallback: relevance, scope, risk and clones (found by the labelled set) ---------
+
+
+def test_only_relevant_hits_count_as_evidence() -> None:
+    from schemas.api import SearchHit, SearchResponse
+    from schemas.cards import EvidenceItem
+    from schemas.common import Source
+    from services.validators.features import evidence_features
+
+    def hit(i: int, score: float) -> SearchHit:
+        item = EvidenceItem(
+            evidence_id=f"card_{i}#c0",
+            card_id=f"card_{i}",
+            quote="people complain about this",
+            source=Source.HACKERNEWS if i % 2 else Source.GITHUB,
+            url="https://example.com",
+            retrieved_at="2026-12-01T00:00:00Z",
+        )
+        return SearchHit(evidence=item, score=score)
+
+    unrelated = SearchResponse(hits=[hit(i, -9.0) for i in range(10)])
+    assert evidence_features(unrelated)["n_sources"] == 0
+    mixed = SearchResponse(hits=[hit(1, 2.0), hit(2, -3.0), hit(3, -9.0)])
+    assert evidence_features(mixed)["n_sources"] == 2
+
+
+def test_whole_product_scope_risk_and_clones() -> None:
+    from schemas.api import SearchResponse
+    from services.validators.features import effort_hours, product_features, risk_features
+
+    assert effort_hours("Self-driving software for cars on public roads")[0] > 1000
+    assert effort_hours("A new desktop operating system with its own kernel")[0] > 1000
+    assert effort_hours("Reminds clients about unpaid invoices")[0] < 200
+    assert "risk_blocker" in risk_features(
+        "Collects personal data from private social media profiles"
+    )
+    assert "risk_blocker" in risk_features(
+        "A bot that trades students' savings on the stock market"
+    )
+    assert "risk_blocker" not in risk_features("A habit tracker for students")
+    clone = product_features("A workspace exactly like Notion.", SearchResponse(hits=[]))
+    assert clone["duplicate_product"] == "Notion (the idea says it copies it)"

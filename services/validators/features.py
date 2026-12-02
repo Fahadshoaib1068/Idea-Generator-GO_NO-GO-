@@ -11,6 +11,7 @@ from schemas.api import SearchResponse
 from schemas.common import Dimension, Source
 from schemas.profile import Compute, StudentProfile
 from services.analyst.analysis import is_demand_text
+from services.common.evidence import STRONG_MATCH, relevant_hits
 from services.kb.keyword import tokenize
 
 Features = dict[str, float | int | bool | str]
@@ -31,6 +32,16 @@ _COMPONENTS: tuple[tuple[str, float, str], ...] = (
     (r"\b(video|audio|stream|image recognition|computer vision)", 60, "media processing"),
     (r"\b(browser extension|chrome extension|plugin)", 10, "extension"),
 )
+# Whole-product scope: each of these alone is far beyond a semester (documented assumption).
+_SCOPE: tuple[tuple[str, float, str], ...] = (
+    (r"\b(operating system|kernel|device drivers?)\b", 3000, "operating system"),
+    (r"\b(self-driving|autonomous (driving|vehicles?|cars?))\b", 5000, "autonomous driving"),
+    (r"\b(massively multiplayer|mmorpg|mmo|open world)\b", 3000, "MMO game"),
+    (r"\b(social network for everyone|general social network)\b", 1500, "social network"),
+    (r"\b(search engine|web browser)\b", 2000, "search engine or browser"),
+    (r"\b(clone of|same as|exactly like)\b", 400, "full clone of a product"),
+)
+_CLONE = re.compile(r"\b(?:clone of|same as|exactly like)\s+([A-Z][\w.]*(?: [A-Z][\w.]*)?)")
 _GPU = re.compile(
     r"\b(train(ing)? (a |an )?(model|network)|computer vision|video analytics|"
     r"fine-?tun|deep learning|image recognition)",
@@ -78,7 +89,10 @@ _TECH = {
 }
 _REGULATED = re.compile(
     r"\b(medical|diagnos\w*|prescri\w*|lend(ing)?|loan|gambl\w*|betting|legal advice|"
-    r"insurance|crypto trading|securities|surveillance|children'?s? data|minors)\b",
+    r"insurance|crypto trading|securities|surveillance|children'?s? data|minors|"
+    r"self-driving|autonomous (?:driving|vehicles?|cars?)|public roads|stock market|"
+    r"trading bot|trades? \w+'? ?savings|private (?:\w+ ){0,3}profiles|without (?:their )?consent|"
+    r"personal data from)\b",
     re.IGNORECASE,
 )
 _PERSONAL = re.compile(
@@ -99,9 +113,10 @@ def _overlap(a: str, b: str) -> float:
 
 
 def evidence_features(evidence: SearchResponse) -> Features:
-    cards = {h.evidence.card_id for h in evidence.hits}
-    platforms = {h.evidence.source.value for h in evidence.hits}
-    complaints = sum(1 for h in evidence.hits if is_demand_text(h.evidence.quote))
+    hits = relevant_hits(evidence)
+    cards = {h.evidence.card_id for h in hits}
+    platforms = {h.evidence.source.value for h in hits}
+    complaints = sum(1 for h in hits if is_demand_text(h.evidence.quote))
     return {
         "n_sources": len(cards),
         "n_platforms": len(platforms),
@@ -110,24 +125,29 @@ def evidence_features(evidence: SearchResponse) -> Features:
 
 
 def product_features(idea_text: str, products: SearchResponse) -> Features:
-    sims = [(_overlap(idea_text, h.evidence.quote), h) for h in products.hits]
-    close = [(s, h) for s, h in sims if s >= 0.3]
+    hits = relevant_hits(products)
+    sims = [(_overlap(idea_text, h.evidence.quote), h) for h in hits]
+    # Close: shares most of the idea's words, or the reranker says it answers the same need.
+    close = [(s, h) for s, h in sims if s >= 0.3 or h.score > STRONG_MATCH]
     top = max(sims, key=lambda pair: pair[0], default=None)
     features: Features = {
-        "n_products": len(products.hits),
+        "n_products": len(hits),
         "n_close_products": len(close),
         "top_similarity": top[0] if top else 0.0,
     }
     if top and top[0] >= 0.6:
         features["duplicate_product"] = top[1].evidence.quote[:80]
+    clone = _CLONE.search(idea_text)
+    if clone:
+        features["duplicate_product"] = f"{clone.group(1).rstrip('.')} (the idea says it copies it)"
     return features
 
 
 def effort_hours(idea_text: str) -> tuple[float, list[str]]:
-    parts = [name for pattern, _, name in _COMPONENTS if re.search(pattern, idea_text, re.I)]
-    hours = BASE_EFFORT_HOURS + sum(
-        h for pattern, h, _ in _COMPONENTS if re.search(pattern, idea_text, re.I)
-    )
+    table = _COMPONENTS + _SCOPE
+    found = [(h, name) for pattern, h, name in table if re.search(pattern, idea_text, re.I)]
+    parts = [name for _, name in found]
+    hours = BASE_EFFORT_HOURS + sum(h for h, _ in found)
     return hours, parts
 
 

@@ -298,6 +298,8 @@ def export_check(data: Path = DATA) -> int:
                 "prompt",
                 "draft_score",
                 "draft_reason",
+                "ai_precheck_score",  # a second AI opinion; never counts as a hand check
+                "ai_precheck_note",
                 "human_score",
                 "checked_by",
                 "note",
@@ -312,6 +314,8 @@ def export_check(data: Path = DATA) -> int:
                     r["messages"][1]["content"],
                     answer["score"],
                     answer["reason"],
+                    "",
+                    "",
                     "",
                     "",
                     "",
