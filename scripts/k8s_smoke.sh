@@ -6,6 +6,10 @@ set -eu
 BASE="${BASE:-http://localhost:8088}"
 API="$BASE/api/v1"
 PY="${PYTHON:-python3}"
+# Keep Traefik's sticky cookie: a live run is held by the gateway replica that started it.
+JAR="$(mktemp)"
+trap 'rm -f "$JAR"' EXIT
+curl() { command curl -b "$JAR" -c "$JAR" "$@"; }
 EMAIL="smoke-$(date +%s)@example.com"
 TOKEN=$(curl -fs -X POST "$API/auth/register" -H 'Content-Type: application/json' \
   -d "{\"email\":\"$EMAIL\",\"password\":\"smoke-test-password\"}" | "$PY" -c 'import json,sys;print(json.load(sys.stdin)["access_token"])')
