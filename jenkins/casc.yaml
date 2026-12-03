@@ -22,14 +22,15 @@ jobs:
       pipelineJob('idea-validator') {
         description('Build, push, deploy to k3d, smoke test; nightly evaluation.')
         parameters {
-          stringParam('BRANCH', 'dev', 'Branch to build')
+          stringParam('BRANCH', 'dev', 'Branch to build')  // ^${...} escapes JCasC interpolation
         }
         definition {
           cpsScm {
             scm {
               git {
                 remote { url('https://github.com/Fahadshoaib1068/Idea-Generator-GO_NO-GO-.git') }
-                branch('${BRANCH}')
+                // refs/heads/: a name with a slash (feature/x) is not read as remote/branch
+                branch('refs/heads/^${BRANCH}')
               }
             }
             scriptPath('Jenkinsfile')
