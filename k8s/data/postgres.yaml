@@ -33,9 +33,17 @@ spec:
           readinessProbe:
             exec: { command: ["pg_isready", "-U", "app", "-d", "idea_validator"] }
             periodSeconds: 5
+          # Recovery after an unclean stop can take minutes on a slow disk: the startup
+          # probe holds the liveness probe back until Postgres accepts connections.
+          startupProbe:
+            exec: { command: ["pg_isready", "-U", "app", "-d", "idea_validator"] }
+            periodSeconds: 5
+            failureThreshold: 120
           livenessProbe:
             exec: { command: ["pg_isready", "-U", "app", "-d", "idea_validator"] }
             periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 6
           resources:
             requests: { cpu: 50m, memory: 96Mi }
             limits: { cpu: 500m, memory: 384Mi }
