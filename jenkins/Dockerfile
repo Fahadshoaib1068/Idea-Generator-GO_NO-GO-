@@ -6,12 +6,19 @@ FROM jenkins/jenkins:2.528.2-lts-jdk21
 USER root
 ARG KUBECTL_VERSION=v1.34.1
 ARG DOCKER_CLI_VERSION=27.5.1
+# BuildKit (buildx) so the pipeline shares the build cache with the host and does not
+# rebuild every layer (the legacy builder ignores the BuildKit cache).
+ARG BUILDX_VERSION=0.20.1
 # Docker CLI only (static binary): the daemon is the host's, through the mounted socket.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends python3 python3-venv python3-pip curl ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
     && curl -fsSL "https://download.docker.com/linux/static/stable/x86_64/docker-${DOCKER_CLI_VERSION}.tgz" \
        | tar -xz -C /usr/local/bin --strip-components=1 docker/docker \
+    && mkdir -p /usr/local/lib/docker/cli-plugins \
+    && curl -fsSLo /usr/local/lib/docker/cli-plugins/docker-buildx \
+       "https://github.com/docker/buildx/releases/download/v${BUILDX_VERSION}/buildx-v${BUILDX_VERSION}.linux-amd64" \
+    && chmod +x /usr/local/lib/docker/cli-plugins/docker-buildx \
     && curl -fsSLo /usr/local/bin/kubectl "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl" \
     && chmod +x /usr/local/bin/kubectl
 COPY plugins.txt /usr/share/jenkins/ref/plugins.txt
