@@ -217,7 +217,13 @@ All 38 labelled runs finished within budget and cited evidence. Both injections 
 - Jenkins runs in a container that drives the host's Docker and reaches the cluster through a kubeconfig file credential.
 - The `Jenkinsfile` stages: test (ruff, mypy, pytest) → build (13 images, tagged by commit SHA) → push → deploy (`scripts/k8s_deploy.sh`: migrations, then a rollout of every Deployment) → smoke test (a failure runs `kubectl rollout undo`) → nightly evaluation Job.
 - It polls the repository every 2 minutes, because a laptop can't receive webhooks.
-- **Runs so far (2026-12-03):** none green yet on this laptop. Runs #3 and #6 failed on dropped downloads (PyTorch, Docker Hub). #5 failed on a corrupted kubeconfig credential. #7 and #9 deployed, but their smoke runs timed out on the 4-thread CPU, and the pipeline rolled the cluster back as designed. #8 failed when two kb pods starved each other. Each cause was fixed in the repository; a green run is still to come.
+- **Runs (2026-12-03):** **run #10 is green**: test, build, push, deploy at tag `5c28b4e`, and the smoke test, in 32 minutes.
+- **The failing runs before it were real:**
+  - #3 and #6: dropped downloads (PyTorch, Docker Hub).
+  - #5: a corrupted kubeconfig credential.
+  - #7 and #9: smoke timeouts on the 4-thread CPU. The pipeline rolled the cluster back as designed.
+  - #8: two kb pods starving each other.
+  - Each was fixed in the repository. The CPU model server is now off by default on the laptop, and M10 falls back.
 
 **Bugs the platform work found.**
 - The service images were missing `httpx`, so 9 services crashed on start. CI only builds and scans the images; the cluster was the first place they started.

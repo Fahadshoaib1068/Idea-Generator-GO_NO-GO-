@@ -36,7 +36,7 @@ The UI is at http://localhost:8088 (Ingress: `/` is the UI, `/api` is the gatewa
 
 | Object | Used for |
 |---|---|
-| Deployments + Services | gateway (M1 + M3), tools (M5), kb (M6), analyst (M7), ideation (M8), validators (M9), scorer (M10), scorer-model (M10 llama.cpp server), verdict (M11), critic (M12), agentops (M13), ui |
+| Deployments + Services | gateway (M1 + M3), tools (M5), kb (M6), analyst (M7), ideation (M8), validators (M9), scorer (M10), scorer-model (M10 llama.cpp server, 0 replicas by default on the laptop), verdict (M11), critic (M12), agentops (M13), ui |
 | StatefulSets + PVCs | `postgres` (2 Gi), `chroma` (2 Gi). Redis is a Deployment, because its cache can be rebuilt |
 | PVCs | `snapshots` (scout output, read by ingestion), `traces` (M13), `models` (the GGUF) |
 | CronJobs | `scouts` (every 6 h, through M5), `ingest` (M6i, then M7 re-analysis) |
