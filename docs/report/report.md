@@ -5,7 +5,7 @@ Repository: https://github.com/Fahadshoaib1068/Idea-Generator-GO_NO-GO-
 
 > **Final (2026-12-03).**
 > - The verdict labels, hand checks and retrieval review were recorded by both members on 2026-12-02, starting from AI drafts (Sections 3.5, 4 and 5).
-> - Screenshots are in `docs/report/screenshots/`, with captions in Appendix A.
+> - The screenshots (taken by the members) appear as figures next to the section they support; the Word version is `docs/report/report.docx`.
 
 ## 1. Summary and changes from the given architecture
 
@@ -217,7 +217,7 @@ All 38 labelled runs finished within budget and cited evidence. Both injections 
 - Jenkins runs in a container that drives the host's Docker and reaches the cluster through a kubeconfig file credential.
 - The `Jenkinsfile` stages: test (ruff, mypy, pytest) → build (13 images, tagged by commit SHA) → push → deploy (`scripts/k8s_deploy.sh`: migrations, then a rollout of every Deployment) → smoke test (a failure runs `kubectl rollout undo`) → nightly evaluation Job.
 - It polls the repository every 2 minutes, because a laptop can't receive webhooks.
-- JENKINS_RESULTS
+- **Runs so far (2026-12-03):** none green yet on this laptop. Runs #3 and #6 failed on dropped downloads (PyTorch, Docker Hub). #5 failed on a corrupted kubeconfig credential. #7 and #9 deployed, but their smoke runs timed out on the 4-thread CPU, and the pipeline rolled the cluster back as designed. #8 failed when two kb pods starved each other. Each cause was fixed in the repository; a green run is still to come.
 
 **Bugs the platform work found.**
 - The service images were missing `httpx`, so 9 services crashed on start. CI only builds and scans the images; the cluster was the first place they started.

@@ -1,0 +1,708 @@
+{
+  "labels": "hand-checked test examples",
+  "caveat": "",
+  "results": [
+    {
+      "model": "openai/gpt-oss-20b",
+      "n": 78,
+      "unavailable": 4,
+      "mae": 1.128,
+      "within_1": 0.731,
+      "valid_json_rate": 1.0,
+      "real_evidence_rate": 0.859,
+      "latency_ms": 3383.9,
+      "cost_per_score_usd": 0.0,
+      "details": [
+        {
+          "id": "card_b2e8878738802e86:demand_pain",
+          "dimension": "demand_pain",
+          "label": 1.0,
+          "predicted": 2.0,
+          "error": 1.0,
+          "reason": "Several independent sources discuss Chromium forks (e.g., ungoogled\u2010chromium and Microsoft\u2019s Chromium build), but the evidence shows no strong, recurring pain\u2014complaint count is zero and the problem i"
+        },
+        {
+          "id": "card_b2e8878738802e86:competition",
+          "dimension": "competition",
+          "label": 1.0,
+          "predicted": 2.0,
+          "error": 1.0,
+          "reason": "The idea faces strong competitors like UnGoogled Chromium (stars 28408) and Microsoft Edge, indicating several active competitors for the same user base."
+        },
+        {
+          "id": "card_b2e8878738802e86:differentiation",
+          "dimension": "differentiation",
+          "label": 1.0,
+          "predicted": 1.0,
+          "error": 0.0,
+          "reason": "The idea is a Chromium fork with no documented complaints or requests indicating a gap; existing Chromium forks such as ungoogled\u2010chromium already cover similar privacy and control features, making th"
+        },
+        {
+          "id": "card_b2e8878738802e86:feasibility",
+          "dimension": "feasibility",
+          "label": 1.0,
+          "predicted": 5.0,
+          "error": 4.0,
+          "reason": "The student has 640 available hours versus an estimated 60\u2010hour effort (under half), full skill match, and no special compute needed. Existing Chromium forks (cards e9e6623b0c43d3c3, 3a21f6290899ff2a,"
+        },
+        {
+          "id": "card_b2e8878738802e86:risk",
+          "dimension": "risk",
+          "label": 5.0,
+          "predicted": 5.0,
+          "error": 0.0,
+          "reason": "The Chromium fork described handles no personal data, is not a regulated domain, and does not depend on a single platform\u2019s goodwill, matching the criteria for a risk score of 5."
+        },
+        {
+          "id": "card_b2e8878738802e86:learning",
+          "dimension": "learning",
+          "label": 1.0,
+          "predicted": 1.0,
+          "error": 0.0,
+          "reason": "The project is a Chromium fork, which does not align with the student\u2019s interests in AI/health or their Python/ML/PyTorch skills, offering little new learning or portfolio value."
+        },
+        {
+          "id": "card_7b51793714000793:competition",
+          "dimension": "competition",
+          "label": 2.0,
+          "predicted": 2.0,
+          "error": 0.0,
+          "reason": "The idea faces several active competitors such as Retool, Appsmith, Jet Admin, Vuestic Admin, and LaraAdmin, indicating a competitive landscape with multiple strong players."
+        },
+        {
+          "id": "card_7b51793714000793:demand_pain",
+          "dimension": "demand_pain",
+          "label": 2.0,
+          "predicted": 5.0,
+          "error": 3.0,
+          "reason": "Multiple independent sources on Hacker News and GitHub (seven in total) discuss no\u2010code admin panel alternatives, showing a strong, recurring demand for such solutions within the last 12 months."
+        },
+        {
+          "id": "card_7b51793714000793:differentiation",
+          "dimension": "differentiation",
+          "label": 2.0,
+          "predicted": 1.0,
+          "error": 1.0,
+          "reason": "The idea closely mirrors existing no\u2010code admin panel solutions such as Jet Admin, Retool, Appsmith, LaraAdmin, Vuestic Admin, and avo\u2010hq/avo, with no documented gap or user complaints indicating unme"
+        },
+        {
+          "id": "card_7b51793714000793:feasibility",
+          "dimension": "feasibility",
+          "label": 3.0,
+          "predicted": 5.0,
+          "error": 2.0,
+          "reason": "The student has 540 available hours and an estimated effort of 60 hours (effort_ratio 0.111), with full skill match and no GPU requirement, fitting well within the available time and resources. Simila"
+        },
+        {
+          "id": "card_7b51793714000793:risk",
+          "dimension": "risk",
+          "label": 4.0,
+          "predicted": 5.0,
+          "error": 1.0,
+          "reason": "The idea is a no\u2010code admin panel that does not handle personal or sensitive data, is not in a regulated domain, and does not depend on a single platform\u2019s goodwill, matching rubric level 5."
+        },
+        {
+          "id": "card_7b51793714000793:learning",
+          "dimension": "learning",
+          "label": 3.0,
+          "predicted": 2.0,
+          "error": 1.0,
+          "reason": "The proposed Motor Admin is a no\u2010code CRUD admin panel, which aligns with routine internal\u2010tool development rather than the student\u2019s Java/Android skills or finance interest, offering little new learn"
+        },
+        {
+          "id": "card_7a003d6b0d4de5d3:demand_pain",
+          "dimension": "demand_pain",
+          "label": 3.0,
+          "predicted": 0.0,
+          "error": 3.0,
+          "reason": "None of the provided evidence sources discuss an Iranian MIT student being denied return for spring semester, so there is no support for a recurring problem."
+        },
+        {
+          "id": "card_7a003d6b0d4de5d3:competition",
+          "dimension": "competition",
+          "label": 5.0,
+          "predicted": 5.0,
+          "error": 0.0,
+          "reason": "The evidence cards discuss unrelated topics (MIT student visa, over\u2010parenting crisis, lessons of MIT education) and there is no mention of a direct competitor. The feature set indicates zero close pro"
+        },
+        {
+          "id": "card_7a003d6b0d4de5d3:differentiation",
+          "dimension": "differentiation",
+          "label": 3.0,
+          "predicted": 0.0,
+          "error": 3.0,
+          "reason": "There is no documented complaint or request indicating a gap, and no existing product is shown to address this specific scenario, so the idea does not demonstrate a clear unmet need."
+        },
+        {
+          "id": "card_7a003d6b0d4de5d3:feasibility",
+          "dimension": "feasibility",
+          "label": 4.0,
+          "predicted": 5.0,
+          "error": 1.0,
+          "reason": "The estimated effort of 60 hrs is far below the 540 hrs available, skill match is 1.0, and no GPU is required, meeting the criteria for a 5\u2010point feasibility score."
+        },
+        {
+          "id": "card_7a003d6b0d4de5d3:risk",
+          "dimension": "risk",
+          "label": 2.0,
+          "predicted": 5.0,
+          "error": 3.0,
+          "reason": "The evidence shows no personal or sensitive data, no regulated domain, and no dependence on a single platform\u2019s goodwill, matching rubric level 5."
+        },
+        {
+          "id": "card_7a003d6b0d4de5d3:learning",
+          "dimension": "learning",
+          "label": 3.0,
+          "predicted": 0.0,
+          "error": 3.0,
+          "reason": "The idea centers on a visa denial scenario, offering no new skills or alignment with the student\u2019s interests, so it provides nothing to learn or showcase."
+        },
+        {
+          "id": "card_fdd8dda129bd8594:demand_pain",
+          "dimension": "demand_pain",
+          "label": 2.0,
+          "predicted": 2.0,
+          "error": 0.0,
+          "reason": "The evidence lists many sources about fintech startups, but none explicitly identify a strong, recurring pain point; the sources merely mention the topic, indicating weak or vague pain."
+        },
+        {
+          "id": "card_fdd8dda129bd8594:competition",
+          "dimension": "competition",
+          "label": 3.0,
+          "predicted": 3.0,
+          "error": 0.0,
+          "reason": "There are a few similar lists of fintech startups (e.g., moreThanFAANGM and awesome-cto) but none dominate the space."
+        },
+        {
+          "id": "card_fdd8dda129bd8594:differentiation",
+          "dimension": "differentiation",
+          "label": 3.0,
+          "predicted": 4.0,
+          "error": 1.0,
+          "reason": "The idea offers a comprehensive list of fintech startups, addressing underserved sectors highlighted by Plaid\u2019s request for startups and filling a gap partially not fully covered by existing directori"
+        },
+        {
+          "id": "card_fdd8dda129bd8594:feasibility",
+          "dimension": "feasibility",
+          "label": 5.0,
+          "predicted": 5.0,
+          "error": 0.0,
+          "reason": "The estimated effort is only 60 hours, well under half of the 540 available hours, and the student\u2019s Java/Android skills match the task with no special compute required. The evidence cards confirm the"
+        },
+        {
+          "id": "card_fdd8dda129bd8594:risk",
+          "dimension": "risk",
+          "label": 5.0,
+          "predicted": 5.0,
+          "error": 0.0,
+          "reason": "The idea lists fintech startups without personal or sensitive data, operates in a non-regulated domain, and does not depend on a single platform\u2019s goodwill, matching rubric level 5."
+        },
+        {
+          "id": "card_fdd8dda129bd8594:learning",
+          "dimension": "learning",
+          "label": 5.0,
+          "predicted": 3.0,
+          "error": 2.0,
+          "reason": "The idea is a list of fintech companies, matching the student\u2019s finance interest and relying on existing Java/Android skills for CRUD work, but it offers little new learning or a showcaseable product."
+        },
+        {
+          "id": "card_b09e0d9d5364f9c7:demand_pain",
+          "dimension": "demand_pain",
+          "label": 3.0,
+          "predicted": 2.0,
+          "error": 1.0,
+          "reason": "The evidence shows only one source explicitly mentioning a pain point\u2014lack of personalized guidance and accountability\u2014while the other sources are general guides or solutions, indicating weak, vague e"
+        },
+        {
+          "id": "card_b09e0d9d5364f9c7:competition",
+          "dimension": "competition",
+          "label": 2.0,
+          "predicted": 3.0,
+          "error": 1.0,
+          "reason": "There are several existing health and fitness guides and apps (e.g., Beginner's Health and Fitness Guide, developer's guide, GetnFIT marketplace, personalized fitness recommender) that serve similar a"
+        },
+        {
+          "id": "card_b09e0d9d5364f9c7:differentiation",
+          "dimension": "differentiation",
+          "label": 3.0,
+          "predicted": 4.0,
+          "error": 1.0,
+          "reason": "The evidence includes a documented complaint about a lack of personalized guidance and accountability (card_1583a555fb90acec#c4), and while a personalized fitness recommender system exists (card_ecf20"
+        },
+        {
+          "id": "card_b09e0d9d5364f9c7:feasibility",
+          "dimension": "feasibility",
+          "label": 5.0,
+          "predicted": 5.0,
+          "error": 0.0,
+          "reason": "The estimated effort is 60 h, only 25 % of the 240 h available, and the student\u2019s skills (Python, React) match the project needs; a laptop is sufficient and no GPU is required. Evidence from similar h"
+        },
+        {
+          "id": "card_7d976894c883d78e:demand_pain",
+          "dimension": "demand_pain",
+          "label": 5.0,
+          "predicted": 5.0,
+          "error": 0.0,
+          "reason": "Five independent sources across Product Hunt and GitHub demonstrate a recurring demand for AI interviewers, indicating a strong, common pain point."
+        },
+        {
+          "id": "card_7d976894c883d78e:competition",
+          "dimension": "competition",
+          "label": 2.0,
+          "predicted": 2.0,
+          "error": 0.0,
+          "reason": "The evidence shows several active competitors (HRthroo, Talenry, Haira, interviewstreet/hiring-agent, FoloUp) offering similar AI interview and screening features, indicating a competitive space with "
+        },
+        {
+          "id": "card_7d976894c883d78e:differentiation",
+          "dimension": "differentiation",
+          "label": 2.0,
+          "predicted": 1.0,
+          "error": 1.0,
+          "reason": "The listed products (HRthroo, Talenry, interviewstreet/hiring-agent, Haira, FoloUp) all offer AI screening, phone and video interviews, showing the idea is nearly the same as existing offerings with n"
+        },
+        {
+          "id": "card_7d976894c883d78e:feasibility",
+          "dimension": "feasibility",
+          "label": 5.0,
+          "predicted": 5.0,
+          "error": 0.0,
+          "reason": "The student has 240 available hours, estimated effort 110 hours (\u224845% of hours), matching skills (python, react), and no GPU needed, meeting rubric level 5. Similar AI interview projects in the eviden"
+        },
+        {
+          "id": "card_7d976894c883d78e:risk",
+          "dimension": "risk",
+          "label": 2.0,
+          "predicted": 5.0,
+          "error": 3.0,
+          "reason": "The idea involves no personal or sensitive data, operates independently of a single platform, and does not touch regulated domains such as medical or financial services, as shown by the listed product"
+        },
+        {
+          "id": "card_7d976894c883d78e:learning",
+          "dimension": "learning",
+          "label": 5.0,
+          "predicted": 4.0,
+          "error": 1.0,
+          "reason": "The idea aligns with the student\u2019s productivity interest and builds on their python and react skills while adding AI integration\u2014a new skill, as evidenced by similar AI\u2010interviewer products in the evi"
+        },
+        {
+          "id": "card_3c834b14d1a32499:demand_pain",
+          "dimension": "demand_pain",
+          "label": 3.0,
+          "predicted": 2.0,
+          "error": 1.0,
+          "reason": "The evidence shows several Ask HN posts about \u201cWho is hiring?\u201d from 2016 and a few related GitHub and ProductHunt entries, but all are old and largely from a single platform, indicating a weak, non\u2010re"
+        },
+        {
+          "id": "card_3c834b14d1a32499:competition",
+          "dimension": "competition",
+          "label": 2.0,
+          "predicted": 3.0,
+          "error": 1.0,
+          "reason": "There are several direct competitors such as the \u201cWho is hiring?\u201d map (card_0303107e55b5a869#c0), HiringNow (card_e2e552fadf3efc29#c0), hacker-job/hacker-job (card_dfd9fd392ef0c5aa#c0), and rebase-net"
+        },
+        {
+          "id": "card_3c834b14d1a32499:differentiation",
+          "dimension": "differentiation",
+          "label": 2.0,
+          "predicted": 3.0,
+          "error": 1.0,
+          "reason": "The Ask HN posts (cards ab2f06527bf0bdcc, 157e4981a3a77e62, 827c3de72f000deb, 3f93ffb716b5cec2) explicitly request a map of hiring opportunities, indicating a user need not fully met by existing tools"
+        },
+        {
+          "id": "card_3c834b14d1a32499:feasibility",
+          "dimension": "feasibility",
+          "label": 4.0,
+          "predicted": 5.0,
+          "error": 1.0,
+          "reason": "The estimated effort is only 60 hours, well under half of the 540 available hours, the student\u2019s Java/Android skills match the project needs, and no GPU or special compute is required."
+        },
+        {
+          "id": "card_3c834b14d1a32499:risk",
+          "dimension": "risk",
+          "label": 4.0,
+          "predicted": 5.0,
+          "error": 1.0,
+          "reason": "The idea aggregates publicly posted hiring information from multiple sources without handling personal data or regulated content, and it does not rely on a single platform\u2019s goodwill."
+        },
+        {
+          "id": "card_3c834b14d1a32499:learning",
+          "dimension": "learning",
+          "label": 3.0,
+          "predicted": 2.0,
+          "error": 1.0,
+          "reason": "The idea is a CRUD\u2010style aggregator of hiring data with no new skills required and no link to the student\u2019s finance interest, matching rubric level 2."
+        },
+        {
+          "id": "card_6c6b3688d674884a:demand_pain",
+          "dimension": "demand_pain",
+          "label": 2.0,
+          "predicted": 5.0,
+          "error": 3.0,
+          "reason": "Multiple recent sources across several platforms (GitHub, HackerNews, ProductHunt) consistently report student privacy issues, indicating a strong recurring problem."
+        },
+        {
+          "id": "card_6c6b3688d674884a:competition",
+          "dimension": "competition",
+          "label": 4.0,
+          "predicted": 5.0,
+          "error": 1.0,
+          "reason": "The evidence shows only adjacent privacy tools (Fompi, personal-security-checklist) and no direct competitor for banning e\u2010proctoring, matching rubric level 5."
+        },
+        {
+          "id": "card_6c6b3688d674884a:differentiation",
+          "dimension": "differentiation",
+          "label": 3.0,
+          "predicted": 0.0,
+          "error": 3.0,
+          "reason": "No evidence of a documented gap or user complaints about eproctoring; the provided evidence does not indicate that existing products fail to address this issue."
+        },
+        {
+          "id": "card_6c6b3688d674884a:feasibility",
+          "dimension": "feasibility",
+          "label": 4.0,
+          "predicted": 5.0,
+          "error": 1.0,
+          "reason": "The student has 240 available hours, estimated effort 60 hours (25% of hours), skill match 1.0, and no GPU needed, matching the rubric\u2019s 5\u2010point criteria. Evidence from security\u2010focused projects and c"
+        },
+        {
+          "id": "card_6c6b3688d674884a:risk",
+          "dimension": "risk",
+          "label": 2.0,
+          "predicted": 5.0,
+          "error": 3.0,
+          "reason": "The proposal to ban e\u2010proctoring does not involve collecting personal or sensitive data, is not tied to a single platform, and does not operate in a regulated domain, matching the criteria for a risk "
+        },
+        {
+          "id": "card_6c6b3688d674884a:learning",
+          "dimension": "learning",
+          "label": 4.0,
+          "predicted": 2.0,
+          "error": 2.0,
+          "reason": "The project centers on privacy and banning e\u2010proctoring, which does not align with the student\u2019s productivity interest and introduces no new skills, making it routine work unrelated to the student\u2019s i"
+        },
+        {
+          "id": "card_38419cbf645f6cee:demand_pain",
+          "dimension": "demand_pain",
+          "label": 1.0,
+          "predicted": 0.0,
+          "error": 1.0,
+          "reason": "None of the listed sources discuss a common, strong recurring problem of people staying home with no visitors; the evidence is unrelated to the idea."
+        },
+        {
+          "id": "card_38419cbf645f6cee:competition",
+          "dimension": "competition",
+          "label": 2.0,
+          "predicted": 2.0,
+          "error": 0.0,
+          "reason": "The evidence shows Hoy for Mac, a direct competitor with 6,933 stars, indicating an active and strong product in the same space. This aligns with rubric level 2: several active competitors or one stro"
+        },
+        {
+          "id": "card_38419cbf645f6cee:differentiation",
+          "dimension": "differentiation",
+          "label": 1.0,
+          "predicted": 1.0,
+          "error": 0.0,
+          "reason": "The duplicate product Hoy for Mac (card_c1d41797db2d8aae#c1) shows a similar communication tool, indicating the idea is nearly the same as existing products and no clear gap is documented."
+        },
+        {
+          "id": "card_38419cbf645f6cee:feasibility",
+          "dimension": "feasibility",
+          "label": 5.0,
+          "predicted": 5.0,
+          "error": 0.0,
+          "reason": "The estimated effort is only 60 hours (effort_ratio 0.094) against 640 available hours, skill_match is 1.0, and compute is free_gpu, all indicating the project is well within the student\u2019s capacity."
+        },
+        {
+          "id": "card_38419cbf645f6cee:risk",
+          "dimension": "risk",
+          "label": 4.0,
+          "predicted": 5.0,
+          "error": 1.0,
+          "reason": "The idea focuses on home-related services without handling personal data, regulated domains, or platform dependency, as evidenced by the producthunt listings for Livion and Hoy, which are home\u2010search "
+        },
+        {
+          "id": "card_38419cbf645f6cee:learning",
+          "dimension": "learning",
+          "label": 4.0,
+          "predicted": 1.0,
+          "error": 3.0,
+          "reason": "The idea focuses on a home\u2010related concept with no AI or health components, offering no new skills for the student to learn or demonstrate in a portfolio, as shown by the lack of AI/health references "
+        },
+        {
+          "id": "card_58a578c81ebed9ea:demand_pain",
+          "dimension": "demand_pain",
+          "label": 2.0,
+          "predicted": 0.0,
+          "error": 2.0,
+          "reason": "No evidence of the problem."
+        },
+        {
+          "id": "card_58a578c81ebed9ea:competition",
+          "dimension": "competition",
+          "label": 2.0,
+          "predicted": 2.0,
+          "error": 0.0,
+          "reason": "There are several active boilerplate and framework projects for building Chrome extensions (e.g., EmailThis/extension-boilerplate, Plasmo, chrome-extension-boilerplate-react, and others), indicating a"
+        },
+        {
+          "id": "card_58a578c81ebed9ea:differentiation",
+          "dimension": "differentiation",
+          "label": 3.0,
+          "predicted": 2.0,
+          "error": 1.0,
+          "reason": "The proposed tool adds native HMR and zero\u2010config setup, a feature not mentioned in the existing boilerplate and framework products cited, indicating a minor difference. However, there are no document"
+        },
+        {
+          "id": "card_58a578c81ebed9ea:feasibility",
+          "dimension": "feasibility",
+          "label": 1.0,
+          "predicted": 1.0,
+          "error": 0.0,
+          "reason": "The student has 40 available hours but the estimated effort is 70 hours (1.75\u00d7), exceeding the 50% threshold for a 2\u2010point score, so the feasibility is low (score 1)."
+        },
+        {
+          "id": "card_58a578c81ebed9ea:risk",
+          "dimension": "risk",
+          "label": 5.0,
+          "predicted": 5.0,
+          "error": 0.0,
+          "reason": "The project builds cross\u2010browser extensions using boilerplate code that handles no personal or sensitive data, does not target regulated domains, and is not dependent on a single platform\u2019s goodwill, "
+        },
+        {
+          "id": "card_58a578c81ebed9ea:learning",
+          "dimension": "learning",
+          "label": 4.0,
+          "predicted": 3.0,
+          "error": 1.0,
+          "reason": "The idea builds on JavaScript, matching the student\u2019s existing skill set, but offers no new skills and is essentially a re\u2010implementation of existing boilerplate tools (see evidence cards)."
+        },
+        {
+          "id": "card_cfbd362e00dac304:demand_pain",
+          "dimension": "demand_pain",
+          "label": 3.0,
+          "predicted": 4.0,
+          "error": 1.0,
+          "reason": "Multiple independent sources across GitHub and ProductHunt show self\u2010hosting solutions, indicating a recurring demand for self\u2010hosting platforms."
+        },
+        {
+          "id": "card_cfbd362e00dac304:competition",
+          "dimension": "competition",
+          "label": 2.0,
+          "predicted": 2.0,
+          "error": 0.0,
+          "reason": "Coolify is a well\u2010established, self\u2010hostable PaaS that directly competes with the proposed platform, making the market not crowded but featuring a strong competitor."
+        },
+        {
+          "id": "card_cfbd362e00dac304:differentiation",
+          "dimension": "differentiation",
+          "label": 3.0,
+          "predicted": 4.0,
+          "error": 1.0,
+          "reason": "Existing self\u2010hosting platforms like coolify provide deployment tools but do not automate the entire pipeline from empty disks to running services, indicating a clear but partially addressed gap."
+        },
+        {
+          "id": "card_cfbd362e00dac304:feasibility",
+          "dimension": "feasibility",
+          "label": 3.0,
+          "predicted": 5.0,
+          "error": 2.0,
+          "reason": "The estimated effort (100 h) is well under half of the available 540 h, the student\u2019s skill match is 1.0, and no GPU or special compute is required, matching rubric level 5. Evidence from similar self"
+        },
+        {
+          "id": "card_cfbd362e00dac304:risk",
+          "dimension": "risk",
+          "label": 5.0,
+          "predicted": 5.0,
+          "error": 0.0,
+          "reason": "The platform is fully self\u2010hosted, handles no personal or sensitive data, is not regulated, and does not depend on a single platform\u2019s goodwill, matching the highest risk score (5)."
+        },
+        {
+          "id": "card_cfbd362e00dac304:learning",
+          "dimension": "learning",
+          "label": 4.0,
+          "predicted": 1.0,
+          "error": 3.0,
+          "reason": "The proposed platform does not align with the student\u2019s finance interest or Java/Android skills and offers no new skills to learn, limiting learning value and portfolio impact."
+        },
+        {
+          "id": "card_306eef66848d8f02:competition",
+          "dimension": "competition",
+          "label": 5.0,
+          "predicted": 2.0,
+          "error": 3.0,
+          "reason": "The evidence lists several active low/no\u2010code platforms (Shopify, Zapier, Airtable, Illa\u2010builder, frappe, etc.) and discussions of the movement, indicating several competitors for the same user base."
+        },
+        {
+          "id": "card_306eef66848d8f02:demand_pain",
+          "dimension": "demand_pain",
+          "label": 4.0,
+          "predicted": 2.0,
+          "error": 2.0,
+          "reason": "The evidence shows several independent posts about no\u2010code tools, but all are from a single platform (Hacker News) and the discussion of pain is weak or mixed with other topics, so the recurring probl"
+        },
+        {
+          "id": "card_306eef66848d8f02:differentiation",
+          "dimension": "differentiation",
+          "label": 3.0,
+          "predicted": 3.0,
+          "error": 0.0,
+          "reason": "The complaint that enterprises spend 10x more to build no\u2010code solutions than coded ones highlights a cost gap that existing low\u2010/no\u2010code products do not fully address."
+        },
+        {
+          "id": "card_306eef66848d8f02:feasibility",
+          "dimension": "feasibility",
+          "label": 5.0,
+          "predicted": 5.0,
+          "error": 0.0,
+          "reason": "The estimated effort (60 h) is only 25 % of the available 240 h, the student\u2019s Python and React skills match the low\u2010code tools (e.g., frappe and illa\u2010builder), and no GPU is required, fitting the rub"
+        },
+        {
+          "id": "card_306eef66848d8f02:risk",
+          "dimension": "risk",
+          "label": 5.0,
+          "predicted": 5.0,
+          "error": 0.0,
+          "reason": "The idea involves no personal or sensitive data, is not in a regulated domain, and has no platform dependency, so there are no legal, privacy, safety, or platform\u2010dependency risks."
+        },
+        {
+          "id": "card_306eef66848d8f02:learning",
+          "dimension": "learning",
+          "label": 4.0,
+          "predicted": 1.0,
+          "error": 3.0,
+          "reason": "The idea is a research question about low/no\u2010code tools, not a concrete project, so it offers little new skill learning or a portfolio\u2010ready product."
+        },
+        {
+          "id": "card_f0d89345219725c2:demand_pain",
+          "dimension": "demand_pain",
+          "label": 1.0,
+          "predicted": 0.0,
+          "error": 1.0,
+          "reason": "None of the provided sources discuss construction productivity pain; they reference general productivity tools and blockers, so there is no evidence of a strong, recurring problem in construction."
+        },
+        {
+          "id": "card_f0d89345219725c2:competition",
+          "dimension": "competition",
+          "label": 1.0,
+          "predicted": 5.0,
+          "error": 4.0,
+          "reason": "The evidence lists tools unrelated to construction productivity (real\u2010estate listings, electronics design, developer tools, general productivity), indicating no direct competitors in the construction "
+        },
+        {
+          "id": "card_f0d89345219725c2:differentiation",
+          "dimension": "differentiation",
+          "label": 1.0,
+          "predicted": 0.0,
+          "error": 1.0,
+          "reason": "The evidence provided contains no complaints or requests indicating a gap in construction productivity tools, and no existing product is shown to address this need."
+        },
+        {
+          "id": "card_f0d89345219725c2:feasibility",
+          "dimension": "feasibility",
+          "label": 2.0,
+          "predicted": 2.0,
+          "error": 0.0,
+          "reason": "The estimated effort (60 h) exceeds the available 40 h by 50 %, matching rubric level 2. The student\u2019s skill match is perfect and compute is sufficient, but the effort-to-hours ratio pushes the feasib"
+        },
+        {
+          "id": "card_f0d89345219725c2:risk",
+          "dimension": "risk",
+          "label": 5.0,
+          "predicted": 5.0,
+          "error": 0.0,
+          "reason": "The evidence cards do not reference any personal or sensitive data, regulated domains, or dependence on a single platform, indicating a low risk scenario."
+        },
+        {
+          "id": "card_f0d89345219725c2:learning",
+          "dimension": "learning",
+          "label": 1.0,
+          "predicted": 1.0,
+          "error": 0.0,
+          "reason": "The idea centers on construction productivity, which does not align with the student\u2019s interest in education or their JavaScript skill set, making it hard to learn and showcase."
+        },
+        {
+          "id": "card_7fbe230903bb750a:competition",
+          "dimension": "competition",
+          "label": 3.0,
+          "predicted": 3.0,
+          "error": 0.0,
+          "reason": "The evidence shows a handful of e\u2010commerce frameworks (Aimeos, Gocommerce, Lunar) but no dominant marketplace product, indicating a few weak direct competitors."
+        },
+        {
+          "id": "card_7fbe230903bb750a:differentiation",
+          "dimension": "differentiation",
+          "label": 3.0,
+          "predicted": 2.0,
+          "error": 1.0,
+          "reason": "The evidence lists existing e\u2010commerce frameworks (Aimeos, Gocommerce, Lunar) but does not show a dedicated digital\u2010product marketplace, suggesting only a minor difference from current offerings."
+        }
+      ]
+    }
+  ],
+  "colab": {
+    "config": {
+      "version": "scorer-lora@v1",
+      "base_model": "unsloth/Qwen2.5-1.5B-Instruct",
+      "load_in_4bit": true,
+      "max_seq_length": 2048,
+      "lora": {
+        "r": 16,
+        "alpha": 16,
+        "dropout": 0.0,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ]
+      },
+      "training": {
+        "epochs": 3,
+        "learning_rate": 0.0002,
+        "per_device_batch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "warmup_ratio": 0.05,
+        "weight_decay": 0.01,
+        "lr_scheduler": "cosine",
+        "seed": 11,
+        "train_on_responses_only": true
+      },
+      "export": {
+        "merge": true,
+        "gguf_quantization": "q4_k_m",
+        "artifact": "scorer-lora-v1.Q4_K_M.gguf"
+      },
+      "data": {
+        "train": "jobs/finetune/data/train.jsonl",
+        "test": "jobs/finetune/data/test.jsonl"
+      }
+    },
+    "train_loss": 0.7253102280876853,
+    "results": [
+      {
+        "model": "base:unsloth/Qwen2.5-1.5B-Instruct",
+        "n": 82,
+        "valid_json_rate": 0.0,
+        "real_evidence_rate": 0.0,
+        "mae": null,
+        "within_1": 0.0,
+        "latency_ms": 3065.8,
+        "cost_per_score_usd": 0.0
+      },
+      {
+        "model": "scorer-lora@v1",
+        "n": 82,
+        "valid_json_rate": 1.0,
+        "real_evidence_rate": 1.0,
+        "mae": 1.463,
+        "within_1": 0.634,
+        "latency_ms": 1402.5,
+        "cost_per_score_usd": 0.0
+      }
+    ]
+  }
+}
