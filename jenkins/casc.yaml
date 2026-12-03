@@ -13,7 +13,7 @@ credentials:
               scope: GLOBAL
               id: kubeconfig
               fileName: kubeconfig
-              secretBytes: "${base64:${readFile:/run/secrets/kubeconfig}}"
+              secretBytes: "${readFileBase64:/run/secrets/kubeconfig}"
 unclassified:
   location:
     url: http://localhost:8090/
