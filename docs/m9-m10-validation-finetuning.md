@@ -83,7 +83,7 @@ Results on the 82 test examples (Colab run, 2026-12-02):
 | base Qwen2.5-1.5B (4-bit) | – | 0.00 | **0.00** | 0.00 | 3.1 s (T4) | $0 |
 | **scorer-lora@v1** | **1.46** | **0.63** | **1.00** | **1.00** | 1.4 s (T4) | $0 |
 | scorer-lora@v1, GGUF Q4_K_M on this laptop's CPU (Ollama) | 1.59 | 0.56 | 1.00 | 1.00 | 11.9 s (4-core CPU) | $0 |
-| hosted (Groq gpt-oss-20b) | not measured yet | | | | | $0 (free tier) |
+| hosted (Groq gpt-oss-20b), vs the **hand checks**, 78 answered | 1.13 | 0.73 | 1.00 | 0.86 | 3.4 s | $0 (free tier) |
 
 - **Fine-tuning taught the format.** The base model never produced the exact JSON the schema needs (score, confidence, evidence_ids, reason), so none of its answers could be scored. The fine-tuned model always did, and it cited only evidence ids it was shown. This is the main aim of the Guide: a cheaper, more consistent model that follows the rubric format and the evidence rule.
 - **Agreement is moderate.** An MAE of 1.46 and 63% within one point is against draft labels that a hosted model wrote. The fine-tuned model learned those labels' skew towards 5 (145 of 401 examples).
@@ -95,7 +95,10 @@ Results on the 82 test examples (Colab run, 2026-12-02):
 - **Why:** the computed `estimated_effort_hours` feature was 60 h, because the rules saw no scope words, and the fine-tuned model learned to trust that ratio. It copied the feature instead of judging the scope.
 - The rule fix in Phase 10 (whole-product scope) addresses the feature. The model still repeats whatever the features say, which is the cost of a small model trained on 319 examples.
 
-- **The hosted row is missing.** On 2026-12-02 Groq's free tier returned 429 for every call after the day's evaluations. `compare.py` now waits and retries; run `python -m services.scorer.compare` when the quota resets.
+- **Hosted row (2026-12-03, against the hand checks, `eval/results/finetune/hosted.json`).**
+  - The hosted model agrees with the hand checks better than the fine-tuned model: within 1 point 0.73 against 0.43.
+  - It cites unshown evidence ids in 14% of its answers; the fine-tuned model never does.
+  - 4 calls stayed rate-limited after the retries and are reported as unavailable.
 
 The labels are draft hosted-model labels until at least 60 are hand-checked, so the hosted row will look better than it is until then.
 

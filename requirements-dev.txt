@@ -2,7 +2,6 @@
 
 # Test, lint and type-check tooling (pinned).
 pytest==8.3.5
-httpx==0.28.1
 ruff==0.11.8
 mypy==1.15.0
 types-PyYAML==6.0.12.20250915

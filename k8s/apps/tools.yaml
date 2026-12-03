@@ -1,0 +1,48 @@
+# M5 Tool Layer: the only pod allowed to reach the internet.
+apiVersion: v1
+kind: Service
+metadata:
+  name: tools
+spec:
+  selector: { app: tools }
+  ports: [{ name: http, port: 8000, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tools
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  selector: { matchLabels: { app: tools } }
+  template:
+    metadata:
+      labels: { app: tools, tier: app }
+    spec:
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001 }
+      containers:
+        - name: tools
+          image: registry/tools
+          ports: [{ containerPort: 8000 }]
+          envFrom: [{ configMapRef: { name: app-config } }]
+          env:
+            - { name: SERVICE_NAME, value: "tools" }
+            - name: GROQ_API_KEY
+              valueFrom: { secretKeyRef: { name: app-secrets, key: GROQ_API_KEY, optional: true } }
+            - name: PRODUCTHUNT_TOKEN
+              valueFrom: { secretKeyRef: { name: app-secrets, key: PRODUCTHUNT_TOKEN, optional: true } }
+            - name: REDIS_URL
+              valueFrom: { secretKeyRef: { name: app-secrets, key: REDIS_URL, optional: true } }
+          readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 10, failureThreshold: 6 }
+          livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 20, initialDelaySeconds: 20 }
+          startupProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 5, failureThreshold: 60 }
+          resources:
+            requests: { cpu: 20m, memory: 96Mi }
+            limits: { cpu: 500m, memory: 256Mi }
+          volumeMounts:
+            - { name: tool-layer, mountPath: /config/tools }
+      volumes:
+        - { name: tool-layer, configMap: { name: tool-layer-config } }

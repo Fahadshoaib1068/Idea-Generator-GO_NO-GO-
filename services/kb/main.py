@@ -42,6 +42,9 @@ def create_kb_app(settings: KbSettings | None = None, runtime: KbRuntime | None 
         app.state.metrics_extensions.append(lambda: rt.stats.render(settings.service_name))
         retriever = rt.retriever()
         await retriever.refresh(force=True)
+        # Warm-up: the first search initialises the models' kernels and is several
+        # times slower; doing it here keeps /ready false until search is fast.
+        await retriever.search(SearchRequest(query="warm-up", top_k=1))
         yield
         if runtime is None:
             await rt.close()

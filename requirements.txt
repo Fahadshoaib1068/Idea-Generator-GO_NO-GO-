@@ -4,6 +4,8 @@ uvicorn==0.34.2
 pydantic==2.11.4
 pydantic-settings==2.9.1
 email-validator==2.2.0
+# HTTP client between the services (M3 agents, M5 fetcher, M13 trace sink).
+httpx==0.28.1
 
 # M2 storage: PostgreSQL (asyncpg), SQLite for lightweight runs (aiosqlite),
 # migrations (alembic), cache (redis).

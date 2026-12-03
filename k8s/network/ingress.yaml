@@ -1,0 +1,12 @@
+# Single entry point (k3s Traefik): the UI at /, the gateway at /api. The k3d load
+# balancer publishes it on http://localhost:8088.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: idea-validator
+spec:
+  rules:
+    - http:
+        paths:
+          - { path: /api, pathType: Prefix, backend: { service: { name: gateway, port: { number: 8000 } } } }
+          - { path: /, pathType: Prefix, backend: { service: { name: ui, port: { number: 8080 } } } }

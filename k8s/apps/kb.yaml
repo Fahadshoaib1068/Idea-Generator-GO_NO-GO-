@@ -1,0 +1,52 @@
+# M6 Knowledge Base: hybrid search with reranking (models baked into the image).
+apiVersion: v1
+kind: Service
+metadata:
+  name: kb
+spec:
+  selector: { app: kb }
+  ports: [{ name: http, port: 8000, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kb
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  # Start-up loads two models and indexes 9,000 chunks for BM25: minutes on a 4-thread
+  # laptop. Two kb pods at once would starve each other, so the old pod stops first
+  # (searches fail fast for that minute and the orchestrator retries), and the
+  # deadline allows a slow start.
+  progressDeadlineSeconds: 1800
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 1, maxSurge: 0 }
+  selector: { matchLabels: { app: kb } }
+  template:
+    metadata:
+      labels: { app: kb, tier: app }
+    spec:
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001 }
+      containers:
+        - name: kb
+          image: registry/kb
+          ports: [{ containerPort: 8000 }]
+          envFrom: [{ configMapRef: { name: app-config } }]
+          env:
+            - { name: SERVICE_NAME, value: "kb" }
+            - { name: DB_AUTO_CREATE, value: "false" }
+            - name: DATABASE_URL
+              valueFrom: { secretKeyRef: { name: app-secrets, key: DATABASE_URL, optional: true } }
+            - name: REDIS_URL
+              valueFrom: { secretKeyRef: { name: app-secrets, key: REDIS_URL, optional: true } }
+          readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 10, failureThreshold: 6 }
+          livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 20, initialDelaySeconds: 20 }
+          startupProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 10, failureThreshold: 150 }
+          resources:
+            requests: { cpu: 50m, memory: 640Mi }
+            limits: { cpu: 1500m, memory: 1280Mi }
+          volumeMounts:
+            - { name: snapshots, mountPath: /data/snapshots }
+      volumes:
+        - { name: snapshots, persistentVolumeClaim: { claimName: snapshots } }

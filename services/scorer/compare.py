@@ -155,13 +155,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--endpoint", action="append", default=[], help="label=base_url")
     parser.add_argument("--no-hosted", action="store_true")
     parser.add_argument("--limit", type=int, help="only the first N test examples (rate limits)")
+    parser.add_argument("--out", default=str(OUT), help="where to write the report")
     args = parser.parse_args(argv)
     endpoints = dict(item.split("=", 1) for item in args.endpoint)
     report = asyncio.run(run(endpoints, hosted=not args.no_hosted, limit=args.limit))
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
-    print(f"written to {OUT} (examples from {DATA})")
+    print(f"written to {out} (examples from {DATA})")
     return 0
 
 

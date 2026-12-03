@@ -49,6 +49,8 @@ class GatewaySettings(ServiceSettings):
     # Off by default so tests and laptop runs keep the mock search.
     kb_enabled: bool = False
     kb_url: str = "http://kb:8000"
+    # Hybrid search with reranking is CPU-bound: a slow node needs more than 15 s.
+    kb_timeout_seconds: float = Field(default=15.0, gt=0)
     # Phase 6: Discover niches from M7 and the debate agents from M8.
     analyst_enabled: bool = False
     analyst_url: str = "http://analyst:8000"

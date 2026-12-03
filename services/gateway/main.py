@@ -114,7 +114,9 @@ def create_gateway_app(
             agents.evidence = ScoutEvidenceRetriever(agents.evidence, build_runner(ScoutSettings()))
         if settings.kb_enabled:
             # Search = M6 hybrid search; deep search stays as configured above.
-            agents.evidence = KbEvidenceRetriever(settings.kb_url, agents.evidence)
+            agents.evidence = KbEvidenceRetriever(
+                settings.kb_url, agents.evidence, timeout=settings.kb_timeout_seconds
+            )
         if settings.analyst_enabled:
             agents.niche_analyst = AnalystNicheClient(settings.analyst_url)
         if settings.ideation_enabled:

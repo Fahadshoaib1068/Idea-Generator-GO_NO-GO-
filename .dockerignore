@@ -24,3 +24,4 @@ eval/
 services/ui/node_modules
 services/ui/dist
 services/ui/
+.ci-venv

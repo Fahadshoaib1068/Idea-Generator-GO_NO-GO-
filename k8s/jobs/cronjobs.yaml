@@ -1,0 +1,67 @@
+# M4 scouts and M6i ingestion on a schedule (Guide Section 9.1). Scouts reach the
+# internet only through M5 (SCOUT_TOOLS_MODE=http). Ingestion reads the snapshot
+# the scouts wrote, then M7 re-analyses the niches.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: scouts
+spec:
+  schedule: "0 */6 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        metadata: { labels: { app: scouts, tier: job } }
+        spec:
+          restartPolicy: Never
+          securityContext: { runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001 }
+          containers:
+            - name: scouts
+              image: registry/scouts
+              command: ["python", "-m", "services.scouts.collect", "--queries", "/queries/queries.txt", "--limit", "10"]
+              envFrom: [{ configMapRef: { name: app-config } }]
+              resources:
+                requests: { cpu: 20m, memory: 96Mi }
+                limits: { cpu: 500m, memory: 256Mi }
+              volumeMounts:
+                - { name: snapshots, mountPath: /data/snapshots }
+                - { name: queries, mountPath: /queries }
+          volumes:
+            - { name: snapshots, persistentVolumeClaim: { claimName: snapshots } }
+            - { name: queries, configMap: { name: scout-queries } }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ingest
+spec:
+  schedule: "30 */6 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        metadata: { labels: { app: ingest, tier: job } }
+        spec:
+          restartPolicy: Never
+          securityContext: { runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001 }
+          containers:
+            - name: ingest
+              image: registry/kb
+              command: ["sh", "-c", "python -m services.kb.ingest --snapshot /data/snapshots/cards.jsonl && python -m services.analyst.job"]
+              envFrom: [{ configMapRef: { name: app-config } }]
+              env:
+                - name: DATABASE_URL
+                  valueFrom: { secretKeyRef: { name: app-secrets, key: DATABASE_URL } }
+              resources:
+                requests: { cpu: 100m, memory: 640Mi }
+                limits: { cpu: 1500m, memory: 1536Mi }
+              volumeMounts:
+                - { name: snapshots, mountPath: /data/snapshots }
+          volumes:
+            - { name: snapshots, persistentVolumeClaim: { claimName: snapshots } }

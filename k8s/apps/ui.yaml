@@ -1,0 +1,36 @@
+# M1 web UI: nginx-unprivileged serving the build; /config.js written from API_BASE at start.
+apiVersion: v1
+kind: Service
+metadata:
+  name: ui
+spec:
+  selector: { app: ui }
+  ports: [{ name: http, port: 8080, targetPort: 8080 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ui
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  selector: { matchLabels: { app: ui } }
+  template:
+    metadata:
+      labels: { app: ui, tier: app }
+    spec:
+      securityContext: { runAsNonRoot: true, runAsUser: 101 }
+      containers:
+        - name: ui
+          image: registry/ui
+          ports: [{ containerPort: 8080 }]
+          env:
+            - { name: API_BASE, value: /api/v1 }   # same origin through the Ingress
+          readinessProbe: { httpGet: { path: /, port: 8080 }, periodSeconds: 10 }
+          livenessProbe: { httpGet: { path: /, port: 8080 }, periodSeconds: 30 }
+          resources:
+            requests: { cpu: 5m, memory: 16Mi }
+            limits: { cpu: 200m, memory: 64Mi }

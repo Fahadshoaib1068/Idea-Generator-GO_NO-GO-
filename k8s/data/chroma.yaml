@@ -1,0 +1,40 @@
+# M6 vector store: ChromaDB server with a persistent volume.
+apiVersion: v1
+kind: Service
+metadata:
+  name: chroma
+spec:
+  clusterIP: None
+  selector: { app: chroma }
+  ports: [{ name: http, port: 8000 }]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: chroma
+spec:
+  serviceName: chroma
+  replicas: 1
+  selector: { matchLabels: { app: chroma } }
+  template:
+    metadata: { labels: { app: chroma, tier: data } }
+    spec:
+      containers:
+        - name: chroma
+          image: chromadb/chroma:1.5.9
+          ports: [{ containerPort: 8000 }]
+          env:
+            - { name: IS_PERSISTENT, value: "TRUE" }
+            - { name: PERSIST_DIRECTORY, value: /data }
+            - { name: ANONYMIZED_TELEMETRY, value: "FALSE" }
+          readinessProbe: { httpGet: { path: /api/v2/heartbeat, port: 8000 }, periodSeconds: 10 }
+          livenessProbe: { httpGet: { path: /api/v2/heartbeat, port: 8000 }, periodSeconds: 30 }
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { cpu: 1000m, memory: 768Mi }
+          volumeMounts: [{ name: data, mountPath: /data }]
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: { requests: { storage: 2Gi } }

@@ -3,10 +3,9 @@
 CS4032 Software Construction and Development, semester project. Group: Fahad (`Fahadshoaib1068`) and Jahanzaib (`jahanzeb-niazi`).
 Repository: https://github.com/Fahadshoaib1068/Idea-Generator-GO_NO-GO-
 
-> **Draft (2026-12-02).**
-> - Section 7 (platform) is completed in the Kubernetes phase.
+> **Final (2026-12-03).**
 > - The verdict labels, hand checks and retrieval review were recorded by both members on 2026-12-02, starting from AI drafts (Sections 3.5, 4 and 5).
-> - Screenshots are in `docs/report/screenshots/`, with captions in Appendix A.
+> - The screenshots (taken by the members) appear as figures next to the section they support; the Word version is `docs/report/report.docx`.
 
 ## 1. Summary and changes from the given architecture
 
@@ -150,9 +149,16 @@ All 38 labelled runs finished within budget and cited evidence. Both injections 
 | Base Qwen2.5-1.5B | – | 0.00 | 0.00 | 0.00 | 3.1 s (T4) |
 | **scorer-lora@v1** | **1.46** | **0.63** | **1.00** | **1.00** | 1.4 s (T4) |
 | scorer-lora@v1, GGUF Q4_K_M on laptop CPU | 1.59 | 0.56 | 1.00 | 1.00 | 11.9 s (CPU) |
-| Hosted Groq gpt-oss-20b | *pending (free-tier quota)* | | | | |
+| Hosted Groq gpt-oss-20b (78 answered, 4 rate-limited) | 1.13* | 0.73* | 1.00 | 0.86 | 3.4 s (API) |
 
-Rows 1–3 are scored against the draft labels. Against the members' hand checks (all 82 test rows), the local run scores **MAE 1.77, within 1: 0.43**: the hand checks lowered 32 optimistic draft scores, and the model had learned that optimism.
+**Which labels each row was scored against.**
+- Rows 1–3 are scored against the draft labels.
+- Rows marked \* are scored against the members' hand checks (all 82 test rows, run on 2026-12-03).
+
+**Against the hand checks:**
+- The fine-tuned model on CPU scores **MAE 1.77, within 1: 0.43**. The hand checks lowered 32 optimistic draft scores, and the model had learned that optimism.
+- The hosted model agrees better (**within 1: 0.73**), but **14% of its answers cite an evidence id it was never shown**. The fine-tuned model never does.
+- It is also free to run and needs no API quota, but it is 3.5 times slower on this laptop's CPU.
 
 **Where fine-tuning did not help:** a Chromium fork, scored on feasibility for a student with 640 hours.
 - The fine-tuned model gave **5** ("the effort fits within about 75% of available time"). The hand check says **1**.
@@ -175,20 +181,60 @@ Rows 1–3 are scored against the draft labels. Against the members' hand checks
 
 ## 7. Platform
 
-*Completed in the Kubernetes phase.*
-
-**Done now:**
-- GitHub with a protected `main`: PR only, 1 review, admins included, no force pushes.
+**GitHub.**
+- `main` is protected: PR only, 1 review, admins included, no force pushes.
 - **17 required checks:** lint and types, the unit tests (including M11), the retrieval gate, UI tests, Kubernetes manifest validation, and a Docker build plus Trivy scan for each of 13 images.
 - The Trivy gate caught real CRITICAL CVEs in the pinned base images, now patched at build time.
-- A Jenkinsfile (build, push, deploy, smoke test, nightly evaluation).
+- Every task has an issue (#10–#22), linked from its PR. The deliberate merge conflict is in PRs #24 and #25.
 
-**To add:** the Kubernetes design (Deployments, StatefulSets, CronJobs, ConfigMaps and Secrets, HPA, NetworkPolicy and its test), rollout and rollback, and how requests and limits were measured (`kubectl top`).
+**Kubernetes** (`k8s/`, Kustomize, namespace `idea-validator`).
+- **Cluster:** a single-node k3d cluster (k3s in Docker) with a local registry. All volumes and Docker data are on the D: drive.
+  - It enforces NetworkPolicy (embedded kube-router), runs metrics-server for `kubectl top` and the HPA, and uses Traefik as the Ingress on http://localhost:8088.
+- **Workloads:**
+  - 12 Deployments (one per module, plus a llama.cpp server for `scorer-lora@v1`).
+  - Postgres and Chroma StatefulSets with volumes; Redis.
+  - CronJobs for the scouts and ingestion.
+  - Jobs for migrations and evaluation.
+- **Configuration:** ConfigMaps generated from `config/verdict.yaml` and `config/tool-layer.json`, so a rule change rolls out. One Secret, built from the developer's `.env`.
+- **Probes and scaling:** startup, readiness and liveness probes everywhere. An HPA on the gateway, with a sticky cookie so a live run stays on its replica.
+- **NetworkPolicy:** default-deny, then DNS, in-namespace traffic and the Ingress, plus internet egress only for `app=tools`.
+- **Images:** every image is pinned to a commit SHA. The knowledge-base pod has its two models baked into the image, so it never downloads at runtime.
+- **Data:** the knowledge base was loaded in-cluster by the ingestion job: 5,273 cards and 9,081 chunks, then M7's 51 niches.
+
+**Requests and limits.**
+- Measured with `kubectl top` after loading the data (table in `k8s/README.md`).
+- Idle use is 1–9 millicores per service. Memory: about 500 Mi for the knowledge base (embedding and reranking models), about 780 Mi for the model server, and 40–95 Mi for the other services.
+- Requests are set just above idle, so everything fits on a 4-thread laptop. Limits cover the peaks seen during ingestion and scoring.
+
+**Tests on the cluster.**
+- **NetworkPolicy:** `urllib.request.urlopen("https://api.github.com")` from the gateway pod gets *Connection refused*. From the tools pod it returns *200*.
+- **Rollout and rollback:**
+  - A release pointing `verdict` at a missing image leaves the new pod in ImagePullBackOff, and the old pod keeps serving (`maxUnavailable: 0`).
+  - `kubectl rollout undo` restores the previous image.
+- **Smoke test** (`scripts/k8s_smoke.sh`) through the Ingress: register, profile, Validate to a verdict, in about 2 minutes.
+
+**Jenkins** (`jenkins/`, configuration as code, `JENKINS_HOME` on D:).
+- Jenkins runs in a container that drives the host's Docker and reaches the cluster through a kubeconfig file credential.
+- The `Jenkinsfile` stages: test (ruff, mypy, pytest) → build (13 images, tagged by commit SHA) → push → deploy (`scripts/k8s_deploy.sh`: migrations, then a rollout of every Deployment) → smoke test (a failure runs `kubectl rollout undo`) → nightly evaluation Job.
+- It polls the repository every 2 minutes, because a laptop can't receive webhooks.
+- **Runs (2026-12-03):** **run #10 is green**: test, build, push, deploy at tag `5c28b4e`, and the smoke test, in 32 minutes.
+- **The failing runs before it were real:**
+  - #3 and #6: dropped downloads (PyTorch, Docker Hub).
+  - #5: a corrupted kubeconfig credential.
+  - #7 and #9: smoke timeouts on the 4-thread CPU. The pipeline rolled the cluster back as designed.
+  - #8: two kb pods starving each other.
+  - Each was fixed in the repository. The CPU model server is now off by default on the laptop, and M10 falls back.
+
+**Bugs the platform work found.**
+- The service images were missing `httpx`, so 9 services crashed on start. CI only builds and scans the images; the cluster was the first place they started.
+- Postgres was killed by its liveness probe during crash recovery.
+- Jenkins built the wrong branch: a branch name with a slash was read as remote/branch.
 
 ## 8. Known limits and next steps
 
 - **Labels:** the labelled verdict set is small (38 ideas) and started from AI drafts; a larger set labelled independently by each member would make tuning more reliable.
-- **Rate limits:** Groq's free tier rate-limits heavily, so most live scores came from rubric rules. Serving `scorer-lora@v1` in M10 removes that dependency.
+- **Rate limits and CPU:** Groq's free tier rate-limits heavily, so many live scores came from rubric rules. `scorer-lora@v1` now serves M10 in the cluster, but at about 12 s per score on CPU it often hits the scorer timeout and falls back too. A GPU node, or a smaller quantisation, would fix that.
+- **Single node:** the cluster is one 4-thread laptop, so the HPA and rollouts are demonstrated, not load-tested. A live run is held in memory by one gateway replica, so sticky sessions are needed. Moving run state to Redis would remove that.
 - **Knowledge-base gaps:** coverage is thin for some everyday ideas (study rooms, recipe planners), which become INSUFFICIENT EVIDENCE unless the user approves a deep search.
 - **Competition score:** on crowded markets the rule score is too generous; the model judges it better.
 - **Reddit:** needs credentials to become a fourth live source.

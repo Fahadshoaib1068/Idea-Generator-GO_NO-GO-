@@ -1,0 +1,49 @@
+# M13 evaluation harness as a Job (Guide Section 7): the behaviour scenarios through the
+# in-cluster system. Jenkins re-creates it nightly (stage Eval). Suspended by default so a
+# plain `kubectl apply` does not start it; scripts/k8s_eval.sh un-suspends a fresh copy.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: evaluation
+  labels: { app.kubernetes.io/component: evaluation }
+spec:
+  suspend: true
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata: { labels: { app: evaluation, tier: job } }
+    spec:
+      restartPolicy: Never
+      securityContext: { runAsNonRoot: true, runAsUser: 10001 }
+      containers:
+        - name: evaluation
+          image: registry/gateway
+          command: ["python", "-m", "services.agentops.evaluate", "--labelled", "/app/eval-set/scenarios.jsonl", "--out", "/traces/verdict_eval.json"]
+          envFrom: [{ configMapRef: { name: app-config } }]
+          env:
+            - { name: KB_ENABLED, value: "true" }
+            - { name: VALIDATORS_ENABLED, value: "true" }
+            - { name: VALIDATORS_URL, value: "http://validators:8000" }
+            - { name: VERDICT_ENABLED, value: "true" }
+            - { name: VERDICT_URL, value: "http://verdict:8000" }
+            - { name: CRITIC_ENABLED, value: "true" }
+            - { name: CRITIC_URL, value: "http://critic:8000" }
+            - { name: IDEATION_ENABLED, value: "true" }
+            - { name: IDEATION_URL, value: "http://ideation:8000" }
+            - { name: ANALYST_ENABLED, value: "true" }
+            - { name: ANALYST_URL, value: "http://analyst:8000" }
+            - name: DATABASE_URL
+              valueFrom: { secretKeyRef: { name: app-secrets, key: DATABASE_URL } }
+            - name: JWT_SECRET
+              valueFrom: { secretKeyRef: { name: app-secrets, key: JWT_SECRET } }
+            - name: REDIS_URL
+              valueFrom: { secretKeyRef: { name: app-secrets, key: REDIS_URL } }
+          resources:
+            requests: { cpu: 50m, memory: 192Mi }
+            limits: { cpu: 1000m, memory: 512Mi }
+          volumeMounts:
+            - { name: traces, mountPath: /traces }
+            - { name: eval-set, mountPath: /app/eval-set }
+      volumes:
+        - { name: traces, persistentVolumeClaim: { claimName: traces } }
+        - { name: eval-set, configMap: { name: eval-scenarios } }
