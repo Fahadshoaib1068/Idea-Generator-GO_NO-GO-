@@ -5,11 +5,13 @@
 set -eu
 TAG="${1:?usage: k8s_deploy.sh <tag>}"
 NS=idea-validator
-# A Job's pod template is immutable: the migration Job is re-created on every deploy.
-kubectl -n "$NS" delete job migrate --ignore-not-found
+RENDERED="$(mktemp)"
+trap 'rm -f "$RENDERED"' EXIT
 kubectl kustomize --load-restrictor LoadRestrictionsNone k8s \
-  | sed "s#\(image: iv-registry:5000/[a-z-]*\):dev\$#\1:$TAG#" \
-  | kubectl apply -f -
+  | sed "s#\(image: iv-registry:5000/[a-z-]*\):dev\$#\1:$TAG#" > "$RENDERED"
+# A Job's pod template is immutable: the migration and evaluation Jobs are re-created.
+kubectl -n "$NS" delete job migrate evaluation --ignore-not-found
+kubectl apply -f "$RENDERED"
 kubectl -n "$NS" wait --for=condition=complete job/migrate --timeout=600s
 for d in $(kubectl -n "$NS" get deploy -o name); do
   kubectl -n "$NS" rollout status "$d" --timeout=900s
