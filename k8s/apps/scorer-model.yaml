@@ -34,13 +34,13 @@ spec:
           # Pinned by digest (the server tag moves).
           image: ghcr.io/ggml-org/llama.cpp:server@sha256:7749304db2a3d77d469eaebd7c7d094a54e132ad3e060955531bca4cdcba0373
           args: ["-m", "/models/scorer-lora-v1.Q4_K_M.gguf", "--host", "0.0.0.0", "--port", "8080",
-                 "-c", "4096", "-t", "2", "--parallel", "1"]
+                 "-c", "4096", "-t", "1", "--parallel", "1"]
           ports: [{ containerPort: 8080 }]
           readinessProbe: { httpGet: { path: /health, port: 8080 }, periodSeconds: 10, failureThreshold: 30 }
           livenessProbe: { httpGet: { path: /health, port: 8080 }, periodSeconds: 30, initialDelaySeconds: 60 }
           resources:
             requests: { cpu: 100m, memory: 1200Mi }
-            limits: { cpu: 2000m, memory: 2Gi }
+            limits: { cpu: 1000m, memory: 2Gi }   # one core: leaves room for the rest on 4 threads
           volumeMounts: [{ name: models, mountPath: /models, readOnly: true }]
       volumes:
         - { name: models, persistentVolumeClaim: { claimName: models } }
