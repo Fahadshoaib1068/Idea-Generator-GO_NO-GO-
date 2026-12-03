@@ -22,7 +22,11 @@ kind: Deployment
 metadata:
   name: scorer-model
 spec:
-  replicas: 1
+  # Off by default on the 4-thread laptop: at about 12 s per score on CPU it starves the
+  # rest of the system, and M10 falls back to the hosted model and then the rubric rules
+  # (traced as fallbacks). On a node with a spare core:
+  #   kubectl -n idea-validator scale deploy/scorer-model --replicas=1
+  replicas: 0
   strategy: { type: Recreate }   # one copy of a 1 GB model on a small node
   selector: { matchLabels: { app: scorer-model } }
   template:
