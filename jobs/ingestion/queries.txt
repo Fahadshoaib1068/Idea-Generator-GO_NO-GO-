@@ -1,0 +1,55 @@
+# Collection queries for the knowledge base (M4 scouts -> snapshot -> M6i).
+# One query per line. Hacker News and GitHub use it as a keyword search;
+# Product Hunt has no text search, so it is mapped to a topic slug
+# ("developer tools" -> "developer-tools"). Topics below are chosen so most
+# queries are also real Product Hunt topics.
+productivity
+developer tools
+education
+artificial intelligence
+fintech
+health and fitness
+marketing
+design tools
+saas
+remote work
+open source
+task management
+note taking
+analytics
+customer success
+e-commerce
+hiring
+personal finance
+writing tools
+social media
+email
+calendar
+messaging
+music
+travel
+food and drink
+home
+parenting
+sustainability
+legal
+real estate
+security
+privacy
+no-code
+api
+databases
+devops
+testing
+chrome extensions
+browser
+mac
+android
+iphone
+games
+language learning
+students
+freelance
+invoicing
+crm
+accessibility

@@ -1,0 +1,28 @@
+# M10t fine-tuning settings (Guide Section 6.2). The notebook reads these values;
+# record any change here (and the reason) before re-training.
+version: scorer-lora@v1
+base_model: unsloth/Qwen2.5-1.5B-Instruct     # 1.5B open model, good at JSON
+load_in_4bit: true                            # QLoRA, fits a free Colab T4 (16 GB)
+max_seq_length: 2048
+lora:
+  r: 16
+  alpha: 16
+  dropout: 0.0
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+training:
+  epochs: 3
+  learning_rate: 2.0e-4
+  per_device_batch_size: 4
+  gradient_accumulation_steps: 4              # effective batch 16
+  warmup_ratio: 0.05
+  weight_decay: 0.01
+  lr_scheduler: cosine
+  seed: 11
+  train_on_responses_only: true               # loss only on the assistant JSON
+export:
+  merge: true
+  gguf_quantization: q4_k_m                   # about 1 GB, runs on CPU with llama.cpp
+  artifact: scorer-lora-v1.Q4_K_M.gguf        # published as a GitHub release asset, never in git
+data:
+  train: jobs/finetune/data/train.jsonl
+  test: jobs/finetune/data/test.jsonl

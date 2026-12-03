@@ -1,0 +1,38 @@
+# M9 four scorers.
+apiVersion: v1
+kind: Service
+metadata:
+  name: validators
+spec:
+  selector: { app: validators }
+  ports: [{ name: http, port: 8000, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: validators
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  selector: { matchLabels: { app: validators } }
+  template:
+    metadata:
+      labels: { app: validators, tier: app }
+    spec:
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001 }
+      containers:
+        - name: validators
+          image: registry/validators
+          ports: [{ containerPort: 8000 }]
+          envFrom: [{ configMapRef: { name: app-config } }]
+          env:
+            - { name: SERVICE_NAME, value: "validators" }
+          readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 10, failureThreshold: 6 }
+          livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 20, initialDelaySeconds: 20 }
+          startupProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 5, failureThreshold: 60 }
+          resources:
+            requests: { cpu: 20m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 320Mi }

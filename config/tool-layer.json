@@ -1,0 +1,79 @@
+{
+  "version": "tl1",
+  "user_agent": "idea-validator-student-project/0.1 (FAST-NUCES CS4032 course project; +https://github.com/Fahadshoaib1068/Idea-Generator-GO_NO-GO-)",
+  "require_https": true,
+  "timeout_seconds": 10,
+  "max_response_bytes": 2000000,
+  "max_redirects": 3,
+  "max_retries": 2,
+  "retry_backoff_seconds": 1.0,
+  "max_retry_after_seconds": 30,
+  "cache_ttl_seconds": 3600,
+  "robots_cache_ttl_seconds": 86400,
+  "domains": {
+    "hacker-news.firebaseio.com": {
+      "source": "hackernews",
+      "min_interval_seconds": 0.5,
+      "robots": false,
+      "note": "Official Hacker News API (Firebase). Public, no key; terms: https://github.com/HackerNews/API"
+    },
+    "hn.algolia.com": {
+      "source": "hackernews",
+      "min_interval_seconds": 1.0,
+      "robots": false,
+      "note": "HN Search API by Algolia, documented at https://hn.algolia.com/api, used for keyword search"
+    },
+    "api.github.com": {
+      "source": "github",
+      "min_interval_seconds": 6.0,
+      "robots": false,
+      "auth": {"type": "bearer", "token_env": "GITHUB_TOKEN"},
+      "note": "Official GitHub REST API. Search: 10 req/min unauthenticated, 30 with GITHUB_TOKEN"
+    },
+    "oauth.reddit.com": {
+      "source": "reddit",
+      "min_interval_seconds": 1.0,
+      "robots": false,
+      "auth": {
+        "type": "reddit_app",
+        "client_id_env": "REDDIT_CLIENT_ID",
+        "client_secret_env": "REDDIT_CLIENT_SECRET",
+        "token_url": "https://www.reddit.com/api/v1/access_token"
+      },
+      "note": "Official Reddit Data API (application-only OAuth). Needs a registered app; 100 QPM free tier"
+    },
+    "www.reddit.com": {
+      "source": "reddit",
+      "min_interval_seconds": 2.0,
+      "robots": false,
+      "internal_only": true,
+      "note": "Only the OAuth token endpoint, called by M5 itself; never fetched for content"
+    },
+    "api.producthunt.com": {
+      "source": "producthunt",
+      "min_interval_seconds": 2.0,
+      "robots": false,
+      "allow_post": true,
+      "auth": {"type": "bearer", "token_env": "PRODUCTHUNT_TOKEN", "required": true},
+      "note": "Official Product Hunt API v2 (GraphQL, POST only). Needs a developer token; complexity-based rate limit"
+    },
+    "generativelanguage.googleapis.com": {
+      "purpose": "model",
+      "max_retry_after_seconds": 5,
+      "min_interval_seconds": 6.0,
+      "robots": false,
+      "allow_post": true,
+      "auth": {"type": "header", "header": "x-goog-api-key", "token_env": "GEMINI_API_KEY", "required": true},
+      "note": "Gemini API (free tier) for the M8 agents. Not a data source: purpose model. Free tier allows about 10 requests per minute"
+    },
+    "api.groq.com": {
+      "purpose": "model",
+      "max_retry_after_seconds": 5,
+      "min_interval_seconds": 2.5,
+      "robots": false,
+      "allow_post": true,
+      "auth": {"type": "bearer", "token_env": "GROQ_API_KEY", "required": true},
+      "note": "Groq (OpenAI-compatible chat completions, free tier) for the M8 agents. Purpose model; rate limits per model, about 30 requests per minute"
+    }
+  }
+}

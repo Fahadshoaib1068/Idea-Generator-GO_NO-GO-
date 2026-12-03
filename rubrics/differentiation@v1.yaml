@@ -1,0 +1,27 @@
+# M9 Competition and Differentiation scorer (differentiation half). Higher = clearer gap.
+dimension: differentiation
+version: 1
+scale: 0-5
+question: "Is there a clear gap that existing products do not address?"
+anchors:
+  5: "A documented gap (complaints or requests) that no product in the evidence addresses."
+  4: "A clear gap addressed only partially by existing products."
+  3: "Some difference from existing products, supported by at least one complaint or request."
+  2: "Minor difference (price, UI) with little evidence that users want it."
+  1: "Nearly the same as existing products."
+  0: "A renamed copy of an existing product for the same users."
+features: [complaint_count, n_close_products, top_similarity]
+output_schema: score, confidence, evidence_ids, reason
+examples:
+  - input: "Invoice chaser for freelancers. Gap: 3 complaints about chasing payments; no product found that chases payments."
+    expected: { score: 5, evidence_ids: ["card_a#c0", "card_b#c0"] }
+  - input: "Shared plant-care schedule. Gap: requests for shared reminders; existing apps are single-user."
+    expected: { score: 4, evidence_ids: ["card_a#c0"] }
+  - input: "Kanban with built-in time tracking. One request; one product partly covers it."
+    expected: { score: 3, evidence_ids: ["card_a#c0"] }
+  - input: "A cheaper Notion. No complaints about price found."
+    expected: { score: 2, evidence_ids: ["card_a#c0"] }
+  - input: "Another markdown editor with the same features as many others."
+    expected: { score: 1, evidence_ids: ["card_a#c0"] }
+  - input: "AnkiDroid with a new name."
+    expected: { score: 0, evidence_ids: ["card_a#c0"] }

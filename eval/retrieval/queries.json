@@ -1,0 +1,360 @@
+{
+  "version": "rq1",
+  "note": "Hand-written retrieval queries for the M6 quality gate. Each lists every card in eval/retrieval/cards.jsonl that answers it. Drafted with AI help from the collected cards, then to be checked by both members (see README). Revised 2026-12-02 after a card-by-card review: 5 off-topic cards removed from q03, q13, q17 and q23 (eval/retrieval/review.md).",
+  "queries": [
+    {
+      "id": "q01",
+      "query": "free invoice generator for freelancers",
+      "relevant": [
+        "card_ee31193c0645ba41",
+        "card_508725d3f558274d",
+        "card_e44c5d63bc854418",
+        "card_5134bcc0b51e4cd4",
+        "card_4a51036a29450b25",
+        "card_81cbc9619d8e67a0",
+        "card_958e76cc9dc7ca1f",
+        "card_855bb3ffba93aaa4",
+        "card_01998fd41d075586",
+        "card_23f8fe5c81d991ef",
+        "card_91a8112d019af3a2",
+        "card_f3cdbfca4cb58eea",
+        "card_0e1bd6d193b52125",
+        "card_8374fc28eed8330e",
+        "card_9ed278d363999329",
+        "card_28fc86b3c9b932c4",
+        "card_1094fc9683565a9a",
+        "card_19778e6d9e946e1c",
+        "card_da39ffce31b70416"
+      ]
+    },
+    {
+      "id": "q02",
+      "query": "track my personal spending and expenses",
+      "relevant": [
+        "card_f9b9469e60e13d79",
+        "card_471d0398f14aef15",
+        "card_d7bd62b7b8e7e485",
+        "card_56133c4689e640f0",
+        "card_ea59dc9c03ca141b",
+        "card_9f7998ab60576452",
+        "card_d0d2458c7097014b",
+        "card_af5e130b015280ba",
+        "card_85506069bb5342cc",
+        "card_ea23139b49f60e5f",
+        "card_a2e21138d4f0602c",
+        "card_2a55d07f58474437",
+        "card_62569f4875dc8f52",
+        "card_c5fc8e10eaae93db",
+        "card_af3894e6dc14307b",
+        "card_19778e6d9e946e1c",
+        "card_c2d73a3a0ed538d9"
+      ]
+    },
+    {
+      "id": "q03",
+      "query": "build an ATS-friendly resume",
+      "relevant": [
+        "card_1f4df404e33cb493",
+        "card_9cd1fa3351b566ff",
+        "card_18c5fe7fea3d64f5",
+        "card_b1c44d1dbbb18aff"
+      ]
+    },
+    {
+      "id": "q04",
+      "query": "app to learn vocabulary in a foreign language",
+      "relevant": [
+        "card_3154f41fcc00bb0f",
+        "card_dd8c6d8087e94995",
+        "card_cf47a6304bb852ae",
+        "card_feb8f8995ef19310",
+        "card_086144c445520df2",
+        "card_a72dd158f70a3444",
+        "card_7d7fbccf5a48afe2",
+        "card_db18cd2086369cd4",
+        "card_b4a2a09dd9d6369b",
+        "card_cddbb89c312fa698",
+        "card_06e1bc989f1cf0d0",
+        "card_be9238299021c6c7",
+        "card_8a2018d6ca1ee70b",
+        "card_a055eb5bc8090c6f",
+        "card_6f7db9eae3ea2126",
+        "card_28603f2729a023e4"
+      ]
+    },
+    {
+      "id": "q05",
+      "query": "spaced repetition flashcards app",
+      "relevant": [
+        "card_1f09ff3e5375d177",
+        "card_a72dd158f70a3444",
+        "card_be9238299021c6c7",
+        "card_06e1bc989f1cf0d0"
+      ]
+    },
+    {
+      "id": "q06",
+      "query": "kanban board for task management",
+      "relevant": [
+        "card_85e0c994af644086",
+        "card_76e8def2b3055ac2",
+        "card_4acc852f4252a762",
+        "card_a566c07c4386c3dd"
+      ]
+    },
+    {
+      "id": "q07",
+      "query": "open source time tracking for freelancers",
+      "relevant": [
+        "card_bcf2732cc1a38be4",
+        "card_49873e61f32c5234",
+        "card_56155599f5a3b34a",
+        "card_28fc86b3c9b932c4",
+        "card_051c67638082727a",
+        "card_e1241977b873e402",
+        "card_8bcb6b8f6aa19fca",
+        "card_b36699cb9d7b6d70",
+        "card_7b24565942040d90",
+        "card_9cbf4bf9634353e0",
+        "card_494d004e77bbb804",
+        "card_1094fc9683565a9a",
+        "card_872cb7b57aae96f1",
+        "card_08a6e99de43149f3"
+      ]
+    },
+    {
+      "id": "q08",
+      "query": "app to save and find cooking recipes",
+      "relevant": [
+        "card_9d11859edf6a8ed2",
+        "card_32bca4efd441828e",
+        "card_3ba7f8107e142b2d",
+        "card_c4d4211f79346676",
+        "card_df896c77effb7fb8",
+        "card_18c34d25d224e471",
+        "card_162a3a9517db6bc5"
+      ]
+    },
+    {
+      "id": "q09",
+      "query": "organise and rename screenshots on a Mac",
+      "relevant": [
+        "card_e66433d1b8c0dea3",
+        "card_1fb75c601963a6ec"
+      ]
+    },
+    {
+      "id": "q10",
+      "query": "note-taking app",
+      "relevant": [
+        "card_c9477dd120f9825d",
+        "card_95dcb72ca6615d5f",
+        "card_5096a03eeff81fe3",
+        "card_5931ad14c886659f",
+        "card_9d9ea3dc39650a3e",
+        "card_dc205c115a8c407d",
+        "card_a4fe8e345196d0ab",
+        "card_7aaea648a714d56f",
+        "card_aaffb3eb99979284",
+        "card_ef4ee1c81ad80597",
+        "card_64fedcc7a1c64fe2",
+        "card_9d5cd1d8d0196ff9",
+        "card_48548c3d78a70894",
+        "card_7ab902c0989714be",
+        "card_c9290150e5d5e272",
+        "card_47b1cabe696b5b84",
+        "card_7856f5106901b9e8",
+        "card_7cfe809d929cf228",
+        "card_b0f8ea3986a74378",
+        "card_3ed81624dc685670",
+        "card_f052e89fa5b98eb8",
+        "card_e88cce2964fc8f1e",
+        "card_5910719ae6f5d778",
+        "card_b6724366bbd4089c",
+        "card_21114545ab75e9d8",
+        "card_84bb0c2889cae9f1",
+        "card_d41e2ed0d07aab1a",
+        "card_38876779b0a85b98",
+        "card_fe13e4a726fa164e",
+        "card_6c40abd1da11cf82",
+        "card_da565fb9e7d7ddc0",
+        "card_b4b1bdead8b86404",
+        "card_1bbff150163550dd"
+      ]
+    },
+    {
+      "id": "q11",
+      "query": "open-source CRM for small business sales",
+      "relevant": [
+        "card_9cb0ec156de02e84",
+        "card_2406cd48f0c382a1",
+        "card_16815ea1601033ed",
+        "card_b804525babeca93b",
+        "card_f275ddfe7d177a65",
+        "card_95bd791cb2f7108a",
+        "card_a95b5aac6e2424d0",
+        "card_c037a501558a5338",
+        "card_c573331b72574472",
+        "card_9ea3d024d564092d",
+        "card_4fb59505f32452fc",
+        "card_62e25b20898942b9",
+        "card_d3be680c1d59fb37",
+        "card_21fa5d9322796ef9",
+        "card_cf8d10162bb5080f",
+        "card_2c582acf0dc42fa8",
+        "card_627f963764c477ee"
+      ]
+    },
+    {
+      "id": "q12",
+      "query": "personal CRM to remember friends and family",
+      "relevant": [
+        "card_fbccecadec5b6ccf",
+        "card_5796022ac6298b65",
+        "card_c819a9264cbe12ca",
+        "card_041ceee9b3f3a071",
+        "card_a321599e28e3b33a",
+        "card_868083636a117380",
+        "card_3e95111648317f0b"
+      ]
+    },
+    {
+      "id": "q13",
+      "query": "online appointment booking for salons and clinics",
+      "relevant": [
+        "card_3de2b935310cd1cc",
+        "card_eb6f9c523b6af574",
+        "card_ddf9ec747f2fcfe2",
+        "card_aa843e8effda1cff"
+      ]
+    },
+    {
+      "id": "q14",
+      "query": "plan a group trip with friends",
+      "relevant": [
+        "card_c41d4c8b6f120790",
+        "card_229b314d71d594e2",
+        "card_7ea323cff712f514",
+        "card_5e04071fce60b033",
+        "card_2ed7136dea19d608",
+        "card_08f196eb5ed032b9",
+        "card_31be319d26a9f206",
+        "card_a5448f1358427241",
+        "card_9aaa0f2f0f559655"
+      ]
+    },
+    {
+      "id": "q15",
+      "query": "check a website for WCAG accessibility problems",
+      "relevant": [
+        "card_15fc29126a64e1d7",
+        "card_1c4ca348e1763523",
+        "card_999a4e4988599cad",
+        "card_3bd0b713456fdc99",
+        "card_a17598b659bc651c",
+        "card_6e2d6ab64c30cbdb",
+        "card_fdcb42a11eacc145",
+        "card_810b692e0bfd9227"
+      ]
+    },
+    {
+      "id": "q16",
+      "query": "make PDF documents readable by screen readers",
+      "relevant": [
+        "card_fc4c96fc03437618",
+        "card_95a1ec7cc6ebc396"
+      ]
+    },
+    {
+      "id": "q17",
+      "query": "desktop SQL client for Postgres and MySQL",
+      "relevant": [
+        "card_db2cba4fb7ef48cc",
+        "card_5fcab9f5c5611e6a",
+        "card_627b760ffde31d53",
+        "card_4b33fee97ed2f165"
+      ]
+    },
+    {
+      "id": "q18",
+      "query": "Beekeeper Studio",
+      "relevant": [
+        "card_4b33fee97ed2f165"
+      ]
+    },
+    {
+      "id": "q19",
+      "query": "scan Kubernetes clusters for security misconfigurations",
+      "relevant": [
+        "card_ed9d97b29d33cf73",
+        "card_408de41afc19b7e1"
+      ]
+    },
+    {
+      "id": "q20",
+      "query": "GUI to manage Kubernetes clusters",
+      "relevant": [
+        "card_f60533a5b6364eb8",
+        "card_1b157d77aca87cd0",
+        "card_2f5d5844fea84e50"
+      ]
+    },
+    {
+      "id": "q21",
+      "query": "list of open source alternatives to paid SaaS tools",
+      "relevant": [
+        "card_374bdb4e1bb9f708",
+        "card_2c0c3991285c59c2",
+        "card_b6cba7e861a90e10"
+      ]
+    },
+    {
+      "id": "q22",
+      "query": "self-hosted replacement for Google Analytics",
+      "relevant": [
+        "card_93192b64f1405476",
+        "card_96508ad08899975a",
+        "card_487a63d7ce29c1a3",
+        "card_70aa539cda962c17",
+        "card_d33539efc8a3c143",
+        "card_717ceebdc4996029",
+        "card_797a7c818255e238",
+        "card_14eac50b3fc71801"
+      ]
+    },
+    {
+      "id": "q23",
+      "query": "privacy-focused email client",
+      "relevant": [
+        "card_1fa5b7f5e40b3745",
+        "card_c039fadf3db597df",
+        "card_082ad555477fe637"
+      ]
+    },
+    {
+      "id": "q24",
+      "query": "shared inbox for customer support teams",
+      "relevant": [
+        "card_c12fa7d549416a88",
+        "card_114e98afd4b86539",
+        "card_7d9f16153f29f9f7",
+        "card_aec9b18d440aa0a7",
+        "card_cb64922a8946123c"
+      ]
+    },
+    {
+      "id": "q25",
+      "query": "pomodoro timer to focus together with friends",
+      "relevant": [
+        "card_059160181c1a4ce4"
+      ]
+    },
+    {
+      "id": "q26",
+      "query": "GitOps continuous deployment to Kubernetes",
+      "relevant": [
+        "card_e02aee2b7f8356aa"
+      ]
+    }
+  ]
+}

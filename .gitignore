@@ -29,17 +29,39 @@ secrets/
 
 # Data, traces and model artefacts (large files go to release assets or a registry)
 traces/
-eval/results/
+eval/results/*
+# Results the report cites are committed (Description Section 6).
+!eval/results/verdict_eval_before.json
+!eval/results/verdict_eval_after.json
+!eval/results/verdict_tuning.json
+!eval/results/finetune/
 models/
 *.safetensors
 *.gguf
 *.bin
 *.pt
+*.db
+*.sqlite3
 data/raw/
 data/snapshots/
+data/chroma/
+# Course handouts stay local (not ours to republish in a public repo)
+docs/Project.pdf
+docs/Project_Guide.pdf
 
 # Editors and OS
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local run (scripts/dev.py): pids and logs
+.run/
+
+# Web UI
+services/ui/node_modules/
+services/ui/dist/
+services/ui/*.tsbuildinfo
+
+# Local evaluation database
+eval-local.db

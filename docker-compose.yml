@@ -1,0 +1,54 @@
+# Local development data services: PostgreSQL + Redis (M2) and ChromaDB (M6).
+# NOT started in Phase 2 on the development laptop. Used by whoever runs the
+# integration tests (see docs/m2-storage.md, "Integration tests").
+# Development only: the deployment target is Kubernetes.
+#
+#   docker compose up -d postgres redis
+#   $env:DATABASE_URL = "postgresql+asyncpg://app:app@localhost:5432/idea_validator"
+#   alembic upgrade head
+#
+# The credentials below are local throwaway values, not secrets.
+name: idea-validator-dev
+
+services:
+  postgres:
+    image: postgres:16.6-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: idea_validator
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/create-test-db.sql:/docker-entrypoint-initdb.d/create-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d idea_validator"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    mem_limit: 512m
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb",
+              "--maxmemory-policy", "allkeys-lru"]
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    mem_limit: 192m
+
+  chroma:
+    # M6 vector store (server mode). Point M6 at it with CHROMA_HOST=localhost.
+    # Same version as the chromadb client pinned in requirements-kb.txt.
+    image: chromadb/chroma:1.5.9
+    ports: ["8000:8000"]
+    volumes:
+      - chromadata:/data
+    mem_limit: 512m
+
+volumes:
+  pgdata:
+  chromadata:

@@ -1,0 +1,68 @@
+# M1 API gateway with M3 (the orchestrator runs in this process). Autoscaled (HPA).
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway
+  annotations:
+    # M3 keeps a live run (events, questions, approvals) in the gateway process that
+    # started it, so with more than one replica a client must stay on its replica:
+    # Traefik pins each browser with a cookie. Finished runs are read from Postgres.
+    traefik.ingress.kubernetes.io/service.sticky.cookie: "true"
+    traefik.ingress.kubernetes.io/service.sticky.cookie.name: iv_gateway
+spec:
+  selector: { app: gateway }
+  ports: [{ name: http, port: 8000, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  selector: { matchLabels: { app: gateway } }
+  template:
+    metadata:
+      labels: { app: gateway, tier: app }
+    spec:
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001 }
+      containers:
+        - name: gateway
+          image: registry/gateway
+          ports: [{ containerPort: 8000 }]
+          envFrom: [{ configMapRef: { name: app-config } }]
+          env:
+            - { name: SERVICE_NAME, value: gateway }
+            - { name: GATEWAY_CORS_ORIGINS, value: "http://localhost:8088" }
+            - { name: KB_ENABLED, value: "true" }
+            - { name: ANALYST_ENABLED, value: "true" }
+            - { name: ANALYST_URL, value: "http://analyst:8000" }
+            - { name: IDEATION_ENABLED, value: "true" }
+            - { name: IDEATION_URL, value: "http://ideation:8000" }
+            - { name: VALIDATORS_ENABLED, value: "true" }
+            - { name: VALIDATORS_URL, value: "http://validators:8000" }
+            - { name: VERDICT_ENABLED, value: "true" }
+            - { name: VERDICT_URL, value: "http://verdict:8000" }
+            - { name: CRITIC_ENABLED, value: "true" }
+            - { name: CRITIC_URL, value: "http://critic:8000" }
+            - { name: AGENTOPS_URL, value: "http://agentops:8000" }
+            - { name: SCOUTS_ENABLED, value: "true" }
+            - name: DATABASE_URL
+              valueFrom: { secretKeyRef: { name: app-secrets, key: DATABASE_URL } }
+            - name: REDIS_URL
+              valueFrom: { secretKeyRef: { name: app-secrets, key: REDIS_URL } }
+            - name: JWT_SECRET
+              valueFrom: { secretKeyRef: { name: app-secrets, key: JWT_SECRET } }
+          readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 10, failureThreshold: 6 }
+          livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 20, initialDelaySeconds: 20 }
+          startupProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 5, failureThreshold: 60 }
+          resources:
+            requests: { cpu: 50m, memory: 192Mi }
+            limits: { cpu: 1000m, memory: 512Mi }
+          volumeMounts:
+            - { name: snapshots, mountPath: /data/snapshots }
+      volumes:
+        - { name: snapshots, persistentVolumeClaim: { claimName: snapshots } }

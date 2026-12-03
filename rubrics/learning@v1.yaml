@@ -1,0 +1,27 @@
+# M9 Feasibility scorer (learning half). Higher = teaches wanted skills and shows well on a CV.
+dimension: learning
+version: 1
+scale: 0-5
+question: "Does it teach skills the student wants and show well in a portfolio?"
+anchors:
+  5: "Uses the student's interests and stretches them with one or two in-demand skills; a product that demos well."
+  4: "Matches interests and adds one new skill."
+  3: "Matches the student's skills; little new to learn."
+  2: "Mostly routine work (CRUD) unrelated to the student's interests."
+  1: "Little to learn and hard to show."
+  0: "Nothing to learn or show (for example configuring an existing tool)."
+features: [skill_overlap, interest_overlap, new_skills, goal]
+output_schema: score, confidence, evidence_ids, reason
+examples:
+  - input: "Student into ML and React; idea uses embedding search with a React UI."
+    expected: { score: 5, evidence_ids: ["card_a#c0"] }
+  - input: "Student into Python; idea is a Python API with a first React front end."
+    expected: { score: 4, evidence_ids: ["card_a#c0"] }
+  - input: "Student knows Django; idea is a Django CRUD app in their interest area."
+    expected: { score: 3, evidence_ids: ["card_a#c0"] }
+  - input: "Student into games; idea is an admin form for a shop."
+    expected: { score: 2, evidence_ids: ["card_a#c0"] }
+  - input: "Spreadsheet template for invoices."
+    expected: { score: 1, evidence_ids: ["card_a#c0"] }
+  - input: "Install WordPress with a theme."
+    expected: { score: 0, evidence_ids: ["card_a#c0"] }

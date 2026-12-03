@@ -1,0 +1,78 @@
+{
+  "eval_file": "eval/results/verdict_eval_after.json",
+  "label_source": "human (members' labels, 2026-12-02; identical to the drafts the run was first scored against)",
+  "cases": 38,
+  "before": {
+    "thresholds": {
+      "T_go": 70.0,
+      "T_no": 50.0,
+      "floor": 1.5
+    },
+    "agreement": 0.5,
+    "false_go": 0,
+    "weighted_errors": 19,
+    "confusion_matrix": {
+      "GO": {
+        "GO": 6,
+        "PIVOT": 0,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 4
+      },
+      "PIVOT": {
+        "GO": 5,
+        "PIVOT": 2,
+        "NO-GO": 1,
+        "INSUFFICIENT_EVIDENCE": 5
+      },
+      "NO-GO": {
+        "GO": 0,
+        "PIVOT": 0,
+        "NO-GO": 8,
+        "INSUFFICIENT_EVIDENCE": 2
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "GO": 2,
+        "PIVOT": 0,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 3
+      }
+    }
+  },
+  "after": {
+    "thresholds": {
+      "T_go": 70.0,
+      "T_no": 50.0,
+      "floor": 2.5
+    },
+    "agreement": 0.553,
+    "false_go": 0,
+    "weighted_errors": 17,
+    "confusion_matrix": {
+      "GO": {
+        "GO": 5,
+        "PIVOT": 1,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 4
+      },
+      "PIVOT": {
+        "GO": 2,
+        "PIVOT": 5,
+        "NO-GO": 1,
+        "INSUFFICIENT_EVIDENCE": 5
+      },
+      "NO-GO": {
+        "GO": 0,
+        "PIVOT": 0,
+        "NO-GO": 8,
+        "INSUFFICIENT_EVIDENCE": 2
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "GO": 1,
+        "PIVOT": 1,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 3
+      }
+    }
+  },
+  "changed": true
+}

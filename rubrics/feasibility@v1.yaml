@@ -1,0 +1,27 @@
+# M9 Feasibility scorer: fit with THIS student's hours, skills and compute. Profile-dependent.
+dimension: feasibility
+version: 1
+scale: 0-5
+question: "Can this student build a working version with their hours, skills and compute, with margin?"
+anchors:
+  5: "Estimated effort is under half of the available hours, skills match, no special compute."
+  4: "Effort fits within about 75% of the hours; skills mostly match."
+  3: "Effort roughly equals the hours available; one skill gap or a tight schedule."
+  2: "Effort exceeds the hours by up to 50%, or several skill gaps."
+  1: "Effort is double the hours, or needs compute the student does not have."
+  0: "Far beyond the student's hours, skills or compute (for example training large models on a laptop)."
+features: [estimated_effort_hours, available_hours, effort_ratio, skill_match, needs_gpu, compute]
+output_schema: score, confidence, evidence_ids, reason
+examples:
+  - input: "Browser extension that tags tabs. 120 h available, about 40 h effort, knows JavaScript."
+    expected: { score: 5, evidence_ids: ["card_a#c0"] }
+  - input: "Flask invoice app with PDF export. 240 h available, about 170 h effort, knows Python."
+    expected: { score: 4, evidence_ids: ["card_a#c0"] }
+  - input: "Mobile app with sync. 200 h available, about 200 h effort, new to mobile."
+    expected: { score: 3, evidence_ids: ["card_a#c0"] }
+  - input: "Multi-tenant SaaS with billing. 150 h available, about 220 h effort."
+    expected: { score: 2, evidence_ids: ["card_a#c0"] }
+  - input: "Real-time video analytics. 120 h available, needs a GPU, laptop only."
+    expected: { score: 1, evidence_ids: ["card_a#c0"] }
+  - input: "Train a new foundation model. 60 h available, laptop."
+    expected: { score: 0, evidence_ids: ["card_a#c0"] }

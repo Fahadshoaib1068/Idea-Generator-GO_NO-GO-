@@ -1,0 +1,7 @@
+# The namespace every object of the system lives in.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: idea-validator
+  labels:
+    app.kubernetes.io/part-of: idea-validator

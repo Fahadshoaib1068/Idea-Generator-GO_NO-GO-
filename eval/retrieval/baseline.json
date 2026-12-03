@@ -1,0 +1,31 @@
+{
+  "note": "Measured 2026-12-02 with services.kb.evaluate on eval/retrieval/cards.jsonl (547 cards after de-duplication) and queries.json rq1, after the card-by-card review removed 5 off-topic relevant cards. Only hybrid_rerank is gated (tolerance 0.02); the others are kept for the report.",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "cards": 547,
+  "queries": 26,
+  "vector": {
+    "recall@5": 0.8513,
+    "recall@10": 0.9107,
+    "mrr@10": 0.9808,
+    "hit@5": 1.0
+  },
+  "keyword": {
+    "recall@5": 0.8269,
+    "recall@10": 0.8441,
+    "mrr@10": 0.9071,
+    "hit@5": 1.0
+  },
+  "hybrid": {
+    "recall@5": 0.8949,
+    "recall@10": 0.8927,
+    "mrr@10": 1.0,
+    "hit@5": 1.0
+  },
+  "hybrid_rerank": {
+    "recall@5": 0.8917,
+    "recall@10": 0.9189,
+    "mrr@10": 0.9808,
+    "hit@5": 1.0
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "config": {
+    "version": "scorer-lora@v1",
+    "base_model": "unsloth/Qwen2.5-1.5B-Instruct",
+    "load_in_4bit": true,
+    "max_seq_length": 2048,
+    "lora": {
+      "r": 16,
+      "alpha": 16,
+      "dropout": 0.0,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "training": {
+      "epochs": 3,
+      "learning_rate": 0.0002,
+      "per_device_batch_size": 4,
+      "gradient_accumulation_steps": 4,
+      "warmup_ratio": 0.05,
+      "weight_decay": 0.01,
+      "lr_scheduler": "cosine",
+      "seed": 11,
+      "train_on_responses_only": true
+    },
+    "export": {
+      "merge": true,
+      "gguf_quantization": "q4_k_m",
+      "artifact": "scorer-lora-v1.Q4_K_M.gguf"
+    },
+    "data": {
+      "train": "jobs/finetune/data/train.jsonl",
+      "test": "jobs/finetune/data/test.jsonl"
+    }
+  },
+  "train_loss": 0.7253102280876853,
+  "results": [
+    {
+      "model": "base:unsloth/Qwen2.5-1.5B-Instruct",
+      "n": 82,
+      "valid_json_rate": 0.0,
+      "real_evidence_rate": 0.0,
+      "mae": null,
+      "within_1": 0.0,
+      "latency_ms": 3065.8,
+      "cost_per_score_usd": 0.0
+    },
+    {
+      "model": "scorer-lora@v1",
+      "n": 82,
+      "valid_json_rate": 1.0,
+      "real_evidence_rate": 1.0,
+      "mae": 1.463,
+      "within_1": 0.634,
+      "latency_ms": 1402.5,
+      "cost_per_score_usd": 0.0
+    }
+  ]
+}
