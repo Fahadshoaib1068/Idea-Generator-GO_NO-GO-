@@ -47,7 +47,7 @@ The UI is at http://localhost:8088 (Ingress: `/` is the UI, `/api` is the gatewa
 | Requests and limits | measured with `kubectl top` (table below) |
 | HPA | gateway, 1 to 3 replicas at 70% CPU. A live run stays on its replica through Traefik's sticky cookie |
 | NetworkPolicy | default deny (ingress and egress), then allow DNS, traffic inside the namespace, Traefik to the UI and gateway, and internet egress (80/443, no private ranges) **only for `app=tools`** |
-| Rollout | RollingUpdate with `maxUnavailable: 0`; `kubectl rollout undo` restores the previous ReplicaSet |
+| Rollout | RollingUpdate with `maxUnavailable: 0` (kb: one pod at a time, because two would starve the node); `kubectl rollout undo` restores the previous ReplicaSet |
 
 ## Requests and limits (measured)
 

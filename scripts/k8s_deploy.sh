@@ -14,6 +14,6 @@ kubectl -n "$NS" delete job migrate evaluation --ignore-not-found
 kubectl apply -f "$RENDERED"
 kubectl -n "$NS" wait --for=condition=complete job/migrate --timeout=600s
 for d in $(kubectl -n "$NS" get deploy -o name); do
-  kubectl -n "$NS" rollout status "$d" --timeout=900s
+  kubectl -n "$NS" rollout status "$d" --timeout=1800s
 done
 echo "deployed tag $TAG"
