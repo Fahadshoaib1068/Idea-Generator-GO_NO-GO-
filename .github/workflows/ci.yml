@@ -1,4 +1,5 @@
-# Runs on every pull request into dev or main, and on pushes to dev.
+# Runs on every pull request into dev or main, and on pushes to dev and main
+# (so every commit that lands on main, including a merge, shows its own result).
 # All jobs are required status checks on main.
 # Job `retrieval-gate` is the M6 retrieval quality gate (Guide Section 8.1).
 # Job `ui` runs the UI type check, component tests and build; job `docker` builds
@@ -10,7 +11,7 @@ on:
   pull_request:
     branches: [dev, main]
   push:
-    branches: [dev]
+    branches: [dev, main]
 
 permissions:
   contents: read
