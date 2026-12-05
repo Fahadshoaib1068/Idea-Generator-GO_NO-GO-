@@ -7,7 +7,7 @@ This is the FAST-NUCES CS4032 Software Construction and Development semester pro
 
 The language model never decides the verdict. Models produce evidence-backed scores, and a deterministic, unit-tested engine (M11) turns them into the verdict.
 
-> **Status (Phase 10):**
+> **Status (Phase 11, complete):**
 >
 > - **Phase 1** set up the foundation: shared contracts, the service kit, the gateway skeleton and CI.
 > - **Phase 2** adds **M2**: PostgreSQL models and Alembic migrations, repositories, registration and login (Argon2id + JWT), the profile, history, run and compare endpoints with per-user isolation, and the Redis verdict and retrieval cache. See **[docs/m2-storage.md](docs/m2-storage.md)**.
@@ -33,13 +33,17 @@ The language model never decides the verdict. Models produce evidence-backed sco
 >   - review sheets for the hand checks and retrieval queries
 >
 >   The labels, hand checks and query review started as AI drafts and were recorded by both members on 2026-12-02.
-> - **Not yet:** Kubernetes (the platform phase). M10 uses Groq, then rules, until the fine-tuned model is served.
+> - **Phase 11** completes the platform (M14). See **[k8s/README.md](k8s/README.md)** and **[jenkins/README.md](jenkins/README.md)**:
+>   - **Kubernetes** on a local k3d cluster, namespace `idea-validator`: a Deployment per module, StatefulSets for PostgreSQL and Chroma, CronJobs for the scouts and ingestion, Jobs for migrations and evaluation, ConfigMaps and a Secret, probes, requests and limits measured with `kubectl top`, an HPA on the gateway, a default-deny NetworkPolicy (only M5 reaches the internet), and rolling updates with `kubectl rollout undo`.
+>   - **Jenkins**, running in a container: test, build, push, deploy, smoke test (a failure rolls back), and a nightly evaluation.
+>   - **The fine-tuned model** `scorer-lora@v1` is served by llama.cpp in the cluster. The GGUF file is a **release asset**, not in git (see [Releases](#releases)).
+>   - The project report is in `docs/report/`.
 >
 > **On the development laptop** everything runs as plain Python processes on SQLite with an in-memory cache (`scripts/dev.py`). PostgreSQL and Redis are used by the container stack (`docker-compose.app.yml`) and in CI, not on the laptop.
 
 ## Architecture
 
-There are 14 modules. Each is an independently deployable service, with its own container on Kubernetes in the platform phase. They exchange JSON defined once in `schemas/`, and only M5 can reach the internet. For the full picture, with the module table, data flow, workflows and verdict rules, see **[docs/architecture.md](docs/architecture.md)**. The endpoints and schemas are in **[docs/api-contracts.md](docs/api-contracts.md)**.
+There are 14 modules. Each is an independently deployable service, with its own container on Kubernetes. They exchange JSON defined once in `schemas/`, and only M5 can reach the internet. For the full picture, with the module table, data flow, workflows and verdict rules, see **[docs/architecture.md](docs/architecture.md)**. The endpoints and schemas are in **[docs/api-contracts.md](docs/api-contracts.md)**.
 
 | | Modules |
 |---|---|
@@ -55,11 +59,11 @@ There are 14 modules. Each is an independently deployable service, with its own 
 |---|---|
 | Language / API | Python 3.12, FastAPI, Pydantic v2, pydantic-settings, uvicorn |
 | Quality | Ruff (lint + format), Mypy (strict, Pydantic plugin), Pytest |
-| CI / CD | GitHub Actions `CI` workflow on every PR. Jenkins for delivery (platform phase) |
+| CI / CD | GitHub Actions `CI` workflow on every PR (lint, types, tests, retrieval gate, UI checks, image build + Trivy scan, manifest validation). Jenkins delivers merged code to Kubernetes (build, push, deploy, smoke test, nightly evaluation) |
 | Storage (M2) | PostgreSQL (SQLAlchemy 2 async + asyncpg, Alembic migrations), Redis (redis-py asyncio). SQLite and an in-memory cache for lightweight runs |
 | Auth | Argon2id password hashing (argon2-cffi), HS256 JWT access tokens (PyJWT) |
-| Runtime (later phases) | Docker (one image per module), Kubernetes, a vector store |
-| UI (later phase) | Proposed: React + Vite + TypeScript (open decision, ADR 0001) |
+| Runtime | Docker (one image per module), Kubernetes (k3d), ChromaDB vector store, llama.cpp for the fine-tuned model |
+| UI | React + Vite + TypeScript (see [ADR 0011](docs/decisions/0011-web-ui-local-run-and-delivery.md)) |
 
 The decision records are in [docs/decisions/](docs/decisions/).
 
@@ -70,7 +74,7 @@ README.md  pyproject.toml  requirements.txt  requirements-dev.txt  requirements-
 docker-compose.app.yml  the whole system from the module images (Jenkins smoke test)
 alembic.ini          migrations config (URL comes from DATABASE_URL)
 docker-compose.yml   PostgreSQL + Redis for integration tests (not run on the dev laptop)
-docs/                architecture.md, api-contracts.md, m1-ui-integration-delivery.md, m2-storage.md, m3-orchestrator.md, m4-m5-scouts-tools.md, m6-knowledge-base.md, m7-m8-analyst-ideation.md, m9-m10-validation-finetuning.md, decisions/, ai-usage-log.md, contribution-table.md
+docs/                architecture.md, api-contracts.md, m1-ui-integration-delivery.md, m2-storage.md, m3-orchestrator.md, m4-m5-scouts-tools.md, m6-knowledge-base.md, m7-m8-analyst-ideation.md, m9-m10-validation-finetuning.md, m11-m12-m13-verdict-guardrails-agenticops.md, verdict-tuning.md, decisions/, report/ (final report and screenshots), ai-usage-log.md, contribution-table.md
 schemas/             shared Pydantic contracts: profile, cards, scoring, verdict, trace, api
 services/
   common/            service kit: settings, JSON logging, error format, /health /ready /metrics, app factory
@@ -86,23 +90,25 @@ services/
   llm/               shared model client: schema-checked JSON through M5, replay for tests
   kb/                M6/M6i: chunking, embeddings, Chroma store, BM25, rerank, hybrid retriever, ingestion, POST /search
   ui/                M1 web UI: React + Vite + TypeScript, Dockerfile (nginx, runtime /config.js)
-  orchestrator/ scouts/ tools/ kb/ analyst/ ideation/ validators/ scorer/ verdict/ critic/ agentops/
-                     M3–M13: one service each (health-only in Phase 1, README lists its must-haves)
+  verdict/ critic/ agentops/   M11, M12, M13: one service each
 jobs/                ingestion/ (M6i: collection query list), finetune/ (M10t: config, Colab notebook, data), evaluation/ (M13)
 rubrics/             versioned rubric files, one per dimension
 config/              verdict.yaml: weights, thresholds, gates (becomes a ConfigMap)
 eval/                retrieval/ (snapshot, 26 queries, baseline, CI gate), verdict/ (labelled set), datasets/
 tests/               contracts/ (schemas), service_tests/ (gateway API, auth, runs, health), storage_tests/ (M2), orchestrator_tests/ (M3), tools_tests/ (M5), scouts_tests/ (M4), kb_tests/ (M6/M6i), analyst_tests/ (M7), ideation_tests/ (M8 + Discover end to end), validation_tests/ (M9, M10, M10t)
-scripts/             dev.py (run everything locally), build_images.sh, push_images.sh, smoke_test.sh, check_eval.sh, create-test-db.sql
-k8s/                 manifests (platform phase)
-.github/workflows/   ci.yml (lint, types, tests; retrieval quality gate; UI checks; image build + Trivy scan)
+scripts/             dev.py (run everything locally), build_images.sh, push_images.sh, smoke_test.sh, check_eval.sh, create-test-db.sql,
+                     k8s_deploy.sh, k8s_secrets.sh, k8s_model_import.sh, k8s_smoke.sh, k8s_eval.sh, jenkins_up.sh
+k8s/                 Kustomize manifests for namespace idea-validator (apps, data, jobs, network, autoscaling); see k8s/README.md
+jenkins/             Jenkins image, configuration as code and plugin list; see jenkins/README.md
+.github/workflows/   ci.yml (lint, types, tests; retrieval quality gate; UI checks; image build + Trivy scan; Kubernetes manifest validation)
 ```
 
 ## Prerequisites
 
 - Python **3.12**
 - Git and, optionally, GitHub CLI (`gh`)
-- Later phases also need Docker, kubectl and a local Kubernetes whose network plugin enforces NetworkPolicy (for example kind or minikube with Calico).
+- Node 20+ for the web UI
+- For the container stack, Kubernetes and Jenkins: Docker (Docker Desktop), `kubectl`, `k3d` and a bash shell (Git Bash or WSL) for the scripts. k3d is used because its k3s cluster enforces NetworkPolicy.
 
 ## Run the whole system (web UI + every module)
 
@@ -183,7 +189,7 @@ What runs where:
 
 ## Configuration
 
-All settings come from environment variables. Kubernetes will supply the same names through ConfigMaps and Secrets. [`.env.example`](.env.example) lists every name, without real values. **Never commit `.env` or any key or password.** `.gitignore` already excludes them.
+All settings come from environment variables. Kubernetes supplies the same names through ConfigMaps and Secrets (`k8s/config/app-config.yaml`, `scripts/k8s_secrets.sh`). [`.env.example`](.env.example) lists every name, without real values. **Never commit `.env` or any key or password.** `.gitignore` already excludes them.
 
 | Variable | Meaning |
 |---|---|
@@ -233,17 +239,67 @@ feature/<task> ──PR──▶ dev ──PR (release)──▶ main
 
 ## Deployment
 
-Item 1 and item 4 (except the cluster deploy) are done in Phase 9. Item 2 is `docker-compose.app.yml`. Item 3 is the platform phase.
+The whole system runs on Kubernetes, one container per module. Docker builds the images, GitHub Actions checks every pull request, and Jenkins delivers merged code to the cluster. Details are in **[k8s/README.md](k8s/README.md)** (objects, measured requests and limits, tests) and **[jenkins/README.md](jenkins/README.md)**.
 
-1. **Docker:** each module gets a multi-stage, non-root Dockerfile with pinned versions and a `.dockerignore`, tagged by commit SHA. Images are scanned with Trivy in CI.
-2. **Local dev stack:** `docker-compose.yml` with Postgres, Redis, a vector store and the services. It is for development only.
-3. **Kubernetes** (namespace `idea-validator`):
-   - A Deployment and Service per module, and StatefulSets/PVCs for the data stores.
-   - CronJobs for the scouts and ingestion, and Jobs for evaluation.
-   - ConfigMaps and Secrets, probes on `/health` and `/ready`, and measured requests and limits.
-   - An HPA on the gateway, and a default-deny NetworkPolicy with internet egress for M5 only.
-   - Rolling updates, with `kubectl rollout undo` demonstrated.
-4. **Jenkins:** build, tag and push, deploy to the test cluster, smoke test, and run the nightly evaluation against the baseline.
+1. **Docker:** each module has a multi-stage, non-root Dockerfile with pinned versions and a `.dockerignore`, tagged by commit SHA. Images are scanned with Trivy in CI.
+2. **Local dev stack:** `docker-compose.yml` (PostgreSQL and Redis) and `docker-compose.app.yml` (the whole system from the module images). For development and smoke tests only.
+3. **Kubernetes** (k3d, namespace `idea-validator`):
+   - A Deployment and Service per module, StatefulSets and PVCs for PostgreSQL and Chroma, and Redis.
+   - CronJobs for the scouts and ingestion, and Jobs for migrations and evaluation.
+   - ConfigMaps (verdict rules, tool-layer allow-list, budgets) and one Secret, probes on `/health` and `/ready`, and measured requests and limits.
+   - An HPA on the gateway, and a default-deny NetworkPolicy with internet egress for M5 (`app=tools`) only.
+   - Rolling updates with `maxUnavailable: 0`, and `kubectl rollout undo`.
+4. **Jenkins:** the `Jenkinsfile` runs test, build, push, deploy, smoke test and, on the nightly timer, the evaluation Job. A failed smoke test rolls every Deployment back.
+
+### Run it on Kubernetes
+
+```powershell
+# once: cluster and local registry (change the volume path to a folder on your machine)
+k3d cluster create idea-validator --servers 1 --agents 0 --registry-create iv-registry:0.0.0.0:5055 `
+  --port "8088:80@loadbalancer" -v "D:/Idea_Generator/k3d/storage:/var/lib/rancher/k3s/storage@server:0"
+copy .env.example .env                           # add GROQ_API_KEY (and PRODUCTHUNT_TOKEN if you have one)
+bash scripts/k8s_secrets.sh                      # creates the Secret app-secrets from .env (values never printed)
+
+# build, push and deploy one commit
+$TAG = git rev-parse --short=7 HEAD
+bash scripts/build_images.sh $TAG localhost:5055
+bash scripts/push_images.sh  $TAG localhost:5055
+bash scripts/k8s_deploy.sh   $TAG                # applies k8s/, runs migrations, waits for every rollout
+
+# once: the fine-tuned model (download the .gguf from Releases first) and the knowledge base
+bash scripts/k8s_model_import.sh <path to scorer-lora-v1.Q4_K_M.gguf>
+kubectl -n idea-validator create job ingest-seed --from=cronjob/ingest
+
+# check
+$env:BASE = "http://localhost:8088"; bash scripts/k8s_smoke.sh     # register, profile, Validate
+kubectl get pods -n idea-validator
+```
+
+The UI is at http://localhost:8088 (`/` is the UI, `/api` is the gateway). Without the model file, M10 falls back to the hosted model and then to rules. The full command list, including the kubeconfig step, is in [k8s/README.md](k8s/README.md).
+
+### Run Jenkins
+
+```powershell
+bash scripts/jenkins_up.sh      # builds the Jenkins image, starts it, writes the kubeconfig credential
+# open http://localhost:8090  ->  idea-validator  ->  Build with Parameters (BRANCH = main)
+```
+
+Jenkins polls the repository every 2 minutes (a laptop can't receive GitHub webhooks) and adds the evaluation stage in its nightly run. It is a local, unsecured instance on `127.0.0.1` only; never expose it.
+
+### Cluster checks
+
+- **NetworkPolicy:** a request to `https://api.github.com` from the gateway pod is refused. The same request from the tools pod returns 200.
+- **Rollout and rollback:** pointing `verdict` at a missing image leaves the new pod in ImagePullBackOff while the old pod keeps serving. `kubectl rollout undo deploy/verdict -n idea-validator` restores the previous image.
+
+## Releases
+
+Large files are not kept in git (`*.gguf` is ignored). They are attached to a GitHub Release instead:
+
+| Asset | What it is |
+|---|---|
+| `scorer-lora-v1.Q4_K_M.gguf` | The fine-tuned scoring model (Qwen2.5-1.5B-Instruct, QLoRA, Q4_K_M). Import it with `scripts/k8s_model_import.sh`. |
+
+Download it from the [latest release](https://github.com/Fahadshoaib1068/Idea-Generator-GO_NO-GO-/releases/latest). The fine-tuning data, settings and comparison are in [docs/m9-m10-validation-finetuning.md](docs/m9-m10-validation-finetuning.md).
 
 ## Team
 
